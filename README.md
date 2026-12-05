@@ -1,4 +1,4 @@
-# Hudson Digital Agency website
+# C2 Digital Studio website
 
 Run it locally:
 

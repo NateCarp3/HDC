@@ -3,215 +3,309 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hudson Digital Agency – Websites for NJ local businesses</title>
-<meta name="description" content="Websites for New Jersey local businesses that don't have one yet: a simple site that gets calls, a fixed-up Google listing, and more reviews.">
+<title>C2 Digital Studio – Creative &amp; Digital Agency</title>
+<meta name="description" content="C2 Digital Studio builds websites, brands and online growth for New Jersey businesses. Design. Develop. Elevate.">
+<link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Michroma&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F6F5F1}
-a{color:#14213D}a:hover{color:#0B1426}
-h1,h2,h3{font-family:'Space Grotesk',Inter,system-ui,sans-serif}
+:root{
+  --bg:#03050B; --panel:#070C18; --line:rgba(46,140,255,.28);
+  --blue:#1E8BFF; --blue-hi:#4FB3FF;
+  --text:#F2F5FA; --muted:#AEB8C8; --chrome:linear-gradient(180deg,#FFFFFF 0%,#C9D0DA 45%,#8E97A5 55%,#E6EAF0 100%);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Barlow,system-ui,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* glowing light streaks behind sections */
+.streaks{position:relative;overflow:hidden;isolation:isolate}
+.streaks::before,.streaks::after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%}
+.streaks::before{width:1400px;height:420px;left:-420px;bottom:-260px;transform:rotate(-24deg);
+  background:radial-gradient(closest-side,transparent 72%,rgba(79,179,255,.55) 74%,rgba(30,139,255,.15) 78%,transparent 82%)}
+.streaks::after{width:1200px;height:380px;right:-520px;top:-220px;transform:rotate(-24deg);
+  background:radial-gradient(closest-side,transparent 70%,rgba(79,179,255,.45) 73%,rgba(30,139,255,.12) 77%,transparent 81%)}
+
+.word{font-family:Michroma,sans-serif;letter-spacing:.32em;text-transform:uppercase;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:#C7D6EA;font-size:13px}
+
+.hl{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;line-height:.95;margin:0}
+.hl .w{color:#FFFFFF}
+.hl .b{color:var(--blue);text-shadow:0 0 28px rgba(30,139,255,.45)}
+
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border:2px solid var(--blue);border-radius:999px;
+  font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:19px;color:#fff;
+  background:rgba(30,139,255,.08);box-shadow:0 0 24px rgba(30,139,255,.25),inset 0 0 18px rgba(30,139,255,.12);transition:.2s}
+.btn:hover{background:rgba(30,139,255,.22);box-shadow:0 0 34px rgba(30,139,255,.5),inset 0 0 18px rgba(30,139,255,.2)}
+.btn.solid{background:var(--blue)}
+.btn.solid:hover{background:var(--blue-hi);border-color:var(--blue-hi)}
+.btn svg{width:18px;height:18px}
+
+header{position:sticky;top:0;z-index:20;background:rgba(3,5,11,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(46,140,255,.18)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 28px;max-width:1180px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:34px;width:auto;mix-blend-mode:screen}
+.brand .word{font-size:14px;letter-spacing:.24em}
+nav{display:flex;align-items:center;gap:26px;font-weight:500;font-size:16px;color:var(--muted)}
+nav a:hover{color:#fff}
+nav .btn{padding:9px 18px;font-size:16px}
+@media (max-width:860px){nav a:not(.btn){display:none}}
+@media (max-width:560px){.brand .word{display:none}}
+
+.hero{padding:96px 0 110px;text-align:center;background:
+  radial-gradient(900px 420px at 50% 18%,rgba(30,139,255,.16),transparent 70%),
+  linear-gradient(180deg,#060A16 0%,var(--bg) 100%)}
+.hero .mark{width:min(440px,78vw);margin:0 auto;mix-blend-mode:screen}
+.hero .word{font-size:clamp(24px,4.2vw,46px);margin:18px 0 10px;padding-left:.32em}
+.hero .tag{margin:0}
+.rule{width:110px;height:2px;margin:34px auto;background:linear-gradient(90deg,transparent,var(--blue),transparent)}
+.hero .hl{font-size:clamp(56px,9vw,118px)}
+.hero .sub{font-style:italic;font-size:clamp(20px,2.4vw,28px);color:#E6ECF5;margin:14px 0 8px}
+.hero .lede{max-width:620px;margin:0 auto 34px;color:var(--muted)}
+
+section{padding:100px 0}
+.sec-head{text-align:center;margin-bottom:50px}
+.sec-head .hl{font-size:clamp(44px,6vw,72px)}
+
+#services{background:var(--panel)}
+.svc{max-width:820px;margin:0 auto;list-style:none;padding:0}
+.svc li{display:grid;grid-template-columns:64px 1fr;gap:26px;align-items:center;padding:22px 6px;border-bottom:1px solid rgba(46,140,255,.22)}
+.svc li:last-child{border-bottom:0}
+.svc svg{width:46px;height:46px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(30,139,255,.5))}
+.svc svg .acc{stroke:var(--blue-hi)}
+.svc h3{margin:0;font-weight:500;font-size:22px}
+.svc p{margin:4px 0 0;color:var(--muted);font-size:16px}
+.motto{display:flex;justify-content:center;gap:22px;margin-top:44px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:600;letter-spacing:.28em;font-size:20px;color:#DDE6F2}
+.motto .dot{color:var(--blue)}
+
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+.split .hl{font-size:clamp(44px,5.6vw,70px)}
+.split .lede{color:#DCE3EE;font-size:20px;margin:22px 0 32px;max-width:480px}
+.devices{position:relative;height:380px}
+.laptop{position:absolute;left:0;right:70px;top:10px}
+.screen{aspect-ratio:16/10;border-radius:14px 14px 4px 4px;border:10px solid #1B1F27;
+  background:linear-gradient(115deg,#071A3A 0%,#0A1E46 40%,#04091A 100%);box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 40px rgba(30,139,255,.18);overflow:hidden;position:relative;padding:20px 24px}
+.screen .mini{display:flex;align-items:center;gap:8px;position:relative;z-index:1}
+.screen .mini img{height:20px;mix-blend-mode:screen}
+.screen .mini span{font-family:Michroma,sans-serif;font-size:8px;letter-spacing:.2em;color:#cfd8e6}
+.screen .big,.phone .big{position:relative;z-index:1;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;line-height:1}
+.screen .big{margin-top:46px;font-size:30px}
+.screen .big b,.phone .big b{display:block;color:var(--blue)}
+.screen .pill{position:relative;z-index:1;display:inline-block;margin-top:14px;background:var(--blue);border-radius:999px;font-size:10px;padding:5px 12px;font-weight:600;text-transform:uppercase}
+.skyline{position:absolute;right:0;bottom:0;width:62%;height:64%;opacity:.6;
+  background:repeating-linear-gradient(90deg,#123A7A 0 16px,#0B2552 16px 22px);
+  clip-path:polygon(0 60%,8% 60%,8% 30%,16% 30%,16% 50%,24% 50%,24% 12%,32% 12%,32% 40%,42% 40%,42% 22%,52% 22%,52% 0,60% 0,60% 35%,70% 35%,70% 18%,80% 18%,80% 45%,90% 45%,90% 28%,100% 28%,100% 100%,0 100%)}
+.base{height:14px;margin:0 -24px;border-radius:0 0 14px 14px;background:linear-gradient(180deg,#C8CDD6,#7B828E)}
+.phone{position:absolute;right:0;bottom:0;width:150px;aspect-ratio:9/19;border-radius:26px;border:7px solid #1B1F27;
+  background:linear-gradient(180deg,#071A3A,#03050B);box-shadow:0 20px 50px rgba(0,0,0,.7),0 0 30px rgba(30,139,255,.25);padding:30px 14px}
+.phone img{width:70px;margin:0 auto;mix-blend-mode:screen}
+.phone .big{margin-top:30px;font-size:17px}
+
+#why{background:var(--panel)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px 46px;max-width:980px;margin:0 auto;padding:0}
+.why li{list-style:none;display:grid;grid-template-columns:72px 1fr;gap:20px;align-items:center}
+.ring{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--blue);
+  background:radial-gradient(circle,rgba(30,139,255,.25),rgba(3,5,11,.9) 70%);box-shadow:0 0 22px rgba(30,139,255,.45),inset 0 0 14px rgba(30,139,255,.35)}
+.ring svg{width:32px;height:32px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.why h3{margin:0;font-weight:600;font-size:21px}
+.why p{margin:2px 0 0;color:var(--muted);font-size:16px}
+.why-cta{text-align:center;margin-top:52px}
+
+.promise{text-align:center}
+.promise .hl{font-size:clamp(36px,5vw,60px)}
+.promise .swoosh{width:260px;height:6px;margin:22px auto 0;border-radius:50%;background:linear-gradient(90deg,transparent,var(--blue),transparent);box-shadow:0 0 18px var(--blue)}
+.promise p{color:var(--muted);max-width:620px;margin:26px auto 0}
+.stars{display:flex;justify-content:center;gap:10px;margin:0 0 26px}
+.stars svg{width:30px;height:30px;fill:var(--blue);filter:drop-shadow(0 0 6px rgba(30,139,255,.6))}
+
+#contact{text-align:center;background:radial-gradient(800px 360px at 50% 0%,rgba(30,139,255,.14),transparent 70%),var(--panel)}
+#contact .mark{width:min(300px,60vw);margin:0 auto 6px;mix-blend-mode:screen}
+#contact .word{font-size:clamp(18px,3vw,32px);margin:10px 0 6px;padding-left:.32em}
+#contact .hl{font-size:clamp(50px,7vw,88px);margin-top:42px}
+#contact .lede{color:#DCE3EE;max-width:520px;margin:20px auto 34px;font-size:20px}
+.chips{display:grid;gap:12px;max-width:440px;margin:0 auto 34px}
+.chip{display:flex;align-items:center;gap:18px;padding:12px 22px;border:1.5px solid var(--line);border-radius:999px;background:rgba(7,12,24,.8);font-size:18px;transition:.2s}
+.chip:hover{border-color:var(--blue);box-shadow:0 0 18px rgba(30,139,255,.3)}
+.chip svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.chip span{flex:1;text-align:center;padding-right:22px;overflow-wrap:anywhere}
+
+footer{padding:30px 0;border-top:1px solid rgba(46,140,255,.18);color:#7F8A9C;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+body{overflow-x:hidden}
+@media (max-width:600px){
+  section{padding:72px 0}
+  .wrap,.bar{padding-left:20px;padding-right:20px}
+  .motto{gap:12px;font-size:16px;letter-spacing:.18em}
+  .svc li{grid-template-columns:44px 1fr;gap:16px}
+  .svc svg{width:36px;height:36px}
+  .svc h3{font-size:19px}
+  .devices{height:250px}
+  .laptop{right:46px}
+  .screen{padding:12px 14px;border-width:7px}
+  .screen .big{margin-top:22px;font-size:19px}
+  .phone{width:96px;border-width:5px;border-radius:18px;padding:16px 8px}
+  .phone img{width:46px}
+  .phone .big{margin-top:16px;font-size:12px}
+  .btn{padding:12px 20px;font-size:17px}
+  .why li{grid-template-columns:60px 1fr;gap:16px}
+  .ring{width:60px;height:60px}
+}
 </style>
-<style>html{scroll-behavior:smooth}</style>
 </head>
 <body>
-<div style="font-family: Inter, system-ui, sans-serif; color: #14181F; background: #F6F5F1; line-height: 1.55">
 
-<header style="background: #14213D; color: #FFFFFF">
-<div style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
-<a href="#top" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none">
-<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#C2410C"></rect><path d="M9 24V10M9 17h8M17 10v14M21 10h3a5 5 0 0 1 0 10h-3z" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-<span style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.01em">Hudson Digital Agency</span>
-</a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-size: 15px">
-<a href="#services" style="color: #D9DEE8; text-decoration: none">Services</a>
-<a href="#how" style="color: #D9DEE8; text-decoration: none">How it works</a>
-<a href="#pricing" style="color: #D9DEE8; text-decoration: none">Pricing</a>
-<a href="#contact" style="color: #D9DEE8; text-decoration: none">Contact</a>
-<a href="tel:+16098640156" style="background: #C2410C; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 12px 18px; border-radius: 8px; min-height: 20px">Call (609) 864-0156</a>
-</nav>
-</div>
+<header>
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="C2 Digital Studio home">
+      <img src="img/c2-mark.png" alt="C2 logo">
+      <span class="word">C2 Digital Studio</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#partnership">Partnership</a>
+      <a href="#why">Why us</a>
+      <a href="#contact">Contact</a>
+      <a class="btn" href="tel:+16098640156">Call (609) 864-0156</a>
+    </nav>
+  </div>
 </header>
 
-<section id="top" style="background: #14213D; color: #FFFFFF; padding: 72px 32px 96px">
-<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 999 1 520px; min-width: 0">
-<p style="margin: 0 0 16px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #F7B27A">Websites for New Jersey local businesses</p>
-<h1 style="margin: 0 0 20px; font-size: 56px; line-height: 1.05; letter-spacing: -0.02em; font-weight: 700">No website? We'll build one that brings in customers.</h1>
-<p style="margin: 0 0 32px; font-size: 19px; color: #D9DEE8; max-width: 560px">Most customers look you up online before they call or walk in. If you don't have a website, they often pick a competitor who does. We build you a simple website, fix your Google listing, and keep your reviews working for you.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px">
-<a href="[YOUR BOOKING LINK]" style="background: #C2410C; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px; padding: 16px 24px; border-radius: 10px">Get your free audit</a>
-<a href="tel:+16098640156" style="border: 1.5px solid #5A6A8A; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px; padding: 15px 24px; border-radius: 10px">Call (609) 864-0156</a>
-</div>
-<p style="margin: 20px 0 0; font-size: 14px; color: #AAB4C8">Free 15-minute review of your Google listing and how you show up online. No obligation.</p>
-</div>
+<main id="top">
 
-<div style="flex: 1 1 380px; min-width: 0; background: #FFFFFF; color: #14181F; border-radius: 16px; padding: 28px; box-sizing: border-box">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 4px">
-<span style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 18px">Sample audit</span>
-<span style="font-size: 12px; color: #5B6270">Example business</span>
-</div>
-<p style="margin: 0 0 18px; font-size: 14px; color: #5B6270">What our free audit shows a local business owner</p>
-<div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px">
-<div style="display: flex; gap: 12px; padding: 12px 14px; background: #FDF0EA; border-radius: 10px"><span style="font-weight: 700; color: #B03A0E">✕</span><span><strong>Google listing:</strong> no hours, no photos, wrong category</span></div>
-<div style="display: flex; gap: 12px; padding: 12px 14px; background: #FDF0EA; border-radius: 10px"><span style="font-weight: 700; color: #B03A0E">✕</span><span><strong>"barber near me":</strong> not in the top 20</span></div>
-<div style="display: flex; gap: 12px; padding: 12px 14px; background: #FDF0EA; border-radius: 10px"><span style="font-weight: 700; color: #B03A0E">✕</span><span><strong>Website:</strong> none, so there's nowhere to send searchers</span></div>
-<div style="display: flex; gap: 12px; padding: 12px 14px; background: #EAF4EE; border-radius: 10px"><span style="font-weight: 700; color: #1E6B3E">✓</span><span><strong>Reviews:</strong> 200+ at 4.9 stars, a great base to build on</span></div>
-</div>
-<p style="margin: 18px 0 0; font-size: 14px; color: #14181F"><strong>Fix:</strong> a simple one-page site, a cleaned-up Google listing and a steady flow of reviews. Most of it is done in the first two weeks.</p>
-</div>
-</div>
+<section class="hero streaks">
+  <div class="wrap">
+    <img class="mark" src="img/c2-mark.png" alt="C2 Digital Studio logo">
+    <div class="word">C2 Digital Studio</div>
+    <p class="tag">Creative &amp; Digital Agency</p>
+    <div class="rule"></div>
+    <h1 class="hl"><span class="w">Ideas into</span><br><span class="b">Impact.</span></h1>
+    <p class="sub">Design. Develop. Elevate.</p>
+    <p class="lede">Websites, branding and online growth for New Jersey businesses. If you don't have a website yet, we'll build one that brings in customers.</p>
+    <a class="btn" href="#contact">Let's bring your vision to life <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
 </section>
 
-<section style="padding: 88px 32px">
-<div style="max-width: 1180px; margin: 0 auto">
-<h2 style="margin: 0 0 12px; font-size: 40px; letter-spacing: -0.02em; max-width: 760px">Great local businesses are often invisible online.</h2>
-<p style="margin: 0 0 40px; font-size: 18px; color: #4A5160; max-width: 720px">You do good work and your customers say so. But without a website and a strong Google listing, people searching nearby find the business down the street instead.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
-<div style="background: #FFFFFF; border-radius: 14px; padding: 28px">
-<h3 style="margin: 0 0 8px; font-size: 21px">The wrong Google category</h3>
-<p style="margin: 0; color: #4A5160">Many businesses are listed under the wrong category, so Google doesn't show them when people search for what they do.</p>
-</div>
-<div style="background: #FFFFFF; border-radius: 14px; padding: 28px">
-<h3 style="margin: 0 0 8px; font-size: 21px">No website</h3>
-<p style="margin: 0; color: #4A5160">Customers check you out before they call or visit. With no site showing your services, photos and hours, they go to someone else.</p>
-</div>
-<div style="background: #FFFFFF; border-radius: 14px; padding: 28px">
-<h3 style="margin: 0 0 8px; font-size: 21px">Reviews that sit still</h3>
-<p style="margin: 0; color: #4A5160">Old reviews and unanswered complaints push you down. A steady trickle of new reviews keeps you near the top.</p>
-</div>
-</div>
-</div>
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="hl"><span class="w">Our</span> <span class="b">Services</span></h2>
+    </div>
+    <ul class="svc">
+      <li>
+        <svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="26" rx="2"/><path d="M17 42h14M24 34v8"/><path class="acc" d="M19 16l-5 5 5 5M29 16l5 5-5 5M26 14l-4 14"/></svg>
+        <div><h3>Custom Website Design &amp; Development</h3><p>Fast, mobile-first sites with a tap-to-call button, built around how your customers buy.</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48"><path d="M4 8h6l5 22h24l5-16H13"/><circle cx="19" cy="38" r="3"/><circle cx="35" cy="38" r="3"/><path class="acc" d="M20 20h18"/></svg>
+        <div><h3>E-Commerce Solutions</h3><p>Online stores and booking so customers can buy or book any time.</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48"><circle class="acc" cx="24" cy="24" r="6"/><path d="M24 4l3 6 6-2 1 7 7 1-2 6 6 3-6 3 2 6-7 1-1 7-6-2-3 6-3-6-6 2-1-7-7-1 2-6-6-3 6-3-2-6 7-1 1-7 6 2z"/></svg>
+        <div><h3>Website Management &amp; Maintenance</h3><p>Hosting, updates, backups and changes whenever you need them.</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48"><path d="M6 42h36"/><path d="M10 42V32M18 42V26M26 42V20M34 42V12"/><path class="acc" d="M8 24L22 12l6 5 12-11M34 6h6v6"/></svg>
+        <div><h3>Social Media Management &amp; Digital Marketing</h3><p>Posts, ads and campaigns that keep your business in front of local customers.</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48"><path d="M24 5C13 5 5 13 5 23c0 10 8 18 17 18 3 0 4-2 3-4-1-3 1-5 4-5h5c5 0 9-4 9-9C43 13 35 5 24 5z"/><circle class="acc" cx="15" cy="20" r="2.5"/><circle class="acc" cx="23" cy="13" r="2.5"/><circle class="acc" cx="32" cy="16" r="2.5"/></svg>
+        <div><h3>Branding &amp; Graphic Design</h3><p>Logos, colors and graphics that make you look as good as your work.</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="13"/><path d="M30 30l13 13"/><path class="acc" d="M14 22l4-5 4 3 5-6"/></svg>
+        <div><h3>SEO &amp; Online Growth</h3><p>A strong Google listing, reviews and search rankings so people nearby find you first.</p></div>
+      </li>
+    </ul>
+    <div class="motto"><span>BUILD</span><span class="dot">•</span><span>GROW</span><span class="dot">•</span><span>SUCCEED</span></div>
+  </div>
 </section>
 
-<section id="services" style="padding: 88px 32px; background: #FFFFFF">
-<div style="max-width: 1180px; margin: 0 auto">
-<p style="margin: 0 0 10px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B4470F">What we do</p>
-<h2 style="margin: 0 0 40px; font-size: 40px; letter-spacing: -0.02em">Everything it takes to get found, nothing you don't need.</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px">
-<div style="border: 1px solid #E2E0D8; border-radius: 14px; padding: 28px">
-<h3 style="margin: 0 0 8px; font-size: 21px">Google profile overhaul</h3>
-<p style="margin: 0; color: #4A5160">The right categories, every service listed, real photos, accurate hours and regular posts.</p>
-</div>
-<div style="border: 1px solid #E2E0D8; border-radius: 14px; padding: 28px">
-<h3 style="margin: 0 0 8px; font-size: 21px">A website that gets calls</h3>
-<p style="margin: 0; color: #4A5160">A fast, mobile site with a tap-to-call button, your services, photos, hours and your best reviews. You own it.</p>
-</div>
-<div style="border: 1px solid #E2E0D8; border-radius: 14px; padding: 28px">
-<h3 style="margin: 0 0 8px; font-size: 21px">Review growth</h3>
-<p style="margin: 0; color: #4A5160">A simple text link after every visit or job, plus replies to every review, good or bad, so you stay fresh and trusted.</p>
-</div>
-<div style="border: 1px solid #E2E0D8; border-radius: 14px; padding: 28px">
-<h3 style="margin: 0 0 8px; font-size: 21px">Ads and missed calls</h3>
-<p style="margin: 0; color: #4A5160">Optional Google Ads for busy seasons, and an automatic text-back so no caller goes unanswered.</p>
-</div>
-</div>
-</div>
+<section id="partnership" class="streaks">
+  <div class="wrap split">
+    <div>
+      <h2 class="hl"><span class="w">More than a website.</span><br><span class="b">A partnership.</span></h2>
+      <p class="lede">We build, manage, and continuously improve your online presence, so you can focus on running your business.</p>
+      <a class="btn" href="#contact">Get a free consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="devices" aria-hidden="true">
+      <div class="laptop">
+        <div class="screen">
+          <div class="mini"><img src="img/c2-mark.png" alt=""><span>C2 DIGITAL STUDIO</span></div>
+          <div class="big">Your business.<b>Our commitment.</b></div>
+          <span class="pill">Get started →</span>
+          <div class="skyline"></div>
+        </div>
+        <div class="base"></div>
+      </div>
+      <div class="phone">
+        <img src="img/c2-mark.png" alt="">
+        <div class="big">Your business.<b>Our commitment.</b></div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="how" style="padding: 88px 32px">
-<div style="max-width: 1180px; margin: 0 auto">
-<h2 style="margin: 0 0 40px; font-size: 40px; letter-spacing: -0.02em">How it works</h2>
-<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
-<li style="background: #FFFFFF; border-radius: 14px; padding: 28px">
-<span style="display: inline-block; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 15px; color: #FFFFFF; background: #14213D; border-radius: 999px; width: 32px; height: 32px; line-height: 32px; text-align: center; margin-bottom: 14px">1</span>
-<h3 style="margin: 0 0 6px; font-size: 20px">Free audit</h3>
-<p style="margin: 0; color: #4A5160">We check your Google listing, where you show up in your town and who you're losing customers to, then walk you through it in 15 minutes.</p>
-</li>
-<li style="background: #FFFFFF; border-radius: 14px; padding: 28px">
-<span style="display: inline-block; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 15px; color: #FFFFFF; background: #14213D; border-radius: 999px; width: 32px; height: 32px; line-height: 32px; text-align: center; margin-bottom: 14px">2</span>
-<h3 style="margin: 0 0 6px; font-size: 20px">Quick wins in week one</h3>
-<p style="margin: 0; color: #4A5160">We fix your Google categories, services, hours and photos, and reply to any reviews that need it.</p>
-</li>
-<li style="background: #FFFFFF; border-radius: 14px; padding: 28px">
-<span style="display: inline-block; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 15px; color: #FFFFFF; background: #14213D; border-radius: 999px; width: 32px; height: 32px; line-height: 32px; text-align: center; margin-bottom: 14px">3</span>
-<h3 style="margin: 0 0 6px; font-size: 20px">Website live in weeks 2–4</h3>
-<p style="margin: 0; color: #4A5160">Your new site goes live, linked from Google, and your directory listings are claimed and cleaned up.</p>
-</li>
-<li style="background: #FFFFFF; border-radius: 14px; padding: 28px">
-<span style="display: inline-block; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 15px; color: #FFFFFF; background: #14213D; border-radius: 999px; width: 32px; height: 32px; line-height: 32px; text-align: center; margin-bottom: 14px">4</span>
-<h3 style="margin: 0 0 6px; font-size: 20px">A report every month</h3>
-<p style="margin: 0; color: #4A5160">Calls from Google, website visits and how you show up for the searches that matter, in one plain page.</p>
-</li>
-</ol>
-</div>
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="hl"><span class="w">Why choose</span> <span class="b">C2 Digital Studio?</span></h2>
+    </div>
+    <ul class="why">
+      <li><div class="ring"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div><h3>Your Time Back</h3><p>We handle the digital, so you can focus on your business.</p></div></li>
+      <li><div class="ring"><svg viewBox="0 0 24 24"><path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16 3-16"/></svg></div>
+        <div><h3>Unmatched Quality</h3><p>A website built to perform, designed to impress.</p></div></li>
+      <li><div class="ring"><svg viewBox="0 0 24 24"><path d="M2 12l4-4 4 3 3-2 4 1 5 4"/><path d="M8 14l3 3c1 1 2 1 3 0l4-4"/><path d="M11 17l1 1c1 1 2 1 3 0"/></svg></div>
+        <div><h3>Personal Attention</h3><p>Direct communication. No middlemen.</p></div></li>
+      <li><div class="ring"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div>
+        <div><h3>Ongoing Partnership</h3><p>We're here for updates, improvements, and support long after launch.</p></div></li>
+      <li><div class="ring"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20v-5M11 20v-8M15 20v-6M19 20V8"/><path d="M5 11l5-5 3 3 6-6M15 3h4v4"/></svg></div>
+        <div><h3>Real Business Growth</h3><p>A stronger online presence to attract more customers.</p></div></li>
+    </ul>
+    <div class="why-cta"><a class="btn" href="#contact">Let's grow together <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
 </section>
 
-<section id="pricing" style="padding: 88px 32px; background: #FFFFFF">
-<div style="max-width: 1180px; margin: 0 auto">
-<h2 style="margin: 0 0 12px; font-size: 40px; letter-spacing: -0.02em">Simple pricing</h2>
-<p style="margin: 0 0 40px; font-size: 18px; color: #4A5160">One price to fix it. A small monthly fee to keep it working, only if you want it. No long contracts.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
-<div style="border: 2px solid #14213D; border-radius: 16px; padding: 32px">
-<h3 style="margin: 0 0 4px; font-size: 22px">Get Found project</h3>
-<p style="margin: 0 0 16px; color: #4A5160">One time</p>
-<p style="margin: 0 0 20px; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 44px; font-weight: 700; line-height: 1">$1,200</p>
-<ul style="margin: 0; padding-left: 20px; color: #2C3240; display: flex; flex-direction: column; gap: 6px">
-<li>Google profile overhaul</li>
-<li>One-page website that you own</li>
-<li>Directory listings claimed and fixed</li>
-<li>Replies to your existing reviews</li>
-</ul>
-</div>
-<div style="border: 1px solid #E2E0D8; border-radius: 16px; padding: 32px">
-<h3 style="margin: 0 0 4px; font-size: 22px">Monthly upkeep</h3>
-<p style="margin: 0 0 16px; color: #4A5160">Optional, cancel anytime</p>
-<p style="margin: 0 0 20px; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 44px; font-weight: 700; line-height: 1">$250<span style="font-size: 18px; font-weight: 500; color: #4A5160">/month</span></p>
-<ul style="margin: 0; padding-left: 20px; color: #2C3240; display: flex; flex-direction: column; gap: 6px">
-<li>Weekly Google posts</li>
-<li>Review requests and replies</li>
-<li>Website hosting and updates</li>
-<li>Monthly results report</li>
-</ul>
-</div>
-<div style="background: #FDF0EA; border-radius: 16px; padding: 32px">
-<h3 style="margin: 0 0 4px; font-size: 22px">Founding client offer</h3>
-<p style="margin: 0 0 16px; color: #4A5160">For our first clients</p>
-<p style="margin: 0 0 20px; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 44px; font-weight: 700; line-height: 1">$800</p>
-<p style="margin: 0; color: #2C3240">The full Get Found project at a lower price, in exchange for a short testimonial once you see results.</p>
-</div>
-</div>
-<p style="margin: 24px 0 0; font-size: 15px; color: #4A5160">Add-ons: missed-call text-back (+$100/month) and Google Ads management (from $300/month, ad budget paid directly to Google).</p>
-</div>
+<section class="promise streaks">
+  <div class="wrap">
+    <div class="stars" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>
+    </div>
+    <h2 class="hl"><span class="w">We build it. We maintain it.</span><br><span class="b">We grow with you.</span></h2>
+    <div class="swoosh"></div>
+    <p>We're taking on a small group of founding clients in Hudson County. Founding clients get our full attention and founding-client pricing.</p>
+  </div>
 </section>
 
-<section style="padding: 88px 32px">
-<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px">
-<div style="flex: 1 1 420px; min-width: 0">
-<h2 style="margin: 0 0 16px; font-size: 40px; letter-spacing: -0.02em">Why local businesses work with us</h2>
-<p style="margin: 0 0 16px; font-size: 18px; color: #4A5160">Hudson Digital Agency is a small New Jersey team that helps local businesses get online, fast. We use modern AI tools to research and do the work faster, so you get big-agency results without big-agency prices.</p>
-<p style="margin: 0; font-size: 18px; color: #4A5160">Founded by Nathan Carpenter. [ADD A SENTENCE ABOUT YOURSELF]</p>
-</div>
-<ul style="flex: 1 1 420px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
-<li style="background: #FFFFFF; border-radius: 12px; padding: 20px"><strong style="display: block; font-size: 17px; margin-bottom: 4px">Built for small businesses</strong><span style="color: #4A5160">Barbers, plumbers, bakeries, landscapers. If you serve local customers, we can help.</span></li>
-<li style="background: #FFFFFF; border-radius: 12px; padding: 20px"><strong style="display: block; font-size: 17px; margin-bottom: 4px">Local</strong><span style="color: #4A5160">Hudson County and nearby. We can meet at your shop.</span></li>
-<li style="background: #FFFFFF; border-radius: 12px; padding: 20px"><strong style="display: block; font-size: 17px; margin-bottom: 4px">You own everything</strong><span style="color: #4A5160">Your website, domain and Google profile stay yours.</span></li>
-<li style="background: #FFFFFF; border-radius: 12px; padding: 20px"><strong style="display: block; font-size: 17px; margin-bottom: 4px">No long contracts</strong><span style="color: #4A5160">Upkeep is month to month. Stop anytime.</span></li>
-</ul>
-</div>
+<section id="contact">
+  <div class="wrap">
+    <img class="mark" src="img/c2-mark.png" alt="C2 Digital Studio logo">
+    <div class="word">C2 Digital Studio</div>
+    <p class="tag">Creative &amp; Digital Agency</p>
+    <h2 class="hl"><span class="w">Let's work</span><br><span class="b">together.</span></h2>
+    <p class="lede">Ready to take your business to the next level? Contact us today for a free consultation.</p>
+    <div class="chips">
+      <a class="chip" href="mailto:hudsondigitalagency@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>hudsondigitalagency@gmail.com</span></a>
+      <a class="chip" href="tel:+16098640156"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>(609) 864-0156</span></a>
+    </div>
+    <a class="btn solid" href="tel:+16098640156">Get started today <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
 </section>
 
-<section id="contact" style="background: #14213D; color: #FFFFFF; padding: 88px 32px">
-<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: space-between">
-<div style="flex: 999 1 480px; min-width: 0">
-<h2 style="margin: 0 0 12px; font-size: 44px; letter-spacing: -0.02em">Find out what's costing you calls.</h2>
-<p style="margin: 0; font-size: 18px; color: #D9DEE8">Book a free 15-minute audit. We'll show you exactly where you stand on Google and what to fix first.</p>
-</div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<a href="[YOUR BOOKING LINK]" style="background: #C2410C; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px; padding: 16px 24px; border-radius: 10px; text-align: center">Book your free audit</a>
-<a href="tel:+16098640156" style="border: 1.5px solid #5A6A8A; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px; padding: 15px 24px; border-radius: 10px; text-align: center">Call (609) 864-0156</a>
-<a href="mailto:hudsondigitalagency@gmail.com" style="color: #D9DEE8; text-align: center; font-size: 16px; padding: 8px">hudsondigitalagency@gmail.com</a>
-</div>
-</div>
-</section>
+</main>
 
-<footer style="background: #0B1426; color: #AAB4C8; padding: 28px 32px; font-size: 14px">
-<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
-<span>© 2026 Hudson Digital Agency · New Jersey</span>
-<span>Websites and Google listings for local businesses</span>
-</div>
+<footer>
+  <div class="wrap">
+    <span>© 2026 C2 Digital Studio · Hudson County, New Jersey</span>
+    <span>Build • Grow • Succeed</span>
+  </div>
 </footer>
 
-</div>
 </body>
 </html>

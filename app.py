@@ -1,6 +1,7 @@
 from flask import Flask, render_template
 
-app = Flask(__name__)
+# Images live in templates/img so the same folder works on Render (static site) and locally.
+app = Flask(__name__, static_folder="templates/img", static_url_path="/img")
 
 
 @app.route("/")
