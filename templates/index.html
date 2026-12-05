@@ -156,6 +156,26 @@ body{overflow-x:hidden}
   .why li{grid-template-columns:60px 1fr;gap:16px}
   .ring{width:60px;height:60px}
 }
+
+/* pricing */
+#pricing .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px;max-width:940px;margin:0 auto}
+.plan{display:flex;flex-direction:column;position:relative;padding:38px 34px 34px;border:1.5px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(11,20,40,.9),rgba(5,8,16,.95))}
+.plan.pop{border:2px solid var(--blue);box-shadow:0 0 36px rgba(30,139,255,.3),inset 0 0 24px rgba(30,139,255,.08)}
+.plan .badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--blue);border-radius:999px;padding:5px 16px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:700;text-transform:uppercase;font-size:15px;letter-spacing:.06em;white-space:nowrap}
+.plan h3{margin:0;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:34px}
+.plan .for{min-height:52px;margin:2px 0 22px;color:var(--muted);font-size:16px}
+.price{display:flex;align-items:baseline;gap:8px;margin:0}
+.price b{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:58px;line-height:1;color:#fff}
+.price span{color:var(--muted);font-size:16px}
+.then{margin:6px 0 24px;font-size:18px;color:#DCE3EE}
+.then b{color:var(--blue-hi);font-size:22px}
+.plan ul{flex:1;list-style:none;padding:22px 0 0;margin:0 0 28px;border-top:1px solid rgba(46,140,255,.22);display:grid;gap:10px}
+.plan li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:16px;color:#DCE3EE}
+.plan li::before{content:"";width:16px;height:16px;margin-top:4px;border-radius:50%;background:radial-gradient(circle,var(--blue-hi) 0 35%,transparent 40%),rgba(30,139,255,.18);box-shadow:0 0 8px rgba(30,139,255,.6)}
+.plan .fine{font-size:14px;color:#8E9AAE;margin:-12px 0 24px}
+.plan .btn{width:100%;justify-content:center}
+.founding{max-width:760px;margin:36px auto 0;text-align:center;padding:16px 24px;border:1.5px dashed rgba(46,140,255,.45);border-radius:16px;color:#DCE3EE;font-size:17px}
+.founding b{color:var(--blue-hi)}
 </style>
 </head>
 <body>
@@ -170,6 +190,7 @@ body{overflow-x:hidden}
       <a href="#services">Services</a>
       <a href="#partnership">Partnership</a>
       <a href="#why">Why us</a>
+      <a href="#pricing">Pricing</a>
       <a href="#contact">Contact</a>
       <a class="btn" href="tel:+16098640156">Call (609) 864-0156</a>
     </nav>
@@ -269,6 +290,47 @@ body{overflow-x:hidden}
         <div><h3>Real Business Growth</h3><p>A stronger online presence to attract more customers.</p></div></li>
     </ul>
     <div class="why-cta"><a class="btn" href="#contact">Let's grow together <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+
+<section id="pricing" class="streaks">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="hl"><span class="w">Simple</span> <span class="b">Pricing</span></h2>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Starter</h3>
+        <p class="for">Get your business online, done right.</p>
+        <p class="price"><b>$500</b><span>one time</span></p>
+        <p class="then">then <b>$25</b>/month</p>
+        <ul>
+          <li>Custom website, built for phones, with a tap-to-call button</li>
+          <li>Google Business Profile set up and optimized</li>
+          <li>Hosting, updates and small changes included monthly</li>
+          <li>You own your website and Google profile</li>
+          <li>No contract. Cancel the monthly plan anytime</li>
+        </ul>
+        <a class="btn" href="#contact">Get started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="plan pop">
+        <span class="badge">Most growth</span>
+        <h3>Growth</h3>
+        <p class="for">Everything in Starter, plus Google Ads that bring in customers.</p>
+        <p class="price"><b>$500</b><span>setup</span></p>
+        <p class="then">then <b>$250</b>/month</p>
+        <ul>
+          <li>Everything in Starter</li>
+          <li>Google Ads campaign set up and managed for you</li>
+          <li>Weekly checks to cut wasted spend and improve results</li>
+          <li>A plain-English report every month</li>
+          <li>3-month minimum, then month to month</li>
+        </ul>
+        <p class="fine">Ad budget is paid directly to Google. We recommend starting around $300/month.</p>
+        <a class="btn solid" href="#contact">Start growing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <p class="founding"><b>Founding client offer:</b> our first 5 clients get <b>$100 off setup</b> in exchange for a review and permission to show their site.</p>
   </div>
 </section>
 
