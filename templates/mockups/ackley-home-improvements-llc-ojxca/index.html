@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ackley Home Improvements LLC | Union City, NJ</title>
+<meta name="description" content="Ackley Home Improvements LLC: painting and home improvement in Union City, NJ. Call (646) 469-8728.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#d9480f;--brand-d:#b83b08;--tint:#fff4ec;--ink:#1d2126;--mute:#5a626c;--line:#e8eaee;--soft:#f7f8fa}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',system-ui,sans-serif;background:#fff;color:var(--ink);line-height:1.55;font-size:17px;padding-bottom:84px;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;line-height:1.05;text-transform:uppercase;letter-spacing:.01em}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+svg{display:block;flex:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;text-decoration:none;font-weight:600;border-radius:14px;padding:16px 22px;font-size:1rem;border:2px solid var(--brand);transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn-call{background:var(--brand);color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.02em;font-size:clamp(1.45rem,7.4vw,2rem);box-shadow:0 8px 20px rgba(217,72,15,.28);width:100%}
+.btn-call svg{width:1.1em;height:1.1em}
+.btn-alt{background:#fff;color:var(--brand-d);width:100%}
+.btn-alt svg{width:20px;height:20px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:#fff;padding:34px 0 44px}
+.hero::before{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:var(--tint)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(135deg,var(--brand) 0 14px,#fff 14px 28px);opacity:.9}
+.hero .wrap{position:relative;z-index:1}
+.tag{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-d);background:var(--tint);padding:7px 12px;border-radius:99px;margin-bottom:18px}
+.tag svg{width:15px;height:15px}
+h1{font-weight:800;font-size:clamp(2.3rem,12.4vw,5.2rem);margin-bottom:6px;word-break:normal;overflow-wrap:normal}
+h1 span{color:var(--brand);display:block}
+h1 small{display:block;font-size:.34em;font-weight:700;color:var(--mute);letter-spacing:.14em;margin-top:8px}
+.lead{font-size:1.15rem;color:#2c3239;max-width:520px;margin:16px 0 16px}
+.rating{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-bottom:24px;font-weight:600}
+.stars{display:flex;gap:2px;color:#f5a400}
+.stars svg{width:22px;height:22px}
+.cta{display:grid;gap:12px;max-width:440px}
+.swatches{display:flex;gap:8px;margin-top:28px}
+.swatches i{display:block;height:12px;border-radius:99px;background:var(--brand)}
+.swatches i:nth-child(1){width:60px}.swatches i:nth-child(2){width:28px;opacity:.6}.swatches i:nth-child(3){width:14px;opacity:.3}
+
+/* sections */
+section{padding:56px 0}
+.alt{background:var(--soft)}
+.eyebrow{color:var(--brand-d);font-weight:600;letter-spacing:.12em;font-size:.8rem;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:4px;border-radius:4px;background:var(--brand)}
+h2{font-size:clamp(2rem,8.5vw,3rem);font-weight:800;margin-bottom:26px}
+h2 em{font-style:normal;color:var(--brand)}
+
+.grid{display:grid;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 20px 20px;box-shadow:0 2px 10px rgba(20,30,50,.04);position:relative;border-top:4px solid var(--brand)}
+.card .n{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1rem;color:var(--brand-d);background:var(--tint);display:inline-block;padding:3px 10px;border-radius:8px;margin-bottom:10px;letter-spacing:.06em}
+.card h3{font-size:1.5rem;margin-bottom:6px}
+.card p{color:var(--mute)}
+
+.why{display:grid;gap:18px}
+.why div{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.ck{width:44px;height:44px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center}
+.ck svg{width:24px;height:24px}
+.why h3{font-size:1.5rem;margin-bottom:4px}
+.why p{color:var(--mute)}
+
+.rev{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 6px 18px rgba(20,30,50,.05);display:flex;flex-direction:column;gap:12px}
+.rev .stars svg{width:18px;height:18px}
+.rev blockquote{font-size:1.04rem;color:#262b31}
+.rev cite{font-style:normal;font-weight:600;display:block}
+.rev cite span{display:block;font-weight:400;color:var(--mute);font-size:.88rem}
+.rev::before{content:"\201C";font-family:'Barlow Condensed',serif;font-weight:800;font-size:4rem;line-height:.5;color:var(--brand);opacity:.35;height:20px}
+
+.loc{display:grid;gap:22px}
+.info{display:grid;gap:16px}
+.row{display:flex;gap:14px;align-items:flex-start}
+.ic{width:42px;height:42px;border-radius:12px;background:var(--tint);color:var(--brand-d);display:grid;place-items:center}
+.ic svg{width:22px;height:22px}
+.row b{display:block;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.map{border-radius:16px;border:1px solid var(--line);min-height:190px;background:
+ linear-gradient(90deg,transparent 48%,#fff 48% 52%,transparent 52%),
+ linear-gradient(0deg,transparent 60%,#fff 60% 64%,transparent 64%),
+ repeating-linear-gradient(0deg,#f1f3f6 0 38px,#eceff3 38px 40px),
+ var(--tint);display:grid;place-items:center;position:relative;overflow:hidden}
+.pin{width:54px;height:54px;color:var(--brand);filter:drop-shadow(0 6px 6px rgba(0,0,0,.2))}
+
+.final{text-align:center;background:var(--tint)}
+.final .cta{margin:0 auto}
+.final p{max-width:480px;margin:-8px auto 24px;color:#2c3239}
+
+footer{background:#eef0f3;padding:30px 0;font-size:.95rem;color:#3a4048}
+footer .wrap{display:grid;gap:6px}
+footer strong{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-size:1.4rem;letter-spacing:.02em;color:var(--ink)}
+footer a{font-weight:600;text-decoration:none;color:var(--brand-d)}
+
+/* sticky bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(20,30,50,.1);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.bar .btn{padding:13px 16px;font-size:clamp(1.3rem,6.6vw,1.7rem)}
+
+@media(min-width:700px){
+ body{padding-bottom:0;font-size:18px}
+ .bar{display:none}
+ .hero{padding:80px 0 90px}
+ .hero::before{width:560px;height:560px;right:-120px;top:-160px}
+ .cta{grid-template-columns:1fr 1fr;max-width:640px}
+ .btn-call{font-size:1.7rem}
+ section{padding:80px 0}
+ .grid.s{grid-template-columns:repeat(2,1fr)}
+ .why{grid-template-columns:repeat(3,1fr)}
+ .why div{flex-direction:column}
+ .grid.r{grid-template-columns:repeat(3,1fr)}
+ .loc{grid-template-columns:1fr 1fr;align-items:stretch}
+}
+@media(min-width:960px){.grid.s{grid-template-columns:repeat(3,1fr)}}
+</style>
+<style>h1,h2,h3{overflow-wrap:break-word;word-break:break-word;hyphens:auto}body{overflow-x:hidden}</style>
+</head>
+<body>
+<div style="position:relative;z-index:9999;background:#03050B;color:#E6ECF5;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px;border-bottom:2px solid #1E8BFF">Concept preview designed by <span style="color:#4FB3FF">C2 Digital Studio</span> for Ackley Home Improvements LLC &middot; Not the official website &middot; <a href="tel:+16098640156" style="color:#4FB3FF">(609) 864-0156</a></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 18l-6.4 3.6L7 14.5 1.7 9.5l7.2-.9z"/></symbol>
+ <symbol id="phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<header class="hero">
+ <div class="wrap">
+  <div class="tag"><svg><use href="#pin"/></svg>Union City, NJ</div>
+  <h1>Ackley <span>Home Improvements</span><small>LLC</small></h1>
+  <p class="lead">Painting and home improvement for homes in Union City, NJ. Big jobs or small, done right.</p>
+  <div class="rating">
+   <div class="stars" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+   <span>5.0 on Google (55 reviews)</span>
+  </div>
+  <div class="cta">
+   <a class="btn btn-call" href="tel:+16464698728"><svg><use href="#phone"/></svg>(646) 469-8728</a>
+   <a class="btn btn-alt" href="https://maps.google.com/?cid=2331777990532077837&amp;g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"><svg><use href="#pin"/></svg>Get directions</a>
+  </div>
+  <div class="swatches" aria-hidden="true"><i></i><i></i><i></i></div>
+ </div>
+</header>
+
+<section class="alt" id="services">
+ <div class="wrap">
+  <div class="eyebrow">What we do</div>
+  <h2>Services for <em>your home</em></h2>
+  <div class="grid s">
+   <div class="card"><span class="n">01</span><h3>Interior Painting</h3><p>Fresh, clean paint for walls, ceilings and trim in any room of your home.</p></div>
+   <div class="card"><span class="n">02</span><h3>Drywall Repair</h3><p>Taping, mudding and drywall replacement for smooth, ready-to-paint surfaces.</p></div>
+   <div class="card"><span class="n">03</span><h3>Floor Installation</h3><p>New flooring installed carefully, including vinyl plank.</p></div>
+   <div class="card"><span class="n">04</span><h3>Tile &amp; Backsplash</h3><p>Tile removal and replacement and simple backsplash updates.</p></div>
+   <div class="card"><span class="n">05</span><h3>Kitchen Updates</h3><p>Paint, lighting, paneling and finish work to refresh a tired kitchen.</p></div>
+   <div class="card"><span class="n">06</span><h3>Installations &amp; Odd Jobs</h3><p>Ceiling tile, appliances, furniture assembly and other small home projects.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="why">
+ <div class="wrap">
+  <div class="eyebrow">Why customers choose us</div>
+  <h2>Honest work, <em>done well</em></h2>
+  <div class="why">
+   <div><span class="ck"><svg><use href="#check"/></svg></span><article><h3>Honest, fair pricing</h3><p>Customers say we charge a fair amount for our time and labor, and stand by our work.</p></article></div>
+   <div><span class="ck"><svg><use href="#check"/></svg></span><article><h3>On time and easy to reach</h3><p>Jobs are finished in a timely way, with clear communication from start to finish.</p></article></div>
+   <div><span class="ck"><svg><use href="#check"/></svg></span><article><h3>Careful, tidy work</h3><p>Neighbors and tenants notice how well we clean up after the job.</p></article></div>
+  </div>
+ </div>
+</section>
+
+<section class="alt" id="reviews">
+ <div class="wrap">
+  <div class="eyebrow">Reviews</div>
+  <h2>What neighbors <em>are saying</em></h2>
+  <div class="grid r">
+   <figure class="rev">
+    <div class="stars" aria-label="5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+    <blockquote>Miguel is awesome! He does very professional work from large to small jobs. He is highly skilled and incredibly honest. He will charge you a fair amount for his time and labor and does the work quickly and proficiently.</blockquote>
+    <cite>Jolene<span>Google review</span></cite>
+   </figure>
+   <figure class="rev">
+    <div class="stars" aria-label="5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+    <blockquote>Every time the job has been done with excellence and consideration. The work is always finished in a timely manner and they are very communicative. We highly recommend them to anyone for big or small projects!</blockquote>
+    <cite>Briana<span>Google review</span></cite>
+   </figure>
+   <figure class="rev">
+    <div class="stars" aria-label="5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+    <blockquote>Miguel was very professional, he was all about making the process easy for the customer. He was very organized and timely with his work. Other tenants in my building commented on how well he cleaned up after his work.</blockquote>
+    <cite>Satish<span>Google review</span></cite>
+   </figure>
+  </div>
+ </div>
+</section>
+
+<section id="location">
+ <div class="wrap">
+  <div class="eyebrow">Find us</div>
+  <h2>Right here in <em>Union City</em></h2>
+  <div class="loc">
+   <div class="info">
+    <div class="row"><span class="ic"><svg><use href="#pin"/></svg></span><div><b>Address</b>722 23rd St<br>Union City, NJ 07087</div></div>
+    <div class="row"><span class="ic"><svg><use href="#phone"/></svg></span><div><b>Phone</b><a href="tel:+16464698728" style="font-weight:600;text-decoration:none">(646) 469-8728</a></div></div>
+    <a class="btn btn-alt" href="https://maps.google.com/?cid=2331777990532077837&amp;g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"><svg><use href="#pin"/></svg>Get directions</a>
+   </div>
+   <div class="map" aria-hidden="true"><svg class="pin"><use href="#pin"/></svg></div>
+  </div>
+ </div>
+</section>
+
+<section class="final">
+ <div class="wrap">
+  <h2>Ready to <em>get started?</em></h2>
+  <p>Call today to talk about your project.</p>
+  <div class="cta" style="grid-template-columns:1fr;max-width:440px">
+   <a class="btn btn-call" href="tel:+16464698728"><svg><use href="#phone"/></svg>(646) 469-8728</a>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <strong>Ackley Home Improvements LLC</strong>
+  <span>722 23rd St, Union City, NJ 07087</span>
+  <a href="tel:+16464698728">(646) 469-8728</a>
+ </div>
+</footer>
+
+<div class="bar">
+ <a class="btn btn-call" href="tel:+16464698728"><svg><use href="#phone"/></svg>Call (646) 469-8728</a>
+</div>
+</body>
+</html>
