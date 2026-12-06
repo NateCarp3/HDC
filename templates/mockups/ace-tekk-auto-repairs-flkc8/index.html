@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ace Tekk Auto Repairs | Fairview, NJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#e4570f;--brand-d:#c2470a;--tint:#fff3ec;--ink:#16181d;--mute:#555b66;--line:#e6e8ec;--soft:#f7f8fa}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',system-ui,sans-serif;background:#fff;color:var(--ink);line-height:1.55;font-size:17px;padding-bottom:78px;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'Barlow Condensed','Barlow',sans-serif;text-transform:uppercase;line-height:1;letter-spacing:.01em}
+a{color:inherit}
+svg.i{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.fill{fill:currentColor;stroke:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* stripe */
+.stripe{height:10px;background:repeating-linear-gradient(-45deg,var(--brand) 0 14px,#fff 14px 28px)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;border-radius:10px;padding:15px 22px;font-size:clamp(1.15rem,6vw,1.6rem);line-height:1;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:translateY(1px)}
+.btn-call{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(228,87,15,.28);border:2px solid var(--brand)}
+.btn-call:hover{background:var(--brand-d)}
+.btn-alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn-alt:hover{background:var(--soft)}
+.btns{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:34px 0 48px;background:#fff}
+.hero::before{content:"";position:absolute;right:-120px;top:-60px;width:360px;height:360px;border-radius:50%;border:44px solid var(--tint);box-shadow:inset 0 0 0 26px #fff,inset 0 0 0 52px var(--tint)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
+.hero .wrap{position:relative;z-index:1}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--tint);color:var(--brand-d);font-weight:600;font-size:.88rem;padding:7px 12px;border-radius:999px;border:1px solid #fbd9c4}
+h1{font-size:clamp(3rem,17vw,6.2rem);font-weight:800;margin:18px 0 14px}
+h1 span{color:var(--brand)}
+.lead{font-size:1.15rem;color:var(--mute);max-width:520px}
+.rating{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-top:20px;font-weight:600}
+.stars{display:flex;gap:2px;color:#f5a400}
+.stars svg{width:22px;height:22px}
+
+/* sections */
+section{padding:54px 0}
+.alt{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--brand);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:4px;background:var(--brand);border-radius:2px}
+h2{font-size:clamp(2.2rem,10vw,3.4rem);font-weight:800;margin:10px 0 26px}
+h2 em{font-style:normal;color:var(--brand)}
+
+.grid{display:grid;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:12px;padding:20px;box-shadow:0 4px 14px rgba(20,24,30,.05)}
+.card .ic{width:44px;height:44px;border-radius:10px;background:var(--tint);color:var(--brand);display:grid;place-items:center;margin-bottom:12px}
+.card .ic svg{width:24px;height:24px}
+.card h3{font-size:1.6rem;font-weight:700;margin-bottom:6px}
+.card p{color:var(--mute);font-size:1rem}
+
+/* why */
+.why{display:grid;gap:16px}
+.why div{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.num{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:2.6rem;line-height:.9;color:var(--brand);min-width:44px}
+.why h3{font-size:1.6rem;font-weight:700;margin-bottom:4px}
+.why p{color:var(--mute)}
+
+/* reviews */
+.rev{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 6px 18px rgba(20,24,30,.06);position:relative}
+.rev .stars svg{width:18px;height:18px}
+.rev blockquote{margin:12px 0 14px;font-size:1.04rem}
+.rev cite{font-style:normal;font-weight:600;display:block}
+.rev small{color:var(--mute);display:flex;align-items:center;gap:6px}
+.tip{margin-top:20px;display:flex;gap:12px;align-items:flex-start;background:var(--tint);border:1px solid #fbd9c4;border-radius:12px;padding:16px;color:#5a2a0d}
+.tip svg{width:22px;height:22px;color:var(--brand);margin-top:2px}
+
+/* hours + location */
+.two{display:grid;gap:20px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 4px 14px rgba(20,24,30,.05)}
+.panel h3{font-size:1.7rem;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.panel h3 svg{color:var(--brand);width:26px;height:26px}
+.hrs{list-style:none}
+.hrs li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:1rem}
+.hrs li:last-child{border:0}
+.hrs b{font-weight:600}
+.hrs .closed span{color:var(--mute)}
+.addr{font-size:1.15rem;font-weight:500;margin-bottom:18px;font-style:normal}
+.panel .btn{width:100%}
+.panel .btn+.btn{margin-top:12px}
+
+/* cta */
+.cta{text-align:center;background:var(--tint);border-top:1px solid #fbd9c4;border-bottom:1px solid #fbd9c4;padding:48px 0}
+.cta h2{margin-bottom:8px}
+.cta p{color:var(--mute);margin-bottom:22px}
+.cta .btn{margin:0 auto}
+
+footer{background:#eef0f3;padding:34px 0;color:var(--mute);font-size:.98rem}
+footer strong{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-size:1.6rem;color:var(--ink);display:block;margin-bottom:6px;letter-spacing:.02em}
+footer a{text-decoration:none;color:var(--ink);font-weight:600}
+
+/* sticky bar */
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(20,24,30,.1);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:50}
+.bar .btn{width:100%;padding:14px 16px;font-size:clamp(1.15rem,6vw,1.5rem)}
+
+@media(min-width:700px){
+  body{font-size:18px;padding-bottom:0}
+  .bar{display:none}
+  .btns{flex-direction:row;flex-wrap:wrap}
+  .btn{font-size:1.5rem}
+  .grid.s{grid-template-columns:repeat(2,1fr)}
+  .grid.r{grid-template-columns:repeat(3,1fr)}
+  .why{grid-template-columns:repeat(3,1fr)}
+  .why div{flex-direction:column}
+  .two{grid-template-columns:1fr 1fr}
+  .hero{padding:70px 0 80px}
+  .hero::before{right:-60px;top:-40px;width:520px;height:520px}
+  section{padding:76px 0}
+}
+@media(min-width:960px){.grid.s{grid-template-columns:repeat(3,1fr)}}
+</style>
+<style>h1,h2,h3{overflow-wrap:break-word;word-break:break-word;hyphens:auto}body{overflow-x:hidden}</style>
+</head>
+<body>
+<div style="position:relative;z-index:9999;background:#03050B;color:#E6ECF5;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px;border-bottom:2px solid #1E8BFF">Concept preview designed by <span style="color:#4FB3FF">C2 Digital Studio</span> for Ace Tekk Auto Repairs &middot; Not the official website &middot; <a href="tel:+16098640156" style="color:#4FB3FF">(609) 864-0156</a></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+</svg>
+
+<div class="stripe"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag"><svg class="i"><use href="#pin"/></svg> Fairview, NJ</span>
+    <h1>Ace Tekk <span>Auto Repairs</span></h1>
+    <p class="lead">Honest car repair and maintenance on Broad Ave in Fairview, New Jersey.</p>
+    <div class="rating">
+      <div class="stars" aria-label="4.8 out of 5 stars">
+        <svg class="i fill"><use href="#star"/></svg><svg class="i fill"><use href="#star"/></svg><svg class="i fill"><use href="#star"/></svg><svg class="i fill"><use href="#star"/></svg><svg class="i fill"><use href="#star"/></svg>
+      </div>
+      <span>4.8 on Google (161 reviews)</span>
+    </div>
+    <div class="btns">
+      <a class="btn btn-call" href="tel:+12014966171"><svg class="i"><use href="#phone"/></svg>(201) 496-6171</a>
+      <a class="btn btn-alt" href="https://maps.google.com/?cid=3427351336628442241&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"><svg class="i"><use href="#pin"/></svg>Get directions</a>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="eyebrow">What we do</div>
+    <h2>Repair &amp; <em>maintenance</em></h2>
+    <div class="grid s">
+      <div class="card"><div class="ic"><svg class="i"><use href="#check"/></svg></div><h3>Brake Service</h3><p>Brake inspections, repairs and brake fluid flushes to keep you stopping safely.</p></div>
+      <div class="card"><div class="ic"><svg class="i"><use href="#check"/></svg></div><h3>Oil Changes</h3><p>Routine oil changes to keep your engine running smoothly.</p></div>
+      <div class="card"><div class="ic"><svg class="i"><use href="#check"/></svg></div><h3>Diagnostics</h3><p>We find out what is wrong and tell you plainly what it needs.</p></div>
+      <div class="card"><div class="ic"><svg class="i"><use href="#check"/></svg></div><h3>Belts &amp; Hoses</h3><p>Drive belt and hose replacement to get you back on the road.</p></div>
+      <div class="card"><div class="ic"><svg class="i"><use href="#check"/></svg></div><h3>Electrical Issues</h3><p>Help with problems like power windows and other things that stop working.</p></div>
+      <div class="card"><div class="ic"><svg class="i"><use href="#check"/></svg></div><h3>General Maintenance</h3><p>Regular upkeep and repairs for cars of all kinds.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="why">
+  <div class="wrap">
+    <div class="eyebrow">Why drivers choose us</div>
+    <h2>Straight talk. <em>Fair price.</em></h2>
+    <div class="why">
+      <div><span class="num">01</span><article><h3>Honest advice</h3><p>Customers say we tell it like it is, even when that means no repair is needed.</p></article></div>
+      <div><span class="num">02</span><article><h3>Fair prices</h3><p>Reviewers say the price is fair and they do not get ripped off.</p></article></div>
+      <div><span class="num">03</span><article><h3>Quick, skilled help</h3><p>Problems get diagnosed fast by a knowledgeable team, so you are not left waiting.</p></article></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="eyebrow">Reviews</div>
+    <h2>What <em>customers</em> say</h2>
+    <div class="grid r">
+      <div class="rev">
+        <div class="stars"><svg class="i fill"><use href="#star"/></svg><svg class="i fill"><use href="#star"/></svg><svg class="i fill"><use href="#star"/></svg><svg class="i fill"><use href="#star"/></svg><svg class="i fill"><use href="#star"/></svg></div>
+        <blockquote>“The best auto repair and mechanic I’ve ever had the pleasure of knowing. Tommy will be kind and will get the job done at a fair price. It’s a no BS kind of place.”</blockquote>
+        <cite>Andrew</cite><small>Google review</small>
+      </div>
+      <div class="rev">
+        <div class="stars"><svg class="i fill"><use href="#star"/></svg><svg class="i fill"><use href="#star"/></svg><svg class="i fill"><use href="#star"/></svg><svg class="i fill"><use href="#star"/></svg><svg class="i fill"><use href="#star"/></svg></div>
+        <blockquote>“Got stranded in NJ while driving down from Albany and luckily found this mechanic. He diagnosed the issue quickly, replaced my drive belt within an hour, and had me back on the road without delay. Honest, reliable, and efficient service.”</blockquote>
+        <cite>Rxiver</cite><small>Google review</small>
+      </div>
+      <div class="rev">
+        <div class="stars"><svg class="i fill"><use href="#star"/></svg><svg class="i fill"><use href="#star"/></svg><svg class="i fill"><use href="#star"/></svg><svg class="i fill"><use href="#star"/></svg><svg class="i fill"><use href="#star"/></svg></div>
+        <blockquote>“Tommy the owner gave me a fair price for both jobs. He assisted me right away and didn’t have me waiting. He was very honest. I’m happy I found a reliable and honest mechanic in the area.”</blockquote>
+        <cite>John</cite><small>Google review</small>
+      </div>
+    </div>
+    <div class="tip"><svg class="i"><use href="#phone"/></svg><div>The shop is often busy. A customer suggests calling ahead before you bring your car in.</div></div>
+  </div>
+</section>
+
+<section class="alt" id="visit">
+  <div class="wrap">
+    <div class="eyebrow">Visit us</div>
+    <h2>Hours &amp; <em>location</em></h2>
+    <div class="two">
+      <div class="panel">
+        <h3><svg class="i"><use href="#clock"/></svg>Hours</h3>
+        <ul class="hrs">
+          <li><b>Monday</b><span>8:00 AM – 6:00 PM</span></li>
+          <li><b>Tuesday</b><span>8:00 AM – 6:00 PM</span></li>
+          <li><b>Wednesday</b><span>8:00 AM – 6:00 PM</span></li>
+          <li><b>Thursday</b><span>8:00 AM – 6:00 PM</span></li>
+          <li><b>Friday</b><span>8:00 AM – 6:00 PM</span></li>
+          <li><b>Saturday</b><span>8:00 AM – 3:00 PM</span></li>
+          <li class="closed"><b>Sunday</b><span>Closed</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3><svg class="i"><use href="#pin"/></svg>Find us</h3>
+        <address class="addr">296 Broad Ave<br>Fairview, NJ 07022</address>
+        <a class="btn btn-alt" href="https://maps.google.com/?cid=3427351336628442241&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"><svg class="i"><use href="#pin"/></svg>Get directions</a>
+        <a class="btn btn-call" href="tel:+12014966171"><svg class="i"><use href="#phone"/></svg>(201) 496-6171</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="wrap">
+    <h2>Car trouble? <em>Give us a call.</em></h2>
+    <p>Call ahead and let the shop know you are coming.</p>
+    <a class="btn btn-call" href="tel:+12014966171"><svg class="i"><use href="#phone"/></svg>(201) 496-6171</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <strong>Ace Tekk Auto Repairs</strong>
+    <a href="tel:+12014966171">(201) 496-6171</a><br>
+    296 Broad Ave, Fairview, NJ 07022
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="btn btn-call" href="tel:+12014966171"><svg class="i"><use href="#phone"/></svg>Call (201) 496-6171</a>
+</div>
+</body>
+</html>
