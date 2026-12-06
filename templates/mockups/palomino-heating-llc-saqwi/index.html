@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palomino Heating LLC | Heating &amp; AC in Jersey City, NJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2239;--navy2:#12395c;--ice:#e8f3fb;--blue:#2a8bd6;--fire:#ff6a1a;--fire2:#e84f00;--ink:#16293b;--mute:#5a6b7b;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;padding-bottom:76px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Barlow Condensed',Impact,sans-serif;line-height:1.05;letter-spacing:.01em}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+svg{width:1em;height:1em;flex:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:700;border-radius:14px;padding:16px 22px;font-size:1.05rem;min-height:56px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn svg{font-size:1.3em}
+.call{background:linear-gradient(180deg,var(--fire),var(--fire2));color:#fff;box-shadow:0 8px 22px rgba(255,106,26,.45);font-size:1.25rem}
+.call b{font-family:'Barlow Condensed',sans-serif;font-size:1.7rem;letter-spacing:.03em;font-weight:800}
+.ghost{border:2px solid rgba(255,255,255,.4);color:#fff;background:rgba(255,255,255,.07)}
+.ghost.dark{border-color:var(--navy);color:var(--navy);background:transparent}
+
+/* hero */
+.hero{position:relative;color:#fff;background:
+radial-gradient(circle at 85% 8%,rgba(42,139,214,.55),transparent 45%),
+radial-gradient(circle at 5% 100%,rgba(255,106,26,.35),transparent 40%),
+linear-gradient(160deg,var(--navy),var(--navy2));overflow:hidden;padding:26px 0 54px}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 2px,transparent 2px 22px);pointer-events:none}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,var(--blue),var(--fire))}
+.hero .wrap{position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:34px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.25rem;text-transform:uppercase;letter-spacing:.06em}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--fire),var(--blue));display:grid;place-items:center;font-style:normal}
+.logo svg{color:#fff;font-size:20px}
+.top .tcall{display:none}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:6px 14px;border-radius:99px;font-size:.85rem;font-weight:600;margin-bottom:18px}
+.badge span{width:8px;height:8px;border-radius:50%;background:#4be08a;box-shadow:0 0 0 4px rgba(75,224,138,.25)}
+.hero h1{font-size:clamp(3rem,13vw,5.6rem);font-weight:800;text-transform:uppercase;margin-bottom:14px}
+.hero h1 em{font-style:normal;color:var(--fire)}
+.hero p.lead{font-size:1.15rem;max-width:30em;color:#d3e4f2;margin-bottom:20px}
+.rating{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:26px;font-weight:600}
+.stars{display:flex;gap:2px;color:#ffc531;font-size:1.35rem}
+.cta{display:flex;flex-direction:column;gap:12px;max-width:420px}
+
+/* sections */
+section{padding:58px 0}
+.eyebrow{font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;color:var(--fire2);margin-bottom:8px}
+h2{font-size:clamp(2.1rem,8vw,3.2rem);color:var(--navy);text-transform:uppercase;font-weight:800;margin-bottom:26px}
+.grid{display:grid;gap:14px}
+.card{background:#fff;border:1px solid #d9e6f0;border-radius:18px;padding:22px;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--blue),var(--fire))}
+.card h3{font-size:1.55rem;color:var(--navy);margin-bottom:6px;font-weight:700}
+.card p{color:var(--mute)}
+#services{background:var(--ice)}
+#services .card{background:#fff}
+
+.why{background:var(--navy);color:#fff;position:relative}
+.why:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 0,rgba(42,139,214,.4),transparent 50%)}
+.why .wrap{position:relative}
+.why h2{color:#fff}
+.why .eyebrow{color:#ffa56b}
+.pt{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:20px}
+.pt .ck{width:42px;height:42px;border-radius:12px;background:var(--fire);display:grid;place-items:center;font-size:24px;flex:none}
+.pt h3{font-size:1.5rem;font-weight:700;margin-bottom:4px}
+.pt p{color:#cfe0ee}
+
+.rev{display:flex;flex-direction:column;gap:14px;background:#fff;border-radius:18px;padding:22px;border:1px solid #d9e6f0;box-shadow:0 10px 26px rgba(11,34,57,.07)}
+.rev .stars{font-size:1.1rem}
+.rev blockquote{font-size:1.02rem}
+.rev footer{margin-top:auto;font-weight:700;color:var(--navy)}
+.rev footer small{display:block;font-weight:500;color:var(--mute)}
+#reviews{background:linear-gradient(180deg,#fff,var(--ice))}
+.sum{display:flex;align-items:center;gap:10px;margin:-10px 0 24px;font-weight:600;flex-wrap:wrap}
+
+.loc{display:grid;gap:18px}
+.hours{list-style:none;border:1px solid #d9e6f0;border-radius:18px;overflow:hidden}
+.hours li{display:flex;justify-content:space-between;padding:12px 18px;border-bottom:1px solid #e6eef5;font-size:.98rem}
+.hours li:last-child{border:0}
+.hours li:nth-child(odd){background:#f5f9fc}
+.hours b{color:#13824a}
+.addr{background:var(--navy);color:#fff;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.addr h3{font-size:1.7rem;font-weight:700}
+.addr p{display:flex;gap:10px;color:#d3e4f2}
+.addr p svg{font-size:1.4em;color:var(--fire);margin-top:2px}
+
+.final{text-align:center;background:linear-gradient(135deg,var(--fire),var(--fire2));color:#fff;padding:54px 0}
+.final h2{color:#fff;margin-bottom:8px}
+.final p{margin-bottom:22px;font-size:1.1rem}
+.final .btn{background:#fff;color:var(--fire2);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.final .btn b{color:var(--navy)}
+
+footer.site{background:#07162a;color:#a9bccd;padding:30px 0;font-size:.95rem}
+footer.site strong{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;letter-spacing:.05em;text-transform:uppercase;display:block;margin-bottom:6px}
+footer.site a{text-decoration:none;color:#fff}
+
+/* sticky bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(7,22,42,.96);backdrop-filter:blur(8px);display:flex;gap:10px}
+.bar .btn{flex:1;min-height:52px;padding:12px;font-size:1rem}
+.bar .call{flex:2;font-size:1.05rem}
+.bar .call b{font-size:1.35rem}
+
+@media(min-width:720px){
+ body{padding-bottom:0}
+ .bar{display:none}
+ .top .tcall{display:inline-flex;min-height:48px;padding:10px 20px;font-size:1rem}
+ .top .tcall b{font-size:1.4rem}
+ .cta{flex-direction:row;max-width:none}
+ .hero{padding:34px 0 90px}
+ section{padding:84px 0}
+ .g3{grid-template-columns:repeat(3,1fr)}
+ .g2{grid-template-columns:repeat(2,1fr)}
+ .loc{grid-template-columns:1fr 1fr}
+}
+@media(min-width:720px){.svc{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div style="position:relative;z-index:9999;background:#03050B;color:#E6ECF5;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px;border-bottom:2px solid #1E8BFF">Concept preview designed by <span style="color:#4FB3FF">C2 Digital Studio</span> for Palomino Heating LLC &middot; Not the official website &middot; <a href="tel:+16098640156" style="color:#4FB3FF">(609) 864-0156</a></div>
+
+<header class="hero">
+ <div class="wrap">
+  <div class="top">
+   <div class="logo"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg></i>Palomino Heating</div>
+   <a class="btn call tcall" href="tel:+12018520606"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><b>(201) 852-0606</b></a>
+  </div>
+
+  <div class="badge"><span></span>Open 24 hours, 7 days a week</div>
+  <h1>Palomino<br><em>Heating</em> LLC</h1>
+  <p class="lead">Heating, boiler and AC repair for homes and multi-family buildings in Jersey City, NJ.</p>
+
+  <div class="rating">
+   <div class="stars" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.6 5.7 21.3l1.5-7.1L1.8 9.4 9 8.6z"/></svg>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.6 5.7 21.3l1.5-7.1L1.8 9.4 9 8.6z"/></svg>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.6 5.7 21.3l1.5-7.1L1.8 9.4 9 8.6z"/></svg>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.6 5.7 21.3l1.5-7.1L1.8 9.4 9 8.6z"/></svg>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.6 5.7 21.3l1.5-7.1L1.8 9.4 9 8.6z"/></svg>
+   </div>
+   <span>4.9 on Google (223 reviews)</span>
+  </div>
+
+  <div class="cta">
+   <a class="btn call" href="tel:+12018520606"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call <b>(201) 852-0606</b></a>
+   <a class="btn ghost" href="https://maps.google.com/?cid=7080109981246151767&amp;g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.5 2.5 0 0 1 0 5z"/></svg>Get directions</a>
+  </div>
+ </div>
+</header>
+
+<section id="services">
+ <div class="wrap">
+  <div class="eyebrow">What we do</div>
+  <h2>Heating &amp; cooling services</h2>
+  <div class="grid svc">
+   <div class="card"><h3>Oil burner repair</h3><p>Repairs and service for home oil burners that are not running right.</p></div>
+   <div class="card"><h3>Boiler repair</h3><p>Help for steam and other boilers when the heat goes out.</p></div>
+   <div class="card"><h3>No-heat service calls</h3><p>Call us when the building is cold and we will work to get the heat back on.</p></div>
+   <div class="card"><h3>AC repair</h3><p>Troubleshooting and repair so your cooling works when summer hits.</p></div>
+   <div class="card"><h3>AC condenser replacement</h3><p>Replacement of worn-out outdoor AC condenser units.</p></div>
+   <div class="card"><h3>Multi-family buildings</h3><p>Heating service for landlords and tenants in multi-family homes.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="why">
+ <div class="wrap">
+  <div class="eyebrow">Why customers choose us</div>
+  <h2>What people say matters</h2>
+  <div class="grid g3">
+   <div class="pt"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></div><div><h3>Quick and responsive</h3><p>Customers say they were scheduled right away and the problem was fixed fast.</p></div></div>
+   <div class="pt"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></div><div><h3>Friendly and professional</h3><p>Clear explanations, helpful advice, and follow-up to make sure everything works.</p></div></div>
+   <div class="pt"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></div><div><h3>Affordable cost</h3><p>Reviewers describe the cost as affordable with great service.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="reviews">
+ <div class="wrap">
+  <div class="eyebrow">Reviews</div>
+  <h2>Customers recommend us</h2>
+  <div class="sum"><div class="stars" style="color:#f5a800;font-size:1.2rem" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.6 5.7 21.3l1.5-7.1L1.8 9.4 9 8.6z"/></svg></div>4.9 on Google (223 reviews)</div>
+  <div class="grid g3">
+   <div class="rev">
+    <div class="stars" style="color:#f5a800" aria-label="5 stars">
+     <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.6 5.7 21.3l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.6 5.7 21.3l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.6 5.7 21.3l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.6 5.7 21.3l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.6 5.7 21.3l1.5-7.1L1.8 9.4 9 8.6z"/></svg>
+    </div>
+    <blockquote>&ldquo;Twice I needed help with my home oil burner and twice Jose was the man for the job with advice and guidance. If you need your oil burner repaired this is the company. I highly recommend.&rdquo;</blockquote>
+    <footer>Keith<small>Google review</small></footer>
+   </div>
+   <div class="rev">
+    <div class="stars" style="color:#f5a800" aria-label="5 stars">
+     <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.6 5.7 21.3l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.6 5.7 21.3l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.6 5.7 21.3l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.6 5.7 21.3l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.6 5.7 21.3l1.5-7.1L1.8 9.4 9 8.6z"/></svg>
+    </div>
+    <blockquote>&ldquo;Jose was responsive, timely, and professional. He replaced my AC condenser and even came back several times to troubleshoot issues to make sure everything was in working order. Highly recommend and would definitely call again!&rdquo;</blockquote>
+    <footer>Isaac<small>Google review</small></footer>
+   </div>
+   <div class="rev">
+    <div class="stars" style="color:#f5a800" aria-label="5 stars">
+     <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.6 5.7 21.3l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.6 5.7 21.3l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.6 5.7 21.3l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.6 5.7 21.3l1.5-7.1L1.8 9.4 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.6 5.7 21.3l1.5-7.1L1.8 9.4 9 8.6z"/></svg>
+    </div>
+    <blockquote>&ldquo;He was super friendly and explained to my tenants what he was doing&hellip; Jose fixed the issue and called me and informed me it was fixed. Cost affordable and great service definitely recommended these guys.&rdquo;</blockquote>
+    <footer>Ian<small>Google review</small></footer>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="visit">
+ <div class="wrap">
+  <div class="eyebrow">Hours &amp; location</div>
+  <h2>Find us in Jersey City</h2>
+  <div class="loc">
+   <ul class="hours">
+    <li><span>Monday</span><b>Open 24 hours</b></li>
+    <li><span>Tuesday</span><b>Open 24 hours</b></li>
+    <li><span>Wednesday</span><b>Open 24 hours</b></li>
+    <li><span>Thursday</span><b>Open 24 hours</b></li>
+    <li><span>Friday</span><b>Open 24 hours</b></li>
+    <li><span>Saturday</span><b>Open 24 hours</b></li>
+    <li><span>Sunday</span><b>Open 24 hours</b></li>
+   </ul>
+   <div class="addr">
+    <h3>Palomino Heating LLC</h3>
+    <p><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.5 2.5 0 0 1 0 5z"/></svg><span>228 Cator Ave<br>Jersey City, NJ 07305</span></p>
+    <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><circle cx="12" cy="12" r="9.500"/><path d="M12 7v5l3.500 2"/></svg><span>Open 24 hours, every day</span></p>
+    <a class="btn call" href="https://maps.google.com/?cid=7080109981246151767&amp;g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.5 2.5 0 0 1 0 5z"/></svg>Get directions</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="final">
+ <div class="wrap">
+  <h2>Heat or AC not working?</h2>
+  <p>Give us a call, any day of the week.</p>
+  <a class="btn" href="tel:+12018520606"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span style="font-size:1.25rem">Call <b style="font-family:'Barlow Condensed',sans-serif;font-size:1.8rem">(201) 852-0606</b></span></a>
+ </div>
+</div>
+
+<footer class="site">
+ <div class="wrap">
+  <strong>Palomino Heating LLC</strong>
+  <a href="tel:+12018520606">(201) 852-0606</a><br>
+  228 Cator Ave, Jersey City, NJ 07305
+ </div>
+</footer>
+
+<div class="bar">
+ <a class="btn call" href="tel:+12018520606"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call <b>(201) 852-0606</b></a>
+ <a class="btn ghost" href="https://maps.google.com/?cid=7080109981246151767&amp;g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.5 2.5 0 0 1 0 5z"/></svg>Map</a>
+</div>
+
+</body>
+</html>
