@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palomino Heating LLC | Heating &amp; Cooling in Jersey City, NJ</title>
+<meta name="description" content="Palomino Heating LLC - heating and cooling repair in Jersey City, NJ. 4.9 on Google from 223 reviews. Call (201) 852-0606.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#0b5fc4;
+  --brand-dark:#084a9c;
+  --tint:#eef5fd;
+  --ink:#16202e;
+  --muted:#52606f;
+  --line:#e3e8ee;
+  --soft:#f7f8fa;
+  --star:#f5a623;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color:var(--ink);background:#fff;line-height:1.6;
+  padding-bottom:84px;-webkit-text-size-adjust:100%;
+}
+h1,h2,h3{font-family:'Plus Jakarta Sans','Inter',sans-serif;line-height:1.12;letter-spacing:-.02em}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+svg.i{width:1em;height:1em;fill:currentColor;flex:none}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  text-decoration:none;font-weight:600;border-radius:14px;
+  padding:16px 22px;white-space:nowrap;font-size:1rem;
+  transition:transform .15s,box-shadow .15s,background .15s;
+}
+.btn:active{transform:scale(.98)}
+.btn-call{
+  background:var(--brand);color:#fff;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;
+  font-size:clamp(1.15rem,6vw,1.5rem);
+  box-shadow:0 10px 24px rgba(11,95,196,.28);
+  width:100%;
+}
+.btn-call:hover{background:var(--brand-dark)}
+.btn-call svg{width:1.1em;height:1.1em}
+.btn-alt{
+  background:#fff;color:var(--brand);border:2px solid var(--brand);width:100%;
+}
+.btn-alt:hover{background:var(--tint)}
+.btn-alt svg{width:1.15em;height:1.15em}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;background:#fff;
+  padding:34px 0 44px;
+  border-bottom:1px solid var(--line);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:36px 36px;opacity:.45;
+  -webkit-mask-image:radial-gradient(circle at 85% 10%,#000,transparent 65%);
+  mask-image:radial-gradient(circle at 85% 10%,#000,transparent 65%);
+}
+.blob{position:absolute;border-radius:50%;pointer-events:none}
+.blob.b1{width:320px;height:320px;right:-120px;top:-110px;background:var(--tint)}
+.blob.b2{width:150px;height:150px;left:-70px;bottom:-60px;border:22px solid var(--tint)}
+.hero .wrap{position:relative;z-index:1}
+.tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--tint);color:var(--brand-dark);
+  font-weight:600;font-size:.82rem;padding:7px 12px;border-radius:99px;margin-bottom:18px;
+}
+.tag svg{width:14px;height:14px}
+h1{font-size:clamp(2.3rem,11.5vw,4.4rem);font-weight:800;margin-bottom:14px}
+h1 span{color:var(--brand)}
+.lead{font-size:1.08rem;color:var(--muted);max-width:34em;margin-bottom:20px}
+.rating{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:24px;font-weight:600;font-size:.95rem}
+.stars{display:inline-flex;gap:2px;color:var(--star);font-size:1.25rem}
+.cta{display:grid;gap:12px;max-width:420px}
+
+/* sections */
+section{padding:56px 0}
+.alt{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eyebrow{
+  display:inline-block;color:var(--brand);font-weight:600;font-size:.8rem;
+  letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;
+  padding-left:30px;position:relative;
+}
+.eyebrow::before{content:"";position:absolute;left:0;top:50%;width:22px;height:3px;background:var(--brand);border-radius:2px}
+h2{font-size:clamp(1.65rem,7vw,2.5rem);font-weight:800;margin-bottom:26px}
+
+.grid{display:grid;gap:14px}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;
+  box-shadow:0 4px 14px rgba(22,32,46,.04);
+  border-top:4px solid var(--brand);
+}
+.card h3{font-size:1.1rem;margin:12px 0 6px}
+.card p{color:var(--muted);font-size:.97rem}
+.ico{
+  width:46px;height:46px;border-radius:12px;background:var(--tint);color:var(--brand);
+  display:grid;place-items:center;font-size:1.35rem;
+}
+
+/* why */
+.why{display:grid;gap:18px}
+.why-item{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;}
+.why-item .num{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.1rem;
+  width:42px;height:42px;border-radius:50%;background:var(--brand);color:#fff;
+  display:grid;place-items:center;flex:none;
+}
+.why-item h3{font-size:1.1rem;margin-bottom:4px}
+.why-item p{color:var(--muted);font-size:.97rem}
+
+/* reviews */
+.rev{
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;
+  box-shadow:0 8px 22px rgba(22,32,46,.06);position:relative;display:flex;flex-direction:column;
+}
+.rev::before{
+  content:"\201C";position:absolute;right:18px;top:0;font-family:Georgia,serif;
+  font-size:4.5rem;color:var(--tint);line-height:1;
+}
+.rev .stars{font-size:1.05rem;margin-bottom:10px}
+.rev p{font-size:1rem;margin-bottom:16px;position:relative}
+.rev .who{margin-top:auto;font-weight:600;font-size:.92rem}
+.rev .who small{display:block;color:var(--muted);font-weight:400;font-size:.82rem}
+
+/* hours/location */
+.two{display:grid;gap:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 4px 14px rgba(22,32,46,.04)}
+.panel h3{display:flex;align-items:center;gap:10px;font-size:1.2rem;margin-bottom:14px}
+.panel h3 svg{color:var(--brand);width:1.3em;height:1.3em}
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.97rem}
+.hours li:last-child{border-bottom:0}
+.hours b{font-weight:600;color:var(--brand-dark)}
+.addr{font-style:normal;font-size:1.05rem;margin-bottom:18px}
+.panel .btn{width:100%}
+
+/* final call */
+.final{text-align:center;background:var(--tint);border-radius:22px;padding:34px 20px;border:1px solid #d6e6f9}
+.final h2{margin-bottom:10px}
+.final p{color:var(--muted);margin-bottom:20px}
+.final .btn-call{max-width:380px}
+
+/* footer */
+footer{background:#f1f3f6;border-top:1px solid var(--line);padding:32px 0;font-size:.95rem;color:var(--muted)}
+footer strong{display:block;color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;font-size:1.15rem;margin-bottom:6px}
+footer a{text-decoration:none;color:var(--brand-dark);font-weight:600}
+
+/* sticky bar */
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;
+  border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(22,32,46,.08);
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+}
+.bar .btn{width:100%;padding:14px 18px;font-size:clamp(1.05rem,5.5vw,1.3rem)}
+
+@media(min-width:700px){
+  .grid.s{grid-template-columns:repeat(2,1fr)}
+  .grid.r{grid-template-columns:repeat(3,1fr)}
+  .why{grid-template-columns:repeat(3,1fr)}
+  .why-item{flex-direction:column}
+  .two{grid-template-columns:1fr 1fr}
+  .cta{grid-template-columns:1fr 1fr;max-width:640px}
+  .btn-call{font-size:1.3rem}
+  .hero{padding:80px 0 90px}
+  section{padding:76px 0}
+}
+@media(min-width:900px){
+  .grid.s{grid-template-columns:repeat(3,1fr)}
+  body{padding-bottom:0}
+  .bar{display:none}
+}
+</style>
+<style>h1,h2,h3{overflow-wrap:break-word;word-break:break-word;hyphens:auto}body{overflow-x:hidden}</style>
+</head>
+<body>
+<div style="position:relative;z-index:9999;background:#03050B;color:#E6ECF5;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px;border-bottom:2px solid #1E8BFF">Concept preview designed by <span style="color:#4FB3FF">C2 Digital Studio</span> for Palomino Heating LLC &middot; Not the official website &middot; <a href="tel:+16098640156" style="color:#4FB3FF">(609) 864-0156</a></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1z"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25c1.1.37 2.3.57 3.6.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 5v5.2l4 2.4-.9 1.5L11 13V7z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M9.2 16.6L4.9 12.3l-1.9 1.9 6.2 6.2L21 8.6l-1.9-1.9z"/></symbol>
+</svg>
+
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap">
+    <div class="tag"><svg class="i"><use href="#clock"/></svg>Listed as open 24 hours, 7 days</div>
+    <h1>Palomino <span>Heating</span> LLC</h1>
+    <p class="lead">Heating and cooling repair for homes and multi-family buildings in Jersey City, NJ.</p>
+    <div class="rating">
+      <span class="stars" aria-hidden="true">
+        <svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg>
+      </span>
+      <span>4.9 on Google (223 reviews)</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-call" href="tel:+12018520606"><svg class="i"><use href="#phone"/></svg>(201) 852-0606</a>
+      <a class="btn btn-alt" href="https://maps.google.com/?cid=7080109981246151767&amp;g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"><svg class="i"><use href="#pin"/></svg>Get directions</a>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <span class="eyebrow">Services</span>
+    <h2>Heating and cooling help, when you need it</h2>
+    <div class="grid s">
+      <div class="card"><div class="ico"><svg class="i"><use href="#phone"/></svg></div><h3>Heating repair</h3><p>Fast diagnosis and repair when your heat stops working.</p></div>
+      <div class="card"><div class="ico"><svg class="i"><use href="#check"/></svg></div><h3>Oil burner service</h3><p>Repairs and advice for home oil burners.</p></div>
+      <div class="card"><div class="ico"><svg class="i"><use href="#clock"/></svg></div><h3>Boiler repair</h3><p>Help with steam boilers that are not heating properly.</p></div>
+      <div class="card"><div class="ico"><svg class="i"><use href="#star"/></svg></div><h3>AC repair and replacement</h3><p>Troubleshooting AC problems and replacing parts like condensers.</p></div>
+      <div class="card"><div class="ico"><svg class="i"><use href="#pin"/></svg></div><h3>Multi-family buildings</h3><p>Heating service for apartment buildings and rental properties.</p></div>
+      <div class="card"><div class="ico"><svg class="i"><use href="#check"/></svg></div><h3>Troubleshooting</h3><p>Checking that everything is working properly after the repair.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="why">
+  <div class="wrap">
+    <span class="eyebrow">Why customers choose us</span>
+    <h2>What people say again and again</h2>
+    <div class="why">
+      <div class="why-item"><div class="num">1</div><div><h3>Quick and responsive</h3><p>Customers describe a team that is timely and gets to the problem fast.</p></div></div>
+      <div class="why-item"><div class="num">2</div><div><h3>Friendly and clear</h3><p>Problems are explained in plain words, and customers are kept informed.</p></div></div>
+      <div class="why-item"><div class="num">3</div><div><h3>Affordable and reliable</h3><p>Reviewers call the cost affordable and come back to call again.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <span class="eyebrow">Reviews</span>
+    <h2>4.9 stars from 223 Google reviews</h2>
+    <div class="grid r">
+      <article class="rev">
+        <div class="stars" aria-label="5 stars"><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg></div>
+        <p>Twice I needed help with my home oil burner and twice Jose was the man for the job with advice and guidance. If you need your oil burner repaired this is the company. I highly recommend.</p>
+        <div class="who">Keith<small>Google review</small></div>
+      </article>
+      <article class="rev">
+        <div class="stars" aria-label="5 stars"><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg></div>
+        <p>Jose was responsive, timely, and professional. He replaced my AC condenser and even came back several times to troubleshoot issues to make sure everything was in working order. Highly recommend and would definitely call again!</p>
+        <div class="who">Isaac<small>Google review</small></div>
+      </article>
+      <article class="rev">
+        <div class="stars" aria-label="5 stars"><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg></div>
+        <p>He was super friendly and explained to my tenants what he was doing. In less than 10 minutes Jose fixed the issue and called me to let me know. Cost affordable and great service, definitely recommended.</p>
+        <div class="who">Ian<small>Google review</small></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="visit">
+  <div class="wrap">
+    <span class="eyebrow">Hours &amp; location</span>
+    <h2>Find us in Jersey City</h2>
+    <div class="two">
+      <div class="panel">
+        <h3><svg class="i"><use href="#clock"/></svg>Hours</h3>
+        <ul class="hours">
+          <li><span>Monday</span><b>Open 24 hours</b></li>
+          <li><span>Tuesday</span><b>Open 24 hours</b></li>
+          <li><span>Wednesday</span><b>Open 24 hours</b></li>
+          <li><span>Thursday</span><b>Open 24 hours</b></li>
+          <li><span>Friday</span><b>Open 24 hours</b></li>
+          <li><span>Saturday</span><b>Open 24 hours</b></li>
+          <li><span>Sunday</span><b>Open 24 hours</b></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3><svg class="i"><use href="#pin"/></svg>Location</h3>
+        <address class="addr">Palomino Heating LLC<br>228 Cator Ave<br>Jersey City, NJ 07305</address>
+        <a class="btn btn-alt" href="https://maps.google.com/?cid=7080109981246151767&amp;g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"><svg class="i"><use href="#pin"/></svg>Get directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="final">
+      <h2>Heat or AC giving you trouble?</h2>
+      <p>Give Palomino Heating a call.</p>
+      <a class="btn btn-call" style="margin:0 auto" href="tel:+12018520606"><svg class="i"><use href="#phone"/></svg>(201) 852-0606</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong>Palomino Heating LLC</strong>
+    <a href="tel:+12018520606">(201) 852-0606</a><br>
+    228 Cator Ave, Jersey City, NJ 07305
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="btn btn-call" href="tel:+12018520606"><svg class="i"><use href="#phone"/></svg>Call (201) 852-0606</a>
+</div>
+
+</body>
+</html>
