@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JOE G Auto Repair | Jersey City, NJ</title>
+<meta name="description" content="JOE G Auto Repair on Fleet St in Jersey City, NJ. Car repair and maintenance rated 4.9 on Google. Call (201) 963-8414.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#d9480f;--brand-dark:#b43a0a;--tint:#fff4ec;--ink:#14181f;--muted:#4b5360;--line:#e6e8ec;--soft:#f7f8fa}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',system-ui,sans-serif;background:#fff;color:var(--ink);line-height:1.55;font-size:17px;padding-bottom:84px;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;line-height:1.02;letter-spacing:.01em}
+a{color:inherit}
+svg{display:block;flex-shrink:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.stripe{height:10px;background:repeating-linear-gradient(-45deg,var(--brand) 0 14px,#fff 14px 28px)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;border-radius:10px;padding:15px 22px;white-space:nowrap;line-height:1;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:translateY(1px)}
+.btn-call{background:var(--brand);color:#fff;font-size:clamp(23px,7.2vw,32px);box-shadow:0 6px 0 var(--brand-dark),0 12px 22px rgba(217,72,15,.22);width:100%}
+.btn-call svg{width:clamp(22px,6vw,28px);height:clamp(22px,6vw,28px)}
+.btn-ghost{background:#fff;color:var(--ink);border:2px solid var(--ink);font-size:clamp(19px,5.4vw,22px);width:100%}
+.btn-ghost svg{width:20px;height:20px;color:var(--brand)}
+.btns{display:grid;gap:16px;margin-top:26px;max-width:460px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:#fff;padding:34px 0 46px}
+.hero::before{content:"";position:absolute;right:-120px;top:-110px;width:360px;height:360px;border-radius:50%;border:44px solid var(--tint);box-shadow:0 0 0 30px #fffaf6}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(#fff,#fff0);background-image:radial-gradient(#f0e3da 1.5px,transparent 1.6px);background-size:18px 18px;opacity:.7;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000)}
+.hero .wrap{position:relative;z-index:1}
+.tag{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-dark);background:var(--tint);padding:7px 12px;border-radius:99px}
+.tag svg{width:15px;height:15px}
+h1{font-size:clamp(54px,19vw,112px);font-weight:800;margin-top:18px}
+h1 span{color:var(--brand)}
+.lead{font-size:clamp(18px,4.8vw,22px);color:var(--muted);margin-top:14px;max-width:520px}
+.rating{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:18px;font-weight:600}
+.stars{display:flex;gap:2px;color:#f59f00}
+.stars svg{width:22px;height:22px}
+
+/* sections */
+section{padding:54px 0}
+.alt{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eyebrow{font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-dark);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:4px;background:var(--brand);border-radius:2px}
+h2{font-size:clamp(36px,10vw,54px);font-weight:800;margin:10px 0 28px}
+.grid{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:12px;padding:22px;box-shadow:0 6px 18px rgba(20,24,31,.05)}
+.ico{width:46px;height:46px;border-radius:10px;background:var(--tint);color:var(--brand);display:grid;place-items:center;margin-bottom:14px}
+.ico svg{width:24px;height:24px}
+h3{font-size:26px;font-weight:700;margin-bottom:6px}
+.card p{color:var(--muted)}
+
+/* why */
+.why{display:grid;gap:14px}
+.why div{display:flex;gap:16px;align-items:flex-start;background:var(--soft);border-left:5px solid var(--brand);border-radius:0 12px 12px 0;padding:20px}
+.alt .why div{background:#fff}
+.num{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:44px;line-height:.9;color:var(--brand)}
+.why h3{margin-bottom:4px}
+.why p{color:var(--muted)}
+
+/* reviews */
+.rev{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 6px 18px rgba(20,24,31,.05);display:flex;flex-direction:column;gap:14px;position:relative}
+.rev .stars svg{width:20px;height:20px}
+.rev blockquote{font-size:17px}
+.rev cite{font-style:normal;font-weight:600;margin-top:auto}
+.rev cite small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+
+/* location */
+.loc{display:grid;gap:22px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 6px 18px rgba(20,24,31,.05)}
+.panel h3{display:flex;align-items:center;gap:10px}
+.panel h3 svg{width:24px;height:24px;color:var(--brand)}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+td{padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+td:last-child{text-align:right;font-weight:600}
+tr:last-child td{border-bottom:0}
+.closed td:last-child{color:var(--brand-dark)}
+address{font-style:normal;font-size:19px;margin:10px 0 18px}
+
+.cta{text-align:center;background:var(--tint);border-top:1px solid #f6dccb;border-bottom:1px solid #f6dccb}
+.cta h2{margin-bottom:10px}
+.cta p{color:var(--muted);margin-bottom:24px}
+.cta .btns{margin:0 auto}
+
+footer{background:#eef0f3;color:var(--ink);padding:36px 0 30px;font-size:15px}
+footer .wrap{display:grid;gap:8px}
+footer strong{font-family:'Barlow Condensed',sans-serif;font-size:26px;text-transform:uppercase;letter-spacing:.02em}
+footer a{font-weight:600;text-decoration:none;color:var(--brand-dark)}
+
+/* sticky bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(20,24,31,.1);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.bar .btn{width:100%;font-size:clamp(21px,6.4vw,26px);padding:14px 16px;box-shadow:none;background:var(--brand)}
+
+@media(min-width:600px){
+  .grid.s{grid-template-columns:repeat(2,1fr)}
+  .btns{grid-template-columns:1fr 1fr;max-width:none}
+  .btn-call{font-size:26px}
+}
+@media(min-width:900px){
+  body{padding-bottom:0}
+  .bar{display:none}
+  .hero{padding:70px 0 84px}
+  .grid.s{grid-template-columns:repeat(3,1fr)}
+  .grid.r{grid-template-columns:repeat(3,1fr)}
+  .why{grid-template-columns:repeat(3,1fr)}
+  .why div{flex-direction:column;border-left:0;border-top:5px solid var(--brand);border-radius:0 0 12px 12px}
+  .loc{grid-template-columns:1fr 1fr}
+  .btns{max-width:620px}
+  section{padding:76px 0}
+}
+@media(min-width:600px) and (max-width:899px){.grid.r{grid-template-columns:1fr}}
+</style>
+<style>h1,h2,h3{overflow-wrap:break-word;word-break:break-word;hyphens:auto}body{overflow-x:hidden}</style>
+</head>
+<body>
+<div style="position:relative;z-index:9999;background:#03050B;color:#E6ECF5;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px;border-bottom:2px solid #1E8BFF">Concept preview designed by <span style="color:#4FB3FF">C2 Digital Studio</span> for JOE G Auto Repair &middot; Not the official website &middot; <a href="tel:+16098640156" style="color:#4FB3FF">(609) 864-0156</a></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.95 6.2 6.8.85-5 4.7 1.3 6.75L12 17.6 5.95 21l1.3-6.75-5-4.7 6.8-.85z"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 5v5.2l4 2.4-.9 1.5L11 13V7z"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.5l5 5 10-11"/></symbol>
+  </defs>
+</svg>
+
+<div class="stripe"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag"><svg><use href="#pin"/></svg>Jersey City, NJ</span>
+    <h1>JOE G <span>Auto Repair</span></h1>
+    <p class="lead">Car repair and maintenance on Fleet St in Jersey City. Honest work at a fair price.</p>
+    <div class="rating">
+      <div class="stars" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+      <span>4.9 on Google (131 reviews)</span>
+    </div>
+    <div class="btns">
+      <a class="btn btn-call" href="tel:+12019638414"><svg><use href="#phone"/></svg>(201) 963-8414</a>
+      <a class="btn btn-ghost" href="https://maps.google.com/?cid=10429942488264380509&amp;g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"><svg><use href="#pin"/></svg>Get directions</a>
+    </div>
+  </div>
+</header>
+
+<section class="alt" id="services">
+  <div class="wrap">
+    <div class="eyebrow">What we do</div>
+    <h2>Repair &amp; maintenance services</h2>
+    <div class="grid s">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><use href="#check"/></svg></div><h3>Engine repair</h3><p>Diagnosis and repair of engine problems, leaks and worn parts.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><use href="#check"/></svg></div><h3>Transmission work</h3><p>Transmission repair and replacement to get your car shifting right again.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><use href="#check"/></svg></div><h3>Suspension &amp; axles</h3><p>Fixes for axles, motor mounts and suspension parts for a smoother, safer ride.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><use href="#check"/></svg></div><h3>Brakes</h3><p>Brake inspection and repair so your car stops the way it should.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><use href="#check"/></svg></div><h3>Routine maintenance</h3><p>Oil changes and regular upkeep to keep your car on the road.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><use href="#check"/></svg></div><h3>Electrical &amp; repairs</h3><p>Gauges, lights, locks and other repairs that need a careful eye.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="eyebrow">Why customers choose us</div>
+    <h2>Straight talk. Fair price.</h2>
+    <div class="why">
+      <div><span class="num">01</span><div style="all:unset"><h3>Honest</h3><p>Customers say Joe earns their trust and tells it like it is.</p></div></div>
+      <div><span class="num">02</span><div style="all:unset"><h3>Fair prices</h3><p>Reviewers call the prices reasonable and say they beat other shops.</p></div></div>
+      <div><span class="num">03</span><div style="all:unset"><h3>Quick, quality work</h3><p>Cars come back done on time and running like new.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="reviews">
+  <div class="wrap">
+    <div class="eyebrow">Reviews</div>
+    <h2>What drivers say</h2>
+    <div class="grid r">
+      <figure class="rev">
+        <div class="stars" aria-label="5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+        <blockquote>“Joe saved my 2005 Honda Civic. He was honest, reliable, and very helpful and friendly every time I needed a mechanic… he fixed it up and was very affordable.”</blockquote>
+        <cite>Heel<small>Google review</small></cite>
+      </figure>
+      <figure class="rev">
+        <div class="stars" aria-label="5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+        <blockquote>“Joe, the owner, did an excellent job fixing the front axles on my car. He was professional, honest, and got the work done in a timely manner. The price was very reasonable compared to other shops I called.”</blockquote>
+        <cite>James<small>Google review</small></cite>
+      </figure>
+      <figure class="rev">
+        <div class="stars" aria-label="5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+        <blockquote>“Nicest, most honest auto repair in the area! Joe earned my trust and went above and beyond for my car.”</blockquote>
+        <cite>Eliza<small>Google review</small></cite>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="eyebrow">Visit us</div>
+    <h2>Hours &amp; location</h2>
+    <div class="loc">
+      <div class="panel">
+        <h3><svg><use href="#clock"/></svg>Hours</h3>
+        <table>
+          <tr><td>Monday</td><td>9:00 AM – 5:00 PM</td></tr>
+          <tr><td>Tuesday</td><td>9:00 AM – 5:00 PM</td></tr>
+          <tr><td>Wednesday</td><td>9:00 AM – 5:00 PM</td></tr>
+          <tr><td>Thursday</td><td>9:00 AM – 5:00 PM</td></tr>
+          <tr><td>Friday</td><td>9:00 AM – 5:00 PM</td></tr>
+          <tr><td>Saturday</td><td>9:00 AM – 5:00 PM</td></tr>
+          <tr class="closed"><td>Sunday</td><td>Closed</td></tr>
+        </table>
+      </div>
+      <div class="panel">
+        <h3><svg><use href="#pin"/></svg>Location</h3>
+        <address>89 Fleet St<br>Jersey City, NJ 07306</address>
+        <a class="btn btn-ghost" href="https://maps.google.com/?cid=10429942488264380509&amp;g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"><svg><use href="#pin"/></svg>Get directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Car acting up? Call Joe.</h2>
+    <p>Rated 4.9 on Google by 131 customers.</p>
+    <div class="btns">
+      <a class="btn btn-call" href="tel:+12019638414"><svg><use href="#phone"/></svg>(201) 963-8414</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong>JOE G Auto Repair</strong>
+    <div><a href="tel:+12019638414">(201) 963-8414</a></div>
+    <div>89 Fleet St, Jersey City, NJ 07306</div>
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="btn btn-call" href="tel:+12019638414"><svg><use href="#phone"/></svg>Call (201) 963-8414</a>
+</div>
+</body>
+</html>
