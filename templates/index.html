@@ -176,6 +176,18 @@ body{overflow-x:hidden}
 .plan .btn{width:100%;justify-content:center}
 .founding{max-width:760px;margin:36px auto 0;text-align:center;padding:16px 24px;border:1.5px dashed rgba(46,140,255,.45);border-radius:16px;color:#DCE3EE;font-size:17px}
 .founding b{color:var(--blue-hi)}
+
+/* founder */
+.founder{display:grid;grid-template-columns:minmax(260px,400px) 1fr;gap:64px;align-items:center;max-width:1000px;margin:0 auto}
+@media (max-width:820px){.founder{grid-template-columns:1fr;gap:36px}}
+.photo{position:relative;border-radius:22px;padding:3px;background:linear-gradient(160deg,var(--blue-hi),rgba(30,139,255,.15) 45%,var(--blue));box-shadow:0 0 40px rgba(30,139,255,.35)}
+.photo img{width:100%;border-radius:19px;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.photo::after{content:"";position:absolute;inset:3px;border-radius:19px;background:linear-gradient(180deg,transparent 60%,rgba(3,5,11,.55));pointer-events:none}
+.founder .hl{font-size:clamp(42px,5.4vw,64px)}
+.founder .name{margin:14px 0 22px;font-family:Michroma,sans-serif;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:#C7D6EA}
+.founder p.bio{color:#DCE3EE;font-size:19px;margin:0 0 18px}
+.creds{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 30px;padding:0;list-style:none}
+.creds li{padding:7px 14px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;color:#DCE3EE;background:rgba(7,12,24,.8)}
 </style>
 </head>
 <body>
@@ -190,6 +202,7 @@ body{overflow-x:hidden}
       <a href="#services">Services</a>
       <a href="#partnership">Partnership</a>
       <a href="#why">Why us</a>
+      <a href="#about">About</a>
       <a href="#pricing">Pricing</a>
       <a href="#contact">Contact</a>
       <a class="btn" href="tel:+16098640156">Call (609) 864-0156</a>
@@ -290,6 +303,24 @@ body{overflow-x:hidden}
         <div><h3>Real Business Growth</h3><p>A stronger online presence to attract more customers.</p></div></li>
     </ul>
     <div class="why-cta"><a class="btn" href="#contact">Let's grow together <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+
+<section id="about" class="streaks">
+  <div class="wrap founder">
+    <div class="photo"><img src="img/nathan.jpg" alt="Nathan Carpenter, founder of C2 Digital Studio, on the Hudson River waterfront with the New York skyline behind him" loading="lazy"></div>
+    <div>
+      <h2 class="hl"><span class="w">Meet the</span> <span class="b">Founder</span></h2>
+      <p class="name">Nathan Carpenter</p>
+      <p class="bio">Hi, I'm Nathan Carpenter, the founder of C2 Digital Studio. I graduated from Stevens Institute of Technology with a degree in Mechanical Engineering, then earned a Web Development certification from Coding Dojo. I'm passionate about web development and about helping small businesses grow.</p>
+      <p class="bio">When you work with C2 Digital Studio, you work with me directly, from the first call to launch day and beyond.</p>
+      <ul class="creds">
+        <li>Mechanical Engineering, Stevens Institute of Technology</li>
+        <li>Web Development, Coding Dojo</li>
+        <li>Based in Hudson County, NJ</li>
+      </ul>
+      <a class="btn" href="#contact">Talk to Nathan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
   </div>
 </section>
 
