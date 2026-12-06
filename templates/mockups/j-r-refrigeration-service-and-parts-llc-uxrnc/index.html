@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J R Refrigeration Service &amp; Parts LLC. | Union City, NJ</title>
+<meta name="description" content="Refrigeration, HVAC and appliance repair plus a parts counter in Union City, NJ. Rated 4.8 on Google.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#0a68b4;
+  --brand-dark:#07508c;
+  --ice:#e8f3fb;
+  --ice2:#f4f9fd;
+  --ink:#16202b;
+  --muted:#4d5b69;
+  --line:#e2e8ee;
+  --star:#f5a300;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color:var(--ink);background:#fff;line-height:1.55;
+  padding-bottom:84px;-webkit-text-size-adjust:100%;
+}
+h1,h2,h3{font-family:'Outfit','Inter',sans-serif;line-height:1.1;letter-spacing:-.01em}
+a{color:inherit}
+svg{display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.ico{width:1em;height:1em;fill:currentColor}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  text-decoration:none;font-weight:600;border-radius:14px;
+  white-space:nowrap;line-height:1;
+}
+.btn-call{
+  background:var(--brand);color:#fff;
+  font-family:'Outfit',sans-serif;font-weight:700;
+  font-size:clamp(1.05rem,5.2vw,1.55rem);
+  padding:18px 22px;width:100%;
+  box-shadow:0 8px 20px rgba(10,104,180,.28);
+}
+.btn-call svg{width:1.15em;height:1.15em;flex:none}
+.btn-call:active{background:var(--brand-dark)}
+.btn-dir{
+  background:#fff;color:var(--brand);border:2px solid var(--brand);
+  font-size:clamp(.95rem,4.3vw,1.1rem);padding:14px 20px;width:100%;
+}
+.btn-dir svg{width:1.2em;height:1.2em;flex:none}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;background:#fff;
+  padding:34px 0 44px;border-bottom:1px solid var(--line);
+}
+.hero::before{
+  content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,var(--ice) 0 55%,#fff0 56%);
+  box-shadow:0 0 0 28px var(--ice2);
+}
+.hero::after{
+  content:"";position:absolute;left:0;bottom:0;width:100%;height:6px;
+  background:repeating-linear-gradient(90deg,var(--brand) 0 56px,#9fd0f0 56px 84px);
+}
+.dots{
+  position:absolute;left:-10px;top:210px;width:120px;height:120px;opacity:.5;
+  background-image:radial-gradient(var(--brand) 1.6px,transparent 1.8px);
+  background-size:16px 16px;
+}
+.hero .wrap{position:relative;z-index:1}
+.tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--ice);color:var(--brand-dark);font-weight:600;font-size:.82rem;
+  padding:7px 12px;border-radius:99px;margin-bottom:18px;
+}
+.tag svg{width:14px;height:14px;fill:var(--brand)}
+h1{font-weight:800;font-size:clamp(1.9rem,9.4vw,3.8rem);color:var(--ink);overflow-wrap:normal}
+h1 .l1{display:block}
+h1 .l2{display:block;color:var(--brand);font-size:.62em;margin-top:6px;font-weight:700}
+.lead{margin-top:16px;font-size:clamp(1rem,4.4vw,1.2rem);color:var(--muted);max-width:34em}
+.rating{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:20px 0 24px;font-weight:600;font-size:.98rem}
+.stars{display:flex;gap:2px;color:var(--star)}
+.stars svg{width:20px;height:20px;fill:currentColor}
+.cta{display:grid;gap:12px;max-width:420px}
+
+/* sections */
+section{padding:52px 0}
+.alt{background:#f7f8fa}
+.eyebrow{color:var(--brand);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:26px;height:3px;background:var(--brand);border-radius:2px}
+h2{font-size:clamp(1.6rem,7vw,2.4rem);font-weight:800;margin-bottom:26px}
+
+.services{display:grid;gap:14px}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;
+  box-shadow:0 4px 14px rgba(20,40,60,.05);border-top:4px solid var(--brand);
+}
+.card .ib{
+  width:44px;height:44px;border-radius:12px;background:var(--ice);color:var(--brand);
+  display:flex;align-items:center;justify-content:center;margin-bottom:12px;
+}
+.card .ib svg{width:22px;height:22px;fill:currentColor}
+.card h3{font-size:1.2rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.97rem}
+
+.why{display:grid;gap:14px}
+.why div{
+  display:flex;gap:14px;align-items:flex-start;background:var(--ice2);
+  border:1px solid #d6e8f6;border-radius:16px;padding:18px;
+}
+.why .ck{
+  flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+}
+.why .ck svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.why h3{font-size:1.15rem;margin-bottom:4px}
+.why p{color:var(--muted);font-size:.97rem}
+
+.reviews{display:grid;gap:14px}
+.rev{
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;
+  box-shadow:0 6px 18px rgba(20,40,60,.06);position:relative;
+}
+.rev::before{
+  content:"\201C";position:absolute;right:16px;top:-6px;font-family:'Outfit',sans-serif;
+  font-size:5rem;color:var(--ice);font-weight:800;line-height:1;
+}
+.rev .stars{margin-bottom:10px;position:relative}
+.rev p{font-size:.99rem;position:relative}
+.rev .who{margin-top:14px;font-weight:600;font-size:.9rem;color:var(--muted);position:relative}
+.rev .who b{color:var(--ink)}
+
+.loc{display:grid;gap:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 4px 14px rgba(20,40,60,.05)}
+.panel h3{font-size:1.2rem;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.panel h3 svg{width:22px;height:22px;fill:var(--brand)}
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.97rem}
+.hours li:last-child{border-bottom:0}
+.hours li span:last-child{font-weight:600;text-align:right}
+.hours .closed span:last-child{color:var(--muted)}
+.addr{font-style:normal;font-size:1.05rem;margin-bottom:16px}
+.panel .btn{margin-top:4px}
+.panel .btn+.btn{margin-top:12px}
+
+.final{text-align:center;background:var(--ice2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.final h2{margin-bottom:10px}
+.final p{color:var(--muted);margin-bottom:22px}
+.final .btn-call{max-width:420px;margin:0 auto}
+
+footer{background:#f1f3f6;padding:32px 0;color:var(--muted);font-size:.95rem}
+footer strong{display:block;color:var(--ink);font-family:'Outfit',sans-serif;font-size:1.15rem;margin-bottom:6px}
+footer a{text-decoration:none;font-weight:600;color:var(--brand-dark)}
+
+/* sticky call bar */
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(20,40,60,.1);
+}
+.bar .btn-call{padding:15px 18px;font-size:clamp(1rem,5vw,1.3rem);box-shadow:none}
+
+@media(min-width:720px){
+  body{padding-bottom:0}
+  .bar{display:none}
+  .hero{padding:72px 0 84px}
+  .hero::before{right:-60px;top:-80px;width:520px;height:520px}
+  .dots{left:auto;right:60px;top:auto;bottom:40px;width:180px;height:140px}
+  .cta{grid-template-columns:auto auto;max-width:none;justify-content:start}
+  .btn-call{width:auto;padding:20px 32px}
+  .btn-dir{width:auto;padding:16px 28px}
+  section{padding:76px 0}
+  .services{grid-template-columns:repeat(3,1fr)}
+  .why{grid-template-columns:repeat(3,1fr)}
+  .why div{flex-direction:column}
+  .reviews{grid-template-columns:repeat(3,1fr)}
+  .loc{grid-template-columns:1fr 1fr}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;align-items:center}
+}
+</style>
+<style>h1,h2,h3{overflow-wrap:break-word;word-break:break-word;hyphens:auto}body{overflow-x:hidden}</style>
+</head>
+<body>
+<div style="position:relative;z-index:9999;background:#03050B;color:#E6ECF5;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px;border-bottom:2px solid #1E8BFF">Concept preview designed by <span style="color:#4FB3FF">C2 Digital Studio</span> for J R Refrigeration Service  Parts LLC. &middot; Not the official website &middot; <a href="tel:+16098640156" style="color:#4FB3FF">(609) 864-0156</a></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5v5.2l4 2.4-.8 1.300L11 13V7z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+</svg>
+
+<header class="hero">
+  <div class="dots"></div>
+  <div class="wrap">
+    <div class="tag"><svg viewBox="0 0 24 24"><use href="#pin"/></svg>Union City, NJ</div>
+    <h1><span class="l1">J R Refrigeration</span><span class="l2">Service &amp; Parts LLC.</span></h1>
+    <p class="lead">Refrigeration, HVAC and appliance repair, plus a parts counter, right here in Union City, New Jersey.</p>
+    <div class="rating">
+      <div class="stars" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg>
+      </div>
+      <span>4.8 on Google (152 reviews)</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-call" href="tel:+12013480114"><svg viewBox="0 0 24 24" class="ico"><use href="#phone"/></svg>Call (201) 348-0114</a>
+      <a class="btn btn-dir" href="https://maps.google.com/?cid=8594626439618768936&amp;g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"><svg viewBox="0 0 24 24" class="ico"><use href="#pin"/></svg>Get directions</a>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="eyebrow">Services</div>
+    <h2>What we fix and supply</h2>
+    <div class="services">
+      <div class="card">
+        <div class="ib"><svg viewBox="0 0 24 24"><use href="#check" style="fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/></svg></div>
+        <h3>Refrigerator repair</h3>
+        <p>Diagnosis and repair when your fridge or freezer stops cooling or acts up.</p>
+      </div>
+      <div class="card">
+        <div class="ib"><svg viewBox="0 0 24 24"><use href="#check" style="fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/></svg></div>
+        <h3>Air conditioning repair</h3>
+        <p>Troubleshooting and fixes to get your AC running again.</p>
+      </div>
+      <div class="card">
+        <div class="ib"><svg viewBox="0 0 24 24"><use href="#check" style="fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/></svg></div>
+        <h3>Washer &amp; dryer repair</h3>
+        <p>Service for laundry appliances that won't wash, spin or dry properly.</p>
+      </div>
+      <div class="card">
+        <div class="ib"><svg viewBox="0 0 24 24"><use href="#check" style="fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/></svg></div>
+        <h3>HVAC &amp; appliance parts</h3>
+        <p>Walk in for replacement parts, whether you are a tradesperson or a DIYer.</p>
+      </div>
+      <div class="card">
+        <div class="ib"><svg viewBox="0 0 24 24"><use href="#check" style="fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/></svg></div>
+        <h3>Home service visits</h3>
+        <p>A technician comes to your home to look at the problem and explain the fix.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="why">
+  <div class="wrap">
+    <div class="eyebrow">Why customers choose us</div>
+    <h2>Straight talk, fast fixes</h2>
+    <div class="why">
+      <div>
+        <span class="ck"><svg viewBox="0 0 24 24"><use href="#check"/></svg></span>
+        <div style="display:block;background:none;border:0;padding:0">
+          <h3>Honest and clear</h3>
+          <p>Customers say the technicians are professional, explain everything clearly and leave no surprises.</p>
+        </div>
+      </div>
+      <div>
+        <span class="ck"><svg viewBox="0 0 24 24"><use href="#check"/></svg></span>
+        <div style="display:block;background:none;border:0;padding:0">
+          <h3>Parts on hand</h3>
+          <p>Parts are in stock, even on the truck, so repairs get done without waiting on a shipment.</p>
+        </div>
+      </div>
+      <div>
+        <span class="ck"><svg viewBox="0 0 24 24"><use href="#check"/></svg></span>
+        <div style="display:block;background:none;border:0;padding:0">
+          <h3>Friendly, fair, local</h3>
+          <p>Reasonable prices and helpful people who go above and beyond for the customer.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="eyebrow">Reviews</div>
+    <h2>What neighbors say</h2>
+    <div class="reviews">
+      <article class="rev">
+        <div class="stars" aria-label="5 stars"><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg></div>
+        <p>Jorge and Frank were really friendly and great to work with, and it's nice that they had the parts not only in stock, but in the truck. Was great to get things back up and running.</p>
+        <div class="who"><b>Asif</b> &middot; Google review</div>
+      </article>
+      <article class="rev">
+        <div class="stars" aria-label="5 stars"><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg></div>
+        <p>They came out quickly, diagnosed the issues with my washer/dryer, and got everything working like new. They also took care of my refrigerator problem in the same visit. Frank and Christian were professional, honest, and explained everything clearly.</p>
+        <div class="who"><b>Chari</b> &middot; Google review</div>
+      </article>
+      <article class="rev">
+        <div class="stars" aria-label="5 stars"><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg></div>
+        <p>Nice and convenient to have an HVAC parts store nearby where I could get parts right away versus waiting days for a shipment. The prices were very reasonable, and the gentleman who handled our transactions was helpful.</p>
+        <div class="who"><b>Chirag</b> &middot; Google review</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="visit">
+  <div class="wrap">
+    <div class="eyebrow">Hours &amp; location</div>
+    <h2>Come see us</h2>
+    <div class="loc">
+      <div class="panel">
+        <h3><svg viewBox="0 0 24 24"><use href="#clock"/></svg>Hours</h3>
+        <ul class="hours">
+          <li><span>Monday</span><span>8:00 AM &ndash; 5:30 PM</span></li>
+          <li><span>Tuesday</span><span>8:00 AM &ndash; 5:30 PM</span></li>
+          <li><span>Wednesday</span><span>8:00 AM &ndash; 5:30 PM</span></li>
+          <li><span>Thursday</span><span>8:00 AM &ndash; 5:30 PM</span></li>
+          <li><span>Friday</span><span>8:00 AM &ndash; 5:30 PM</span></li>
+          <li><span>Saturday</span><span>8:00 AM &ndash; 12:00 PM</span></li>
+          <li class="closed"><span>Sunday</span><span>Closed</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3><svg viewBox="0 0 24 24"><use href="#pin"/></svg>Location</h3>
+        <address class="addr">420 21st St<br>Union City, NJ 07087</address>
+        <a class="btn btn-dir" href="https://maps.google.com/?cid=8594626439618768936&amp;g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"><svg viewBox="0 0 24 24" class="ico"><use href="#pin"/></svg>Get directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Something not working?</h2>
+    <p>Give us a call and tell us what's going on.</p>
+    <a class="btn btn-call" href="tel:+12013480114"><svg viewBox="0 0 24 24" class="ico"><use href="#phone"/></svg>Call (201) 348-0114</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <strong>J R Refrigeration Service &amp; Parts LLC.</strong>
+      420 21st St, Union City, NJ 07087
+    </div>
+    <div><a href="tel:+12013480114">(201) 348-0114</a></div>
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="btn btn-call" href="tel:+12013480114"><svg viewBox="0 0 24 24" class="ico"><use href="#phone"/></svg>Call (201) 348-0114</a>
+</div>
+
+</body>
+</html>
