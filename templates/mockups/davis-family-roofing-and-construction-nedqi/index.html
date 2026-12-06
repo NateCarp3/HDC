@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Davis Family Roofing &amp; Construction | Roofing Contractor in Bayonne, NJ</title>
+<meta name="description" content="Davis Family Roofing &amp; Construction, roofing contractor in Bayonne, NJ. Rated 4.9 on Google from 102 reviews.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#d9480f;
+  --brand-dark:#b73a08;
+  --tint:#fff4ec;
+  --ink:#1c1f24;
+  --muted:#555c66;
+  --line:#e6e8ec;
+  --soft:#f7f8fa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Barlow',system-ui,sans-serif;
+  color:var(--ink);
+  background:#fff;
+  line-height:1.55;
+  font-size:17px;
+  padding-bottom:84px;
+  -webkit-text-size-adjust:100%;
+}
+h1,h2,h3{font-family:'Barlow Condensed',Impact,sans-serif;line-height:1.05;text-transform:uppercase;letter-spacing:.01em}
+a{color:inherit}
+svg{display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.stripe{height:8px;background:repeating-linear-gradient(135deg,var(--brand) 0 14px,#fff 14px 22px)}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  text-decoration:none;font-weight:600;border-radius:10px;
+  padding:15px 20px;white-space:nowrap;line-height:1;
+  transition:transform .15s,box-shadow .15s;
+}
+.btn:active{transform:translateY(1px)}
+.btn-call{
+  background:var(--brand);color:#fff;
+  font-family:'Barlow Condensed',sans-serif;font-weight:800;
+  font-size:clamp(1.35rem,7vw,1.9rem);letter-spacing:.02em;
+  box-shadow:0 6px 16px rgba(217,72,15,.28);
+  padding:16px 22px;
+}
+.btn-call svg{width:1.1em;height:1.1em;flex:none}
+.btn-call:hover{background:var(--brand-dark)}
+.btn-ghost{
+  background:#fff;color:var(--ink);border:2px solid var(--ink);
+  font-size:1rem;padding:13px 18px;
+}
+.btn-ghost svg{width:18px;height:18px;flex:none}
+.btn-ghost:hover{background:var(--soft)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:#fff;padding:34px 0 46px}
+.hero::before{
+  content:"";position:absolute;right:-60px;top:-40px;width:340px;height:340px;
+  background:
+    radial-gradient(circle at 50% 100%,transparent 0 11px,var(--tint) 12px 13px,transparent 14px) 0 0/28px 16px;
+  opacity:.9;
+  -webkit-mask-image:radial-gradient(circle at 70% 30%,#000 0,transparent 70%);
+  mask-image:radial-gradient(circle at 70% 30%,#000 0,transparent 70%);
+}
+.hero::after{
+  content:"";position:absolute;right:-90px;bottom:-110px;width:260px;height:260px;
+  background:var(--tint);transform:rotate(45deg);border-radius:24px;
+}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{
+  display:inline-block;font-weight:600;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--brand-dark);background:var(--tint);border-left:4px solid var(--brand);
+  padding:6px 12px;margin-bottom:18px;
+}
+h1{
+  font-size:clamp(2.1rem,11.5vw,5rem);
+  font-weight:800;
+  max-width:11ch;
+  overflow-wrap:normal;
+}
+h1 span{color:var(--brand)}
+.lead{margin-top:16px;font-size:1.1rem;color:var(--muted);max-width:30em}
+.rating{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-top:20px;font-weight:600}
+.stars{display:flex;gap:2px}
+.stars svg{width:22px;height:22px;fill:#f5a623}
+.rating small{font-size:.98rem;font-weight:500;color:var(--ink)}
+.cta{display:flex;flex-direction:column;gap:12px;margin-top:26px;max-width:380px}
+
+/* Sections */
+section{padding:56px 0}
+.tint{background:var(--soft)}
+.kicker{
+  font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-dark);margin-bottom:8px;
+}
+h2{font-size:clamp(2rem,8vw,3rem);font-weight:800;margin-bottom:28px}
+h2::after{content:"";display:block;width:56px;height:5px;background:var(--brand);margin-top:12px;border-radius:2px}
+
+.grid{display:grid;gap:16px}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;
+  box-shadow:0 2px 8px rgba(20,25,35,.05);position:relative;
+  border-top:4px solid var(--brand);
+}
+.icon{
+  width:44px;height:44px;border-radius:10px;background:var(--tint);
+  display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+}
+.icon svg{width:24px;height:24px;stroke:var(--brand);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.5rem;font-weight:700;margin-bottom:6px}
+.card p{color:var(--muted);font-size:1rem}
+
+.why .card{border-top:1px solid var(--line);border-left:5px solid var(--brand)}
+.why .tick{
+  width:34px;height:34px;border-radius:50%;background:var(--brand);margin-bottom:12px;
+  display:flex;align-items:center;justify-content:center;
+}
+.why .tick svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+.review{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;
+  box-shadow:0 4px 14px rgba(20,25,35,.06);display:flex;flex-direction:column;gap:14px;
+}
+.review .stars svg{width:20px;height:20px}
+.review blockquote{font-size:1.04rem;color:var(--ink)}
+.review cite{font-style:normal;font-weight:600;font-size:.95rem;color:var(--muted);margin-top:auto}
+.review cite b{color:var(--ink)}
+
+.loc{display:grid;gap:24px}
+.loc-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:0 2px 8px rgba(20,25,35,.05)}
+.row{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.row svg{width:24px;height:24px;flex:none;stroke:var(--brand);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.row strong{display:block;font-size:1.05rem}
+.row span{color:var(--muted)}
+.roofshape{
+  min-height:180px;border-radius:12px;border:1px solid var(--line);
+  background:
+    linear-gradient(135deg,transparent 0 48%,var(--brand) 48% 52%,transparent 52%) 0 0/60px 60px,
+    linear-gradient(45deg,transparent 0 48%,var(--brand) 48% 52%,transparent 52%) 0 0/60px 60px,
+    var(--tint);
+  background-blend-mode:normal;opacity:.9;position:relative;
+}
+.roofshape::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.95) 0 38%,rgba(255,255,255,0) 72%);
+}
+
+/* Call section */
+.callband{background:var(--tint);border-top:1px solid #ffd9c2;border-bottom:1px solid #ffd9c2;text-align:center;padding:48px 0}
+.callband h2{margin-bottom:10px}
+.callband h2::after{margin:12px auto 0}
+.callband p{color:var(--muted);margin-bottom:22px}
+.callband .btn-call{max-width:100%}
+
+/* Footer */
+footer{background:#eef0f3;padding:34px 0 30px;font-size:.98rem;color:var(--muted);border-top:1px solid var(--line)}
+footer strong{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;color:var(--ink);text-transform:uppercase;display:block;margin-bottom:6px}
+footer a{text-decoration:none;font-weight:600;color:var(--ink)}
+
+/* Sticky bar */
+.sticky{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;
+  border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(20,25,35,.1);
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  display:flex;gap:10px;align-items:center;
+}
+.sticky .btn-call{flex:1;font-size:clamp(1.15rem,6vw,1.5rem);padding:13px 12px;box-shadow:none}
+.sticky .btn-ghost{padding:12px 14px;font-size:.95rem;border-width:2px}
+
+@media(min-width:700px){
+  body{font-size:18px;padding-bottom:0}
+  .sticky{display:none}
+  .hero{padding:70px 0 84px}
+  .hero::before{width:620px;height:520px;right:-40px}
+  .hero::after{width:380px;height:380px;right:-120px;bottom:-170px}
+  .cta{flex-direction:row;max-width:none;align-items:center}
+  .grid.three{grid-template-columns:repeat(3,1fr)}
+  .grid.two-s{grid-template-columns:repeat(2,1fr)}
+  .loc{grid-template-columns:1.1fr .9fr;align-items:stretch}
+  .roofshape{min-height:100%}
+  section{padding:76px 0}
+}
+@media(min-width:960px){
+  .grid.services{grid-template-columns:repeat(3,1fr)}
+}
+@media(min-width:700px) and (max-width:959px){
+  .grid.services{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:380px){
+  .sticky .btn-ghost span{display:none}
+  .sticky .btn-ghost{padding:12px}
+}
+</style>
+<style>h1,h2,h3{overflow-wrap:break-word;word-break:break-word;hyphens:auto}body{overflow-x:hidden}</style>
+</head>
+<body>
+<div style="position:relative;z-index:9999;background:#03050B;color:#E6ECF5;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px;border-bottom:2px solid #1E8BFF">Concept preview designed by <span style="color:#4FB3FF">C2 Digital Studio</span> for Davis Family Roofing  Construction &middot; Not the official website &middot; <a href="tel:+16098640156" style="color:#4FB3FF">(609) 864-0156</a></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.2 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.300 0 .700-.2 1z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.800 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+</svg>
+
+<div class="stripe"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Roofing Contractor &middot; Bayonne, NJ</span>
+    <h1>Davis Family <span>Roofing</span> &amp; Construction</h1>
+    <p class="lead">Roof replacement, roof repair and storm damage help for homeowners in Bayonne, NJ.</p>
+    <div class="rating" aria-label="Rated 4.9 out of 5 on Google">
+      <div class="stars">
+        <svg viewBox="0 0 24 24"><use href="#star"/></svg>
+        <svg viewBox="0 0 24 24"><use href="#star"/></svg>
+        <svg viewBox="0 0 24 24"><use href="#star"/></svg>
+        <svg viewBox="0 0 24 24"><use href="#star"/></svg>
+        <svg viewBox="0 0 24 24"><use href="#star"/></svg>
+      </div>
+      <small><strong>4.9</strong> on Google (102 reviews)</small>
+    </div>
+    <div class="cta">
+      <a class="btn btn-call" href="tel:+15512028700"><svg viewBox="0 0 24 24"><use href="#phone"/></svg>(551) 202-8700</a>
+      <a class="btn btn-ghost" href="https://maps.google.com/?cid=147990527942927900&amp;g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#pin"/></svg>Get directions</a>
+    </div>
+  </div>
+</header>
+
+<section class="tint" id="services">
+  <div class="wrap">
+    <div class="kicker">What we do</div>
+    <h2>Roofing services</h2>
+    <div class="grid services">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8"/><path d="M5 10.500V20h14v-9.500"/></svg></div>
+        <h3>Roof Replacement</h3>
+        <p>Full tear-off and installation of a new roof, with the old layers removed carefully.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M14.500 6.500a4 4 0 00-5 5L3 18l3 3 6.500-6.500a4 4 0 005-5l-2.500 2.500-2.500-.5-.5-2.500z"/></svg></div>
+        <h3>Roof Repair</h3>
+        <p>Fixing leaks and damaged areas so small problems do not turn into big ones.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.500-3.300 8-8 9-4.700-1-8-4.500-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Storm Damage &amp; Insurance Claims</h3>
+        <p>Help with wind and storm damage, including photo documentation for the insurance process.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 15h18"/><path d="M3 15l3-6h12l3 6"/><path d="M6 19h12"/></svg></div>
+        <h3>Flat Roofing</h3>
+        <p>Flat roof systems, including TPO roofing installed with proper taper for drainage.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 8h18v4H3z"/><path d="M6 12v6M18 12v4"/></svg></div>
+        <h3>Gutters &amp; Fascia</h3>
+        <p>Gutter and fascia solutions that help protect your home from water.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div>
+        <h3>Roof &amp; Attic Inspections</h3>
+        <p>A close look at your roof and attic, with the problem areas explained in plain terms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="kicker">Why customers choose us</div>
+    <h2>Roofers who explain it straight</h2>
+    <div class="grid three">
+      <div class="card">
+        <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div>
+        <h3>Clear, honest communication</h3>
+        <p>Customers say we walk them through every step and explain the work in simple terms.</p>
+      </div>
+      <div class="card">
+        <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div>
+        <h3>Quick to respond and schedule</h3>
+        <p>Fast replies, estimates the next morning and crews that arrive on time.</p>
+      </div>
+      <div class="card">
+        <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div>
+        <h3>Careful work, clean job site</h3>
+        <p>Solid workmanship, fair pricing and a thorough cleanup when the job is done.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tint" id="reviews">
+  <div class="wrap">
+    <div class="kicker">4.9 on Google (102 reviews)</div>
+    <h2>What neighbors say</h2>
+    <div class="grid three">
+      <figure class="review">
+        <div class="stars" aria-label="5 stars"><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg></div>
+        <blockquote>&ldquo;The communication was clear from the start, and the scheduling moved quickly&hellip; the crew did a thorough cleanup around the house and left the property neat. Great quality, fair pricing, dependable service.&rdquo;</blockquote>
+        <cite><b>Ryan</b> &middot; Google review</cite>
+      </figure>
+      <figure class="review">
+        <div class="stars" aria-label="5 stars"><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg></div>
+        <blockquote>&ldquo;I emailed and got a very fast reply, and Bennett came out the next morning&hellip; The whole roof replacement was completed in just one day. Everyone was professional, organized, and respectful of my property.&rdquo;</blockquote>
+        <cite><b>Jonathon</b> &middot; Google review</cite>
+      </figure>
+      <figure class="review">
+        <div class="stars" aria-label="5 stars"><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg></div>
+        <blockquote>&ldquo;Bennett and the crew were able to get approval for our roof repair in just a few weeks, after we had struggled on our own for a long time&hellip; That support was a huge relief for our family.&rdquo;</blockquote>
+        <cite><b>J</b> &middot; Google review</cite>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="location">
+  <div class="wrap">
+    <div class="kicker">Find us</div>
+    <h2>Location</h2>
+    <div class="loc">
+      <div class="loc-card">
+        <div class="row">
+          <svg viewBox="0 0 24 24"><use href="#pin"/></svg>
+          <div><strong>Davis Family Roofing &amp; Construction</strong><span>13 E 26th St, Bayonne, NJ 07002</span></div>
+        </div>
+        <div class="row">
+          <svg viewBox="0 0 24 24"><path d="M6.600 10.800a15.100 15.100 0 006.600 6.600l2.200-2.200a1 1 0 011-.2c1.100.4 2.300.6 3.600.6a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.500a1 1 0 011 1c0 1.300.2 2.500.6 3.600a1 1 0 01-.2 1z"/></svg>
+          <div><strong>Call for a roof estimate</strong><span>(551) 202-8700</span></div>
+        </div>
+        <a class="btn btn-ghost" href="https://maps.google.com/?cid=147990527942927900&amp;g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#pin"/></svg>Get directions</a>
+      </div>
+      <div class="roofshape" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<section class="callband">
+  <div class="wrap">
+    <h2>Need a roof estimate?</h2>
+    <p>Call Davis Family Roofing &amp; Construction in Bayonne.</p>
+    <a class="btn btn-call" href="tel:+15512028700"><svg viewBox="0 0 24 24"><use href="#phone"/></svg>(551) 202-8700</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong>Davis Family Roofing &amp; Construction</strong>
+    <div><a href="tel:+15512028700">(551) 202-8700</a></div>
+    <div>13 E 26th St, Bayonne, NJ 07002</div>
+  </div>
+</footer>
+
+<div class="sticky">
+  <a class="btn btn-call" href="tel:+15512028700"><svg viewBox="0 0 24 24"><use href="#phone"/></svg>Call (551) 202-8700</a>
+  <a class="btn btn-ghost" href="https://maps.google.com/?cid=147990527942927900&amp;g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA" aria-label="Get directions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#pin"/></svg><span>Map</span></a>
+</div>
+
+</body>
+</html>
