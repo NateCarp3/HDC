@@ -3,446 +3,325 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>C2 Digital Studio – Creative &amp; Digital Agency</title>
-<meta name="description" content="C2 Digital Studio builds websites, brands and online growth for New Jersey businesses. Design. Develop. Elevate.">
+<title>C2 Digital Studio — Websites for local businesses</title>
+<meta name="description" content="C2 Digital Studio designs and builds websites for New Jersey businesses. Considered design, honest pricing, one person you can call.">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Michroma&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#03050B; --panel:#070C18; --line:rgba(46,140,255,.28);
-  --blue:#1E8BFF; --blue-hi:#4FB3FF;
-  --text:#F2F5FA; --muted:#AEB8C8; --chrome:linear-gradient(180deg,#FFFFFF 0%,#C9D0DA 45%,#8E97A5 55%,#E6EAF0 100%);
+  --ivory:#FAF8F4; --paper:#F3EFE8; --ink:#171614; --soft:#3A3833; --muted:#76716A;
+  --hair:#E2DCD1; --gold:#9C8256; --night:#141311; --night-hair:#2C2A26;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Instrument Sans',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Barlow,system-ui,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+.caps{font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.28em;text-transform:uppercase}
+.muted{color:var(--muted)}
+.serif{font-family:var(--serif);font-weight:300;letter-spacing:-.01em}
+em{font-style:italic;font-family:var(--serif)}
+hr.hair{border:0;border-top:1px solid var(--hair);margin:0}
 
-/* glowing light streaks behind sections */
-.streaks{position:relative;overflow:hidden;isolation:isolate}
-.streaks::before,.streaks::after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%}
-.streaks::before{width:1400px;height:420px;left:-420px;bottom:-260px;transform:rotate(-24deg);
-  background:radial-gradient(closest-side,transparent 72%,rgba(79,179,255,.55) 74%,rgba(30,139,255,.15) 78%,transparent 82%)}
-.streaks::after{width:1200px;height:380px;right:-520px;top:-220px;transform:rotate(-24deg);
-  background:radial-gradient(closest-side,transparent 70%,rgba(79,179,255,.45) 73%,rgba(30,139,255,.12) 77%,transparent 81%)}
+/* links that read like a fine store */
+.link{display:inline-flex;align-items:center;gap:14px;padding-bottom:6px;border-bottom:1px solid currentColor;transition:gap .35s cubic-bezier(.22,1,.36,1),opacity .2s}
+.link:hover{gap:22px}
+.link .arr{font-family:var(--serif);font-size:20px;line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:17px 34px;background:var(--ink);color:var(--ivory);
+  border:1px solid var(--ink);transition:background .3s,color .3s}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--ivory)}
 
-.word{font-family:Michroma,sans-serif;letter-spacing:.32em;text-transform:uppercase;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tag{font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:#C7D6EA;font-size:13px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,248,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
+.mark{display:flex;align-items:baseline;gap:14px}
+.mark b{font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:.02em}
+.mark span{font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--soft)}
+nav{display:flex;align-items:center;gap:34px}
+nav a{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+nav a:hover{color:var(--ink)}
+nav .tel{color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:3px}
+@media (max-width:980px){nav a:not(.tel){display:none}}
+@media (max-width:520px){.mark span{display:none}}
 
-.hl{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;line-height:.95;margin:0}
-.hl .w{color:#FFFFFF}
-.hl .b{color:var(--blue);text-shadow:0 0 28px rgba(30,139,255,.45)}
+/* hero */
+.hero{padding:120px 0 96px}
+.hero .caps{color:var(--gold)}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(54px,8.4vw,118px);line-height:.98;letter-spacing:-.025em;margin:34px 0 40px;max-width:11ch}
+.hero h1 em{font-weight:300}
+.hero-row{display:grid;grid-template-columns:1fr auto;gap:60px;align-items:end}
+.hero p{max-width:460px;font-size:18px;color:var(--soft);margin:0 0 40px}
+.actions{display:flex;flex-wrap:wrap;gap:34px;align-items:center}
+.facts{display:grid;gap:22px;min-width:240px;border-left:1px solid var(--hair);padding-left:34px}
+.facts > div{display:grid;gap:2px}
+.facts .serif{font-size:34px;line-height:1}
+@media (max-width:820px){.hero{padding:80px 0 64px}.hero-row{grid-template-columns:1fr}.facts{border-left:0;padding-left:0;border-top:1px solid var(--hair);padding-top:28px;grid-template-columns:repeat(3,1fr);min-width:0}.facts .serif{font-size:26px}}
 
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border:2px solid var(--blue);border-radius:999px;
-  font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:19px;color:#fff;
-  background:rgba(30,139,255,.08);box-shadow:0 0 24px rgba(30,139,255,.25),inset 0 0 18px rgba(30,139,255,.12);transition:.2s}
-.btn:hover{background:rgba(30,139,255,.22);box-shadow:0 0 34px rgba(30,139,255,.5),inset 0 0 18px rgba(30,139,255,.2)}
-.btn.solid{background:var(--blue)}
-.btn.solid:hover{background:var(--blue-hi);border-color:var(--blue-hi)}
-.btn svg{width:18px;height:18px}
+/* sections */
+section{padding:120px 0}
+.head{display:grid;grid-template-columns:220px 1fr;gap:40px;margin-bottom:70px}
+.head .caps{color:var(--muted);padding-top:14px}
+.head h2{font-family:var(--serif);font-weight:300;font-size:clamp(38px,5vw,64px);line-height:1.04;letter-spacing:-.02em;margin:0;max-width:16ch}
+@media (max-width:820px){section{padding:84px 0}.head{grid-template-columns:1fr;gap:14px;margin-bottom:46px}}
 
-header{position:sticky;top:0;z-index:20;background:rgba(3,5,11,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(46,140,255,.18)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 28px;max-width:1180px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:14px}
-.brand img{height:34px;width:auto;mix-blend-mode:screen}
-.brand .word{font-size:14px;letter-spacing:.24em}
-nav{display:flex;align-items:center;gap:26px;font-weight:500;font-size:16px;color:var(--muted)}
-nav a:hover{color:#fff}
-nav .btn{padding:9px 18px;font-size:16px}
-@media (max-width:860px){nav a:not(.btn){display:none}}
-@media (max-width:560px){.brand .word{display:none}}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--hair)}
+.svc > div{padding:38px 40px 42px 0;border-bottom:1px solid var(--hair);display:grid;grid-template-columns:56px 1fr;gap:10px}
+.svc > div:nth-child(even){padding-left:40px;border-left:1px solid var(--hair)}
+.svc .n{font-family:var(--serif);font-size:18px;color:var(--gold);padding-top:6px}
+.svc h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.15;margin:0 0 10px}
+.svc p{margin:0;color:var(--muted);font-size:15.5px}
+@media (max-width:820px){.svc{grid-template-columns:1fr}.svc div,.svc > div:nth-child(even){padding:30px 0;border-left:0}}
 
-.hero{padding:96px 0 110px;text-align:center;background:
-  radial-gradient(900px 420px at 50% 18%,rgba(30,139,255,.16),transparent 70%),
-  linear-gradient(180deg,#060A16 0%,var(--bg) 100%)}
-.hero .mark{width:min(440px,78vw);margin:0 auto;mix-blend-mode:screen}
-.hero .word{font-size:clamp(24px,4.2vw,46px);margin:18px 0 10px;padding-left:.32em}
-.hero .tag{margin:0}
-.rule{width:110px;height:2px;margin:34px auto;background:linear-gradient(90deg,transparent,var(--blue),transparent)}
-.hero .hl{font-size:clamp(56px,9vw,118px)}
-.hero .sub{font-style:italic;font-size:clamp(20px,2.4vw,28px);color:#E6ECF5;margin:14px 0 8px}
-.hero .lede{max-width:620px;margin:0 auto 34px;color:var(--muted)}
+/* statement */
+.statement{background:var(--paper)}
+.statement blockquote{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(36px,5.2vw,72px);line-height:1.06;letter-spacing:-.02em;max-width:18ch}
+.statement .cols{display:grid;grid-template-columns:1.4fr 1fr;gap:80px;align-items:end}
+.statement p{color:var(--soft);margin:0 0 34px}
+@media (max-width:820px){.statement .cols{grid-template-columns:1fr;gap:34px}}
 
-section{padding:100px 0}
-.sec-head{text-align:center;margin-bottom:50px}
-.sec-head .hl{font-size:clamp(44px,6vw,72px)}
-
-#services{background:var(--panel)}
-.svc{max-width:820px;margin:0 auto;list-style:none;padding:0}
-.svc li{display:grid;grid-template-columns:64px 1fr;gap:26px;align-items:center;padding:22px 6px;border-bottom:1px solid rgba(46,140,255,.22)}
-.svc li:last-child{border-bottom:0}
-.svc svg{width:46px;height:46px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(30,139,255,.5))}
-.svc svg .acc{stroke:var(--blue-hi)}
-.svc h3{margin:0;font-weight:500;font-size:22px}
-.svc p{margin:4px 0 0;color:var(--muted);font-size:16px}
-.motto{display:flex;justify-content:center;gap:22px;margin-top:44px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:600;letter-spacing:.28em;font-size:20px;color:#DDE6F2}
-.motto .dot{color:var(--blue)}
-
-.split{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
-@media (max-width:900px){.split{grid-template-columns:1fr}}
-.split .hl{font-size:clamp(44px,5.6vw,70px)}
-.split .lede{color:#DCE3EE;font-size:20px;margin:22px 0 32px;max-width:480px}
-.devices{position:relative;height:380px}
-.laptop{position:absolute;left:0;right:70px;top:10px}
-.screen{aspect-ratio:16/10;border-radius:14px 14px 4px 4px;border:10px solid #1B1F27;
-  background:linear-gradient(115deg,#071A3A 0%,#0A1E46 40%,#04091A 100%);box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 40px rgba(30,139,255,.18);overflow:hidden;position:relative;padding:20px 24px}
-.screen .mini{display:flex;align-items:center;gap:8px;position:relative;z-index:1}
-.screen .mini img{height:20px;mix-blend-mode:screen}
-.screen .mini span{font-family:Michroma,sans-serif;font-size:8px;letter-spacing:.2em;color:#cfd8e6}
-.screen .big,.phone .big{position:relative;z-index:1;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;line-height:1}
-.screen .big{margin-top:46px;font-size:30px}
-.screen .big b,.phone .big b{display:block;color:var(--blue)}
-.screen .pill{position:relative;z-index:1;display:inline-block;margin-top:14px;background:var(--blue);border-radius:999px;font-size:10px;padding:5px 12px;font-weight:600;text-transform:uppercase}
-.skyline{position:absolute;right:0;bottom:0;width:62%;height:64%;opacity:.6;
-  background:repeating-linear-gradient(90deg,#123A7A 0 16px,#0B2552 16px 22px);
-  clip-path:polygon(0 60%,8% 60%,8% 30%,16% 30%,16% 50%,24% 50%,24% 12%,32% 12%,32% 40%,42% 40%,42% 22%,52% 22%,52% 0,60% 0,60% 35%,70% 35%,70% 18%,80% 18%,80% 45%,90% 45%,90% 28%,100% 28%,100% 100%,0 100%)}
-.base{height:14px;margin:0 -24px;border-radius:0 0 14px 14px;background:linear-gradient(180deg,#C8CDD6,#7B828E)}
-.phone{position:absolute;right:0;bottom:0;width:150px;aspect-ratio:9/19;border-radius:26px;border:7px solid #1B1F27;
-  background:linear-gradient(180deg,#071A3A,#03050B);box-shadow:0 20px 50px rgba(0,0,0,.7),0 0 30px rgba(30,139,255,.25);padding:30px 14px}
-.phone img{width:70px;margin:0 auto;mix-blend-mode:screen}
-.phone .big{margin-top:30px;font-size:17px}
-
-#why{background:var(--panel)}
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px 46px;max-width:980px;margin:0 auto;padding:0}
-.why li{list-style:none;display:grid;grid-template-columns:72px 1fr;gap:20px;align-items:center}
-.ring{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--blue);
-  background:radial-gradient(circle,rgba(30,139,255,.25),rgba(3,5,11,.9) 70%);box-shadow:0 0 22px rgba(30,139,255,.45),inset 0 0 14px rgba(30,139,255,.35)}
-.ring svg{width:32px;height:32px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.why h3{margin:0;font-weight:600;font-size:21px}
-.why p{margin:2px 0 0;color:var(--muted);font-size:16px}
-.why-cta{text-align:center;margin-top:52px}
-
-.promise{text-align:center}
-.promise .hl{font-size:clamp(36px,5vw,60px)}
-.promise .swoosh{width:260px;height:6px;margin:22px auto 0;border-radius:50%;background:linear-gradient(90deg,transparent,var(--blue),transparent);box-shadow:0 0 18px var(--blue)}
-.promise p{color:var(--muted);max-width:620px;margin:26px auto 0}
-.stars{display:flex;justify-content:center;gap:10px;margin:0 0 26px}
-.stars svg{width:30px;height:30px;fill:var(--blue);filter:drop-shadow(0 0 6px rgba(30,139,255,.6))}
-
-#contact{text-align:center;background:radial-gradient(800px 360px at 50% 0%,rgba(30,139,255,.14),transparent 70%),var(--panel)}
-#contact .mark{width:min(300px,60vw);margin:0 auto 6px;mix-blend-mode:screen}
-#contact .word{font-size:clamp(18px,3vw,32px);margin:10px 0 6px;padding-left:.32em}
-#contact .hl{font-size:clamp(50px,7vw,88px);margin-top:42px}
-#contact .lede{color:#DCE3EE;max-width:520px;margin:20px auto 34px;font-size:20px}
-.chips{display:grid;gap:12px;max-width:440px;margin:0 auto 34px}
-.chip{display:flex;align-items:center;gap:18px;padding:12px 22px;border:1.5px solid var(--line);border-radius:999px;background:rgba(7,12,24,.8);font-size:18px;transition:.2s}
-.chip:hover{border-color:var(--blue);box-shadow:0 0 18px rgba(30,139,255,.3)}
-.chip svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.chip span{flex:1;text-align:center;padding-right:22px;overflow-wrap:anywhere}
-
-footer{padding:30px 0;border-top:1px solid rgba(46,140,255,.18);color:#7F8A9C;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-
-body{overflow-x:hidden}
-@media (max-width:600px){
-  section{padding:72px 0}
-  .wrap,.bar{padding-left:20px;padding-right:20px}
-  .motto{gap:12px;font-size:16px;letter-spacing:.18em}
-  .svc li{grid-template-columns:44px 1fr;gap:16px}
-  .svc svg{width:36px;height:36px}
-  .svc h3{font-size:19px}
-  .devices{height:250px}
-  .laptop{right:46px}
-  .screen{padding:12px 14px;border-width:7px}
-  .screen .big{margin-top:22px;font-size:19px}
-  .phone{width:96px;border-width:5px;border-radius:18px;padding:16px 8px}
-  .phone img{width:46px}
-  .phone .big{margin-top:16px;font-size:12px}
-  .btn{padding:12px 20px;font-size:17px}
-  .why li{grid-template-columns:60px 1fr;gap:16px}
-  .ring{width:60px;height:60px}
-}
-
-/* pricing */
-#pricing .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px;max-width:940px;margin:0 auto}
-.plan{display:flex;flex-direction:column;position:relative;padding:38px 34px 34px;border:1.5px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(11,20,40,.9),rgba(5,8,16,.95))}
-.plan.pop{border:2px solid var(--blue);box-shadow:0 0 36px rgba(30,139,255,.3),inset 0 0 24px rgba(30,139,255,.08)}
-.plan .badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--blue);border-radius:999px;padding:5px 16px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:700;text-transform:uppercase;font-size:15px;letter-spacing:.06em;white-space:nowrap}
-.plan h3{margin:0;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:34px}
-.plan .for{min-height:52px;margin:2px 0 22px;color:var(--muted);font-size:16px}
-.price{display:flex;align-items:baseline;gap:8px;margin:0}
-.price b{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:58px;line-height:1;color:#fff}
-.price span{color:var(--muted);font-size:16px}
-.then{margin:6px 0 24px;font-size:18px;color:#DCE3EE}
-.then b{color:var(--blue-hi);font-size:22px}
-.plan ul{flex:1;list-style:none;padding:22px 0 0;margin:0 0 28px;border-top:1px solid rgba(46,140,255,.22);display:grid;gap:10px}
-.plan li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:16px;color:#DCE3EE}
-.plan li::before{content:"";width:16px;height:16px;margin-top:4px;border-radius:50%;background:radial-gradient(circle,var(--blue-hi) 0 35%,transparent 40%),rgba(30,139,255,.18);box-shadow:0 0 8px rgba(30,139,255,.6)}
-.plan .fine{font-size:14px;color:#8E9AAE;margin:-12px 0 24px}
-.plan .btn{width:100%;justify-content:center}
-.founding{max-width:760px;margin:36px auto 0;text-align:center;padding:16px 24px;border:1.5px dashed rgba(46,140,255,.45);border-radius:16px;color:#DCE3EE;font-size:17px}
-.founding b{color:var(--blue-hi)}
+/* principles */
+.pr{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid var(--ink)}
+.pr > div{padding:28px 26px 10px 0}
+.pr .n{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:18px}
+.pr h3{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;margin:12px 0 10px}
+.pr p{margin:0;color:var(--muted);font-size:15px}
+@media (max-width:980px){.pr{grid-template-columns:1fr 1fr;gap:10px 30px}}
+@media (max-width:560px){.pr{grid-template-columns:1fr}}
 
 /* founder */
-.founder{display:grid;grid-template-columns:minmax(260px,400px) 1fr;gap:64px;align-items:center;max-width:1000px;margin:0 auto}
-@media (max-width:820px){.founder{grid-template-columns:1fr;gap:36px}}
-.photo{position:relative;border-radius:22px;padding:3px;background:linear-gradient(160deg,var(--blue-hi),rgba(30,139,255,.15) 45%,var(--blue));box-shadow:0 0 40px rgba(30,139,255,.35)}
-.photo img{width:100%;border-radius:19px;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
-.photo::after{content:"";position:absolute;inset:3px;border-radius:19px;background:linear-gradient(180deg,transparent 60%,rgba(3,5,11,.55));pointer-events:none}
-.founder .hl{font-size:clamp(42px,5.4vw,64px)}
-.founder .name{margin:14px 0 22px;font-family:Michroma,sans-serif;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:#C7D6EA}
-.founder p.bio{color:#DCE3EE;font-size:19px;margin:0 0 18px}
-.creds{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 30px;padding:0;list-style:none}
-.creds li{padding:7px 14px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;color:#DCE3EE;background:rgba(7,12,24,.8)}
+.founder{display:grid;grid-template-columns:5fr 6fr;gap:90px;align-items:center}
+.founder figure{margin:0}
+.founder img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 28%;filter:saturate(.82) contrast(1.02)}
+.founder figcaption{margin-top:14px}
+.founder h2{font-family:var(--serif);font-weight:300;font-size:clamp(38px,4.6vw,60px);line-height:1.05;letter-spacing:-.02em;margin:18px 0 30px}
+.founder p{color:var(--soft);margin:0 0 20px;max-width:520px}
+.creds{list-style:none;padding:0;margin:34px 0 40px;border-top:1px solid var(--hair)}
+.creds li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--hair);font-size:15px}
+.creds li span:last-child{color:var(--muted);text-align:right}
+@media (max-width:820px){.founder{grid-template-columns:1fr;gap:44px}}
 
-/* ===== Light theme (white background) ===== */
-:root{--muted:#556070;--line:#D5E3F5}
-body{background:#fff;color:#0F172A}
-.word{background:linear-gradient(180deg,#1B2333 0%,#4B5563 55%,#1B2333 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tag{color:#3B4A63}
-.hl .w{color:#0B1220}
-.hl .b{color:#1570EF;text-shadow:none}
-.btn{color:#0B3B8C;background:#fff;box-shadow:0 6px 18px rgba(30,139,255,.16)}
-.btn:hover{background:#EEF5FF;box-shadow:0 8px 24px rgba(30,139,255,.28)}
-.btn.solid{color:#fff;background:#1E8BFF}
-.btn.solid:hover{background:#1570EF;border-color:#1570EF}
-header{background:rgba(255,255,255,.92);border-bottom:1px solid #E3EAF4}
-nav{color:#3B4A63} nav a:hover{color:#0B1220}
-.brand img{mix-blend-mode:normal;background:#000;border-radius:8px;padding:4px 7px;height:36px}
-.hero{background:radial-gradient(900px 420px at 50% 18%,rgba(30,139,255,.09),transparent 70%),#fff}
-.hero .mark{mix-blend-mode:normal;background:#000;border-radius:26px;padding:20px 28px;width:min(400px,80vw);box-shadow:0 22px 50px rgba(11,20,38,.22),0 0 40px rgba(30,139,255,.22)}
-.hero .sub{color:#1F2A3C}
-.hero .lede{color:#556070}
-.streaks::before,.streaks::after{opacity:.35}
-#services,#why{background:#F5F8FC}
-.svc li{border-bottom-color:#DCE6F2}
-.svc svg{stroke:#0B1220;filter:none}
-.svc svg .acc{stroke:#1E8BFF}
-.svc h3{color:#0B1220}
-.motto{color:#1F2A3C}
-.split .lede{color:#1F2A3C}
-.ring{background:radial-gradient(circle,#EAF3FF,#fff 70%);box-shadow:0 8px 22px rgba(30,139,255,.22)}
-.ring svg{stroke:#0B3B8C}
-.why h3{color:#0B1220}
-.promise p{color:#556070}
-.promise .swoosh{box-shadow:none}
-#contact{background:radial-gradient(800px 360px at 50% 0%,rgba(30,139,255,.08),transparent 70%),#F5F8FC}
-#contact .mark{mix-blend-mode:normal;background:#000;border-radius:22px;padding:16px 22px;width:min(280px,64vw);box-shadow:0 18px 40px rgba(11,20,38,.2)}
-#contact .lede{color:#1F2A3C}
-.chip{background:#fff;border-color:#D5E3F5;color:#0B1220}
-.chip svg{stroke:#0B1220}
-footer{background:#fff;color:#6B7689;border-top-color:#E3EAF4}
-.plan{background:#fff;border-color:#DCE6F2;box-shadow:0 10px 30px rgba(11,20,38,.06)}
-.plan.pop{border-color:#1E8BFF;box-shadow:0 14px 40px rgba(30,139,255,.18)}
-.plan .badge{color:#fff}
-.plan h3,.price b{color:#0B1220}
-.then{color:#1F2A3C}
-.then b{color:#1570EF}
-.plan ul{border-top-color:#E3EAF4}
-.plan li{color:#1F2A3C}
-.plan .fine{color:#6B7689}
-.founding{color:#1F2A3C;background:#F5FAFF;border-color:#9CC7FF}
-.founding b{color:#1570EF}
-.founder p.bio{color:#1F2A3C}
-.founder .name{color:#3B4A63}
-.creds li{background:#fff;color:#1F2A3C;border-color:#D5E3F5}
-.photo{box-shadow:0 18px 44px rgba(11,20,38,.18)}
-.photo::after{display:none}
-.screen,.phone{color:#fff}
+/* pricing */
+#pricing{background:var(--paper)}
+.plans{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--hair);background:var(--ivory)}
+.plan{padding:56px 52px 52px;display:flex;flex-direction:column}
+.plan + .plan{border-left:1px solid var(--hair)}
+.plan .caps{color:var(--muted)}
+.plan .caps.gold{color:var(--gold)}
+.plan h3{font-family:var(--serif);font-weight:300;font-size:46px;margin:14px 0 4px;letter-spacing:-.01em}
+.plan .for{color:var(--muted);margin:0 0 36px;min-height:56px}
+.price{display:flex;align-items:baseline;gap:10px;margin:0}
+.price b{font-family:var(--serif);font-weight:300;font-size:72px;line-height:1;letter-spacing:-.02em}
+.then{margin:10px 0 34px;color:var(--soft)}
+.plan ul{list-style:none;padding:0;margin:0 0 40px;flex:1;border-top:1px solid var(--hair)}
+.plan li{padding:13px 0;border-bottom:1px solid var(--hair);font-size:15.5px;color:var(--soft)}
+.plan .fine{font-size:13.5px;color:var(--muted);margin:-20px 0 34px}
+.offer{margin:44px 0 0;text-align:center;color:var(--soft)}
+.offer em{font-size:21px;color:var(--ink)}
+@media (max-width:820px){.plans{grid-template-columns:1fr}.plan + .plan{border-left:0;border-top:1px solid var(--hair)}.plan{padding:40px 28px}}
+
+/* night band */
+.night{background:var(--night);color:#EDE9E1;text-align:center;padding:130px 0}
+.night img{width:150px;margin:0 auto 46px;mix-blend-mode:screen;opacity:.9}
+.night h2{font-family:var(--serif);font-weight:300;font-size:clamp(40px,5.6vw,76px);line-height:1.05;letter-spacing:-.02em;margin:0 auto;max-width:17ch}
+.night h2 em{color:#CDB78F}
+.night p{color:#A9A398;max-width:540px;margin:34px auto 0}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:end}
+.contact h2{font-family:var(--serif);font-weight:300;font-size:clamp(48px,7vw,100px);line-height:.98;letter-spacing:-.025em;margin:20px 0 0}
+.lines{border-top:1px solid var(--ink)}
+.lines a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:22px 0;border-bottom:1px solid var(--hair);transition:padding .35s cubic-bezier(.22,1,.36,1)}
+.lines a:hover{padding-left:10px}
+.lines .serif{font-size:clamp(22px,2.6vw,30px)}
+@media (max-width:820px){.contact{grid-template-columns:1fr;gap:44px}}
+
+body{overflow-x:hidden}
+.lines .serif{overflow-wrap:anywhere;text-align:right}
+footer{border-top:1px solid var(--hair);padding:34px 0;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* quiet entrance */
+.rise{opacity:0;transform:translateY(18px);transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
+.rise.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="bar">
-    <a class="brand" href="#top" aria-label="C2 Digital Studio home">
-      <img src="img/c2-mark.png" alt="C2 logo">
-      <span class="word">C2 Digital Studio</span>
-    </a>
+  <div class="wrap bar">
+    <a class="mark" href="#top" aria-label="C2 Digital Studio home"><b>C2</b><span>Digital Studio</span></a>
     <nav aria-label="Main">
       <a href="#services">Services</a>
-      <a href="#partnership">Partnership</a>
-      <a href="#why">Why us</a>
+      <a href="#approach">Approach</a>
       <a href="#about">About</a>
       <a href="#pricing">Pricing</a>
-      <a href="#contact">Contact</a>
-      <a class="btn" href="tel:+16098640156">Call (609) 864-0156</a>
+      <a class="tel" href="tel:+16098640156">(609) 864-0156</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
 
-<section class="hero streaks">
+<section class="hero">
   <div class="wrap">
-    <img class="mark" src="img/c2-mark.png" alt="C2 Digital Studio logo">
-    <div class="word">C2 Digital Studio</div>
-    <p class="tag">Creative &amp; Digital Agency</p>
-    <div class="rule"></div>
-    <h1 class="hl"><span class="w">Ideas into</span><br><span class="b">Impact.</span></h1>
-    <p class="sub">Design. Develop. Elevate.</p>
-    <p class="lede">Websites, branding and online growth for New Jersey businesses. If you don't have a website yet, we'll build one that brings in customers.</p>
-    <a class="btn" href="#contact">Let's bring your vision to life <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="caps rise">Creative &amp; Digital Studio &nbsp;·&nbsp; Hudson County, New Jersey</p>
+    <h1 class="rise">Ideas, made into <em>impact.</em></h1>
+    <div class="hero-row">
+      <div class="rise">
+        <p>Websites, brands and online presence for New Jersey businesses. If you don't have a website yet, we'll build one worthy of your work, and one that brings in customers.</p>
+        <div class="actions">
+          <a class="btn" href="#contact">Begin a project</a>
+          <a class="link" href="#pricing">View pricing <span class="arr">→</span></a>
+        </div>
+      </div>
+      <div class="facts rise" aria-label="At a glance">
+        <div><span class="serif">$500</span><span class="caps muted">Websites from</span></div>
+        <div><span class="serif">1 : 1</span><span class="caps muted">One person, start to finish</span></div>
+        <div><span class="serif">NJ</span><span class="caps muted">Local to Hudson County</span></div>
+      </div>
+    </div>
   </div>
 </section>
+
+<hr class="hair">
 
 <section id="services">
   <div class="wrap">
-    <div class="sec-head">
-      <h2 class="hl"><span class="w">Our</span> <span class="b">Services</span></h2>
+    <div class="head rise">
+      <p class="caps">Services</p>
+      <h2>Everything your business needs to be found, and chosen.</h2>
     </div>
-    <ul class="svc">
-      <li>
-        <svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="26" rx="2"/><path d="M17 42h14M24 34v8"/><path class="acc" d="M19 16l-5 5 5 5M29 16l5 5-5 5M26 14l-4 14"/></svg>
-        <div><h3>Custom Website Design &amp; Development</h3><p>Fast, mobile-first sites with a tap-to-call button, built around how your customers buy.</p></div>
-      </li>
-      <li>
-        <svg viewBox="0 0 48 48"><path d="M4 8h6l5 22h24l5-16H13"/><circle cx="19" cy="38" r="3"/><circle cx="35" cy="38" r="3"/><path class="acc" d="M20 20h18"/></svg>
-        <div><h3>E-Commerce Solutions</h3><p>Online stores and booking so customers can buy or book any time.</p></div>
-      </li>
-      <li>
-        <svg viewBox="0 0 48 48"><circle class="acc" cx="24" cy="24" r="6"/><path d="M24 4l3 6 6-2 1 7 7 1-2 6 6 3-6 3 2 6-7 1-1 7-6-2-3 6-3-6-6 2-1-7-7-1 2-6-6-3 6-3-2-6 7-1 1-7 6 2z"/></svg>
-        <div><h3>Website Management &amp; Maintenance</h3><p>Hosting, updates, backups and changes whenever you need them.</p></div>
-      </li>
-      <li>
-        <svg viewBox="0 0 48 48"><path d="M6 42h36"/><path d="M10 42V32M18 42V26M26 42V20M34 42V12"/><path class="acc" d="M8 24L22 12l6 5 12-11M34 6h6v6"/></svg>
-        <div><h3>Social Media Management &amp; Digital Marketing</h3><p>Posts, ads and campaigns that keep your business in front of local customers.</p></div>
-      </li>
-      <li>
-        <svg viewBox="0 0 48 48"><path d="M24 5C13 5 5 13 5 23c0 10 8 18 17 18 3 0 4-2 3-4-1-3 1-5 4-5h5c5 0 9-4 9-9C43 13 35 5 24 5z"/><circle class="acc" cx="15" cy="20" r="2.5"/><circle class="acc" cx="23" cy="13" r="2.5"/><circle class="acc" cx="32" cy="16" r="2.5"/></svg>
-        <div><h3>Branding &amp; Graphic Design</h3><p>Logos, colors and graphics that make you look as good as your work.</p></div>
-      </li>
-      <li>
-        <svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="13"/><path d="M30 30l13 13"/><path class="acc" d="M14 22l4-5 4 3 5-6"/></svg>
-        <div><h3>SEO &amp; Online Growth</h3><p>A strong Google listing, reviews and search rankings so people nearby find you first.</p></div>
-      </li>
-    </ul>
-    <div class="motto"><span>BUILD</span><span class="dot">•</span><span>GROW</span><span class="dot">•</span><span>SUCCEED</span></div>
-  </div>
-</section>
-
-<section id="partnership" class="streaks">
-  <div class="wrap split">
-    <div>
-      <h2 class="hl"><span class="w">More than a website.</span><br><span class="b">A partnership.</span></h2>
-      <p class="lede">We build, manage, and continuously improve your online presence, so you can focus on running your business.</p>
-      <a class="btn" href="#contact">Get a free consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-    <div class="devices" aria-hidden="true">
-      <div class="laptop">
-        <div class="screen">
-          <div class="mini"><img src="img/c2-mark.png" alt=""><span>C2 DIGITAL STUDIO</span></div>
-          <div class="big">Your business.<b>Our commitment.</b></div>
-          <span class="pill">Get started →</span>
-          <div class="skyline"></div>
-        </div>
-        <div class="base"></div>
-      </div>
-      <div class="phone">
-        <img src="img/c2-mark.png" alt="">
-        <div class="big">Your business.<b>Our commitment.</b></div>
-      </div>
+    <div class="svc rise">
+      <div><span class="n">01</span><div><h3>Website design &amp; development</h3><p>Fast, considered sites built for phones first, with a way to call you on every page.</p></div></div>
+      <div><span class="n">02</span><div><h3>E-commerce &amp; booking</h3><p>Online stores and appointment booking, so customers can buy or book at any hour.</p></div></div>
+      <div><span class="n">03</span><div><h3>Care &amp; maintenance</h3><p>Hosting, updates, backups and changes, handled quietly in the background.</p></div></div>
+      <div><span class="n">04</span><div><h3>Social &amp; digital marketing</h3><p>Posts, ads and campaigns that keep you in front of the people nearby.</p></div></div>
+      <div><span class="n">05</span><div><h3>Branding &amp; graphic design</h3><p>Logos, color and type that make your business look as good as its work.</p></div></div>
+      <div><span class="n">06</span><div><h3>Search &amp; local growth</h3><p>A complete Google listing, steady reviews and rankings that bring customers to you.</p></div></div>
     </div>
   </div>
 </section>
 
-<section id="why">
+<section id="approach" class="statement">
+  <div class="wrap cols">
+    <blockquote class="rise">More than a website. <em>A partnership.</em></blockquote>
+    <div class="rise">
+      <p>We build, manage and continuously improve your online presence, so you can give your full attention to the business itself.</p>
+      <a class="link" href="#contact">Arrange a free consultation <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section>
   <div class="wrap">
-    <div class="sec-head">
-      <h2 class="hl"><span class="w">Why choose</span> <span class="b">C2 Digital Studio?</span></h2>
+    <div class="head rise">
+      <p class="caps">Why C2</p>
+      <h2>Five things we hold ourselves to.</h2>
     </div>
-    <ul class="why">
-      <li><div class="ring"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <div><h3>Your Time Back</h3><p>We handle the digital, so you can focus on your business.</p></div></li>
-      <li><div class="ring"><svg viewBox="0 0 24 24"><path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16 3-16"/></svg></div>
-        <div><h3>Unmatched Quality</h3><p>A website built to perform, designed to impress.</p></div></li>
-      <li><div class="ring"><svg viewBox="0 0 24 24"><path d="M2 12l4-4 4 3 3-2 4 1 5 4"/><path d="M8 14l3 3c1 1 2 1 3 0l4-4"/><path d="M11 17l1 1c1 1 2 1 3 0"/></svg></div>
-        <div><h3>Personal Attention</h3><p>Direct communication. No middlemen.</p></div></li>
-      <li><div class="ring"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div>
-        <div><h3>Ongoing Partnership</h3><p>We're here for updates, improvements, and support long after launch.</p></div></li>
-      <li><div class="ring"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20v-5M11 20v-8M15 20v-6M19 20V8"/><path d="M5 11l5-5 3 3 6-6M15 3h4v4"/></svg></div>
-        <div><h3>Real Business Growth</h3><p>A stronger online presence to attract more customers.</p></div></li>
-    </ul>
-    <div class="why-cta"><a class="btn" href="#contact">Let's grow together <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="pr rise">
+      <div><span class="n">i.</span><h3>Your time back</h3><p>We handle the digital, so you can focus on your business.</p></div>
+      <div><span class="n">ii.</span><h3>Quality, without exception</h3><p>Built to perform. Designed to be remembered.</p></div>
+      <div><span class="n">iii.</span><h3>Personal attention</h3><p>Direct communication. No middlemen, no ticket queues.</p></div>
+      <div><span class="n">iv.</span><h3>An ongoing partnership</h3><p>Updates, improvements and support long after launch.</p></div>
+      <div><span class="n">v.</span><h3>Real growth</h3><p>A stronger presence that brings more customers through the door.</p></div>
+    </div>
   </div>
 </section>
 
-<section id="about" class="streaks">
+<hr class="hair">
+
+<section id="about">
   <div class="wrap founder">
-    <div class="photo"><img src="img/nathan.jpg" alt="Nathan Carpenter, founder of C2 Digital Studio, on the Hudson River waterfront with the New York skyline behind him" loading="lazy"></div>
-    <div>
-      <h2 class="hl"><span class="w">Meet the</span> <span class="b">Founder</span></h2>
-      <p class="name">Nathan Carpenter</p>
-      <p class="bio">Hi, I'm Nathan Carpenter, the founder of C2 Digital Studio. I graduated from Stevens Institute of Technology with a degree in Mechanical Engineering, then earned a Web Development certification from Coding Dojo. I'm passionate about web development and about helping small businesses grow.</p>
-      <p class="bio">When you work with C2 Digital Studio, you work with me directly, from the first call to launch day and beyond.</p>
+    <figure class="rise">
+      <img src="img/nathan.jpg" alt="Nathan Carpenter, founder of C2 Digital Studio, on the Hudson River waterfront" loading="lazy">
+      <figcaption class="caps muted">Nathan Carpenter &nbsp;·&nbsp; Founder</figcaption>
+    </figure>
+    <div class="rise">
+      <p class="caps" style="color:var(--gold)">The founder</p>
+      <h2>One person, from the first call to <em>launch day and beyond.</em></h2>
+      <p>Hi, I'm Nathan Carpenter, the founder of C2 Digital Studio. I graduated from Stevens Institute of Technology with a degree in Mechanical Engineering, then earned a Web Development certification from Coding Dojo.</p>
+      <p>I'm passionate about web development and about helping small businesses grow. When you work with C2, you work with me directly.</p>
       <ul class="creds">
-        <li>Mechanical Engineering, Stevens Institute of Technology</li>
-        <li>Web Development, Coding Dojo</li>
-        <li>Based in Hudson County, NJ</li>
+        <li><span>Mechanical Engineering</span><span>Stevens Institute of Technology</span></li>
+        <li><span>Web Development</span><span>Coding Dojo</span></li>
+        <li><span>Based in</span><span>Hudson County, New Jersey</span></li>
       </ul>
-      <a class="btn" href="#contact">Talk to Nathan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="link" href="#contact">Speak with Nathan <span class="arr">→</span></a>
     </div>
   </div>
 </section>
 
-<section id="pricing" class="streaks">
+<section id="pricing">
   <div class="wrap">
-    <div class="sec-head">
-      <h2 class="hl"><span class="w">Simple</span> <span class="b">Pricing</span></h2>
+    <div class="head rise">
+      <p class="caps">Pricing</p>
+      <h2>Two ways to work together. Clearly priced.</h2>
     </div>
-    <div class="plans">
+    <div class="plans rise">
       <div class="plan">
+        <span class="caps">The essentials</span>
         <h3>Starter</h3>
-        <p class="for">Get your business online, done right.</p>
-        <p class="price"><b>$500</b><span>one time</span></p>
-        <p class="then">then <b>$25</b>/month</p>
+        <p class="for">Your business online, done properly.</p>
+        <p class="price"><b>$500</b><span class="muted">one time</span></p>
+        <p class="then">then $25 a month</p>
         <ul>
-          <li>Custom website, built for phones, with a tap-to-call button</li>
-          <li>Google Business Profile set up and optimized</li>
-          <li>Hosting, updates and small changes included monthly</li>
-          <li>You own your website and Google profile</li>
-          <li>No contract. Cancel the monthly plan anytime</li>
+          <li>A custom website, built for phones, with tap-to-call</li>
+          <li>Google Business Profile set up and refined</li>
+          <li>Hosting, updates and small changes included</li>
+          <li>You own your website and your Google profile</li>
+          <li>No contract. Cancel the monthly plan at any time</li>
         </ul>
-        <a class="btn" href="#contact">Get started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#contact">Begin with Starter</a>
       </div>
-      <div class="plan pop">
-        <span class="badge">Most growth</span>
+      <div class="plan">
+        <span class="caps gold">Recommended for growth</span>
         <h3>Growth</h3>
-        <p class="for">Everything in Starter, plus Google Ads that bring in customers.</p>
-        <p class="price"><b>$500</b><span>setup</span></p>
-        <p class="then">then <b>$250</b>/month</p>
+        <p class="for">Everything in Starter, with Google Ads that bring in customers.</p>
+        <p class="price"><b>$500</b><span class="muted">setup</span></p>
+        <p class="then">then $250 a month</p>
         <ul>
           <li>Everything in Starter</li>
-          <li>Google Ads campaign set up and managed for you</li>
-          <li>Weekly checks to cut wasted spend and improve results</li>
-          <li>A plain-English report every month</li>
-          <li>3-month minimum, then month to month</li>
+          <li>A Google Ads campaign, set up and managed for you</li>
+          <li>Weekly checks to cut waste and improve results</li>
+          <li>A plain-English report each month</li>
+          <li>Three-month minimum, then month to month</li>
         </ul>
-        <p class="fine">Ad budget is paid directly to Google. We recommend starting around $300/month.</p>
-        <a class="btn solid" href="#contact">Start growing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="fine">Ad budget is paid directly to Google. We suggest beginning around $300 a month.</p>
+        <a class="btn" href="#contact">Begin with Growth</a>
       </div>
     </div>
-    <p class="founding"><b>Founding client offer:</b> our first 5 clients get <b>$100 off setup</b> in exchange for a review and permission to show their site.</p>
+    <p class="offer rise"><em>Founding clients.</em> &nbsp;Our first five clients receive $100 off setup, in exchange for a review and permission to show their site.</p>
   </div>
 </section>
 
-<section class="promise streaks">
-  <div class="wrap">
-    <div class="stars" aria-hidden="true">
-      <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>
-    </div>
-    <h2 class="hl"><span class="w">We build it. We maintain it.</span><br><span class="b">We grow with you.</span></h2>
-    <div class="swoosh"></div>
-    <p>We're taking on a small group of founding clients in Hudson County. Founding clients get our full attention and founding-client pricing.</p>
+<section class="night">
+  <div class="wrap rise">
+    <img src="img/c2-mark-mono.png" alt="C2 Digital Studio">
+    <h2>We build it. We maintain it. <em>We grow with you.</em></h2>
+    <p>We are taking on a small group of founding clients in Hudson County. Each receives our full attention.</p>
   </div>
 </section>
 
 <section id="contact">
-  <div class="wrap">
-    <img class="mark" src="img/c2-mark.png" alt="C2 Digital Studio logo">
-    <div class="word">C2 Digital Studio</div>
-    <p class="tag">Creative &amp; Digital Agency</p>
-    <h2 class="hl"><span class="w">Let's work</span><br><span class="b">together.</span></h2>
-    <p class="lede">Ready to take your business to the next level? Contact us today for a free consultation.</p>
-    <div class="chips">
-      <a class="chip" href="mailto:hudsondigitalagency@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>hudsondigitalagency@gmail.com</span></a>
-      <a class="chip" href="tel:+16098640156"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>(609) 864-0156</span></a>
+  <div class="wrap contact">
+    <div class="rise">
+      <p class="caps" style="color:var(--gold)">Contact</p>
+      <h2>Let's work <em>together.</em></h2>
+      <p class="muted" style="max-width:420px;margin-top:28px">Tell us about your business. The first consultation is free, and there is never any pressure.</p>
     </div>
-    <a class="btn solid" href="tel:+16098640156">Get started today <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="lines rise">
+      <a href="tel:+16098640156"><span class="caps muted">Telephone</span><span class="serif">(609) 864-0156</span></a>
+      <a href="mailto:hudsondigitalagency@gmail.com"><span class="caps muted">Email</span><span class="serif">hudsondigitalagency@gmail.com</span></a>
+      <a href="tel:+16098640156"><span class="caps muted">Consultation</span><span class="serif">Free · 15 minutes</span></a>
+    </div>
   </div>
 </section>
 
@@ -450,10 +329,20 @@ footer{background:#fff;color:#6B7689;border-top-color:#E3EAF4}
 
 <footer>
   <div class="wrap">
-    <span>© 2026 C2 Digital Studio · Hudson County, New Jersey</span>
-    <span>Build • Grow • Succeed</span>
+    <span>© 2026 C2 Digital Studio &nbsp;·&nbsp; Hudson County, New Jersey</span>
+    <span class="caps">Build · Grow · Succeed</span>
   </div>
 </footer>
 
+<script>
+(() => {
+  const els = document.querySelectorAll('.rise');
+  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  els.forEach(e => io.observe(e));
+})();
+</script>
 </body>
 </html>
