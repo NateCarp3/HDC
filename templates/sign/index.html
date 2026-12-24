@@ -1029,7 +1029,7 @@ class ShopSign {
         for (let i = 0; i < n; i++) { const along = 0.5 + 0.5 * Math.sin(i / n * 6.283 * fq[j] + ph[j]); const v = 0.5 + 0.9 * band * (0.5 + 0.5 * along) + big; const k = (j * n + i) * 4; d[k] = d[k + 1] = d[k + 2] = Math.max(0, Math.min(255, v * 255)); d[k + 3] = 255 } }
       const t = this.brushTex = new THREE.DataTexture(d, n, n, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 8; t.needsUpdate = true }
     const LU = this.LU = { uBrush: { value: this.brushTex }, uBrushA: { value: 1 }, uFaceC: { value: new THREE.Color() }, uRetC: { value: new THREE.Color() },
-      uFaceR: { value: 0.3 }, uRetR: { value: 0.35 }, uFaceM: { value: 1 }, uRetM: { value: 1 } }
+      uFaceR: { value: 0.3 }, uRetR: { value: 0.35 }, uFaceM: { value: 1 }, uRetM: { value: 1 }, uTime: { value: 0 } }
     const U = this.U
     const lm = this.letterMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.3, envMapIntensity: 1, clearcoat: 0, clearcoatRoughness: 0.2 })
     lm.onBeforeCompile = sh => { Object.assign(sh.uniforms, LU, U)
@@ -1038,7 +1038,7 @@ class ShopSign {
         .replace('#include <begin_vertex>', `#include <begin_vertex>
           vPart = aPart; vSsUv = uv; vSsZ = position.z; vOnL = 0.0; for (int k = 0; k < ${SS_N}; k++) if (float(k) == aLi) vOnL = uOn[k];`)
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-          uniform sampler2D uBrush; uniform float uBrushA, uFaceR, uRetR, uFaceM, uRetM, uBounce, uCore, uZ0, uDep; uniform vec3 uFaceC, uRetC, uHaloCol;
+          uniform sampler2D uBrush; uniform float uTime, uBrushA, uFaceR, uRetR, uFaceM, uRetM, uBounce, uCore, uZ0, uDep; uniform vec3 uFaceC, uRetC, uHaloCol;
           varying float vPart, vOnL; varying vec2 vSsUv; varying float vSsZ;`)
         .replace('#include <color_fragment>', `#include <color_fragment>
           float ssRet = step(1.5, vPart) * (1.0 - step(2.5, vPart)), ssBack = step(2.5, vPart);
@@ -1056,9 +1056,11 @@ class ShopSign {
             vec3 ref = mix(diffuseColor.rgb, vec3(0.9), 0.15);
             totalEmissiveRadiance += uHaloCol * vOnL * uBounce * uCore * side * ref * (0.5 * (1.0 - zf) * (1.0 - zf) + 0.03); }
           { // C2: light filaments like the vortex: fine cyan/blue strands, a white-hot core, pink on the returns
-            float fx = vSsUv.x * 360.0 + sin(vSsUv.y * 22.0 + vSsUv.x * 5.0) * 3.2;
-            float s1 = pow(0.5 + 0.5 * sin(fx), 16.0), s2 = pow(0.5 + 0.5 * sin(fx * 1.73 + 1.7), 14.0);
+            float fx = vSsUv.x * 360.0 + sin(vSsUv.y * 22.0 + vSsUv.x * 5.0 + uTime * 1.3) * 3.2 + sin(vSsUv.y * 9.0 - uTime * 0.7) * 1.6 + uTime * 1.8;
+            float s1 = pow(0.5 + 0.5 * sin(fx), 16.0), s2 = pow(0.5 + 0.5 * sin(fx * 1.73 + 1.7 - uTime * 3.1), 14.0);
             vec3 cy = vec3(0.30, 0.85, 1.70), bl = vec3(0.22, 0.38, 1.60), pk = vec3(1.50, 0.50, 0.85);
+            float pls = 0.75 + 0.5 * pow(0.5 + 0.5 * sin(vSsUv.y * 11.0 - uTime * 2.4 + vSsUv.x * 4.0), 4.0);
+            s1 *= pls; s2 *= pls;
             vec3 face = bl * 0.85 + cy * s1 * 1.5 + vec3(1.6, 1.4, 1.8) * s2 * 1.2 + pk * s2 * s1 * 0.6;
             vec3 rim = mix(bl, pk, 0.5 + 0.5 * sin(vSsUv.x * 40.0)) * 0.9;
             float isFace = 1.0 - step(0.5, vPart), isCh = step(0.5, vPart) * (1.0 - step(1.5, vPart));
@@ -1224,7 +1226,7 @@ class ShopSign {
       if (done) this.sw = null }
     for (let i = 0; i < SS_N; i++) this.U.uOn.value[i] = this.lv[i]
     bkCameraFrame(this, pointer, dt, t)
-    finalPass.uniforms.uFade.value = (CONFIG.intro ? ckSstep(0.0, 0.5, t) : 1); finalPass.uniforms.iTime.value = t
+    finalPass.uniforms.uFade.value = (CONFIG.intro ? ckSstep(0.0, 0.5, t) : 1); finalPass.uniforms.iTime.value = t; if (this.LU) this.LU.uTime.value = t
   }
 }
 
