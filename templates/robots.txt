@@ -4,3 +4,4 @@ Disallow: /previous/
 Disallow: /light/
 Disallow: /techy/
 Disallow: /kumo/
+Disallow: /ai-studio/
