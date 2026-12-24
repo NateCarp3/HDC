@@ -1,0 +1,1486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C2 Studio sign</title>
+<meta name="robots" content="noindex">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #000418; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; }
+
+  /* UI PANEL — remove this block to drop the controls */
+  #ui-panel { position: fixed; top: 12px; right: 12px; background: rgba(10,10,12,.75); color: #fff;
+    font: 11px/1.4 -apple-system, system-ui, sans-serif; padding: 8px 10px; border: 1px solid rgba(255,255,255,.12);
+    border-radius: 6px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    max-width: 240px; max-height: 80vh; overflow: auto; z-index: 1000; user-select: none; }
+  #ui-toggle { background: none; border: none; color: #fff; cursor: pointer; font-size: 14px; padding: 0; }
+  #ui-body { display: none; margin-top: 6px; }
+  #ui-panel.-open #ui-body { display: block; }
+  #ui-body label { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0; }
+  #ui-body input[type=color] { width: 28px; height: 20px; border: 1px solid rgba(255,255,255,.2); border-radius: 3px; padding: 0; background: none; cursor: pointer; }
+  #ui-body input[type=range] { width: 110px; }
+  #ui-buttons { display: flex; gap: 6px; margin-top: 8px; }
+  #ui-buttons button { flex: 1; cursor: pointer; background: rgba(255,255,255,.08); color: #fff;
+    border: 1px solid rgba(255,255,255,.18); border-radius: 4px; padding: 5px 6px; font: 11px/1 sans-serif; }
+  #ui-buttons button:hover { background: rgba(255,255,255,.16); }
+  #ui-snapshot { margin: 8px 0 0; padding: 6px 8px; background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.12); border-radius: 4px;
+    font: 10px/1.45 ui-monospace, 'SF Mono', Menlo, monospace;
+    white-space: pre-wrap; word-break: break-word; color: rgba(255,255,255,.88);
+    max-height: 240px; overflow: auto; user-select: text; cursor: text; }
+  #ui-panel { display: none !important; }
+  /* END UI PANEL */
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "../vendor/three143/build/three.module.js",
+    "three/addons/": "../vendor/three143/examples/jsm/"
+  }
+}
+</script>
+<style id="sc-hint-noblur">html body #click-hint .ch-pill { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(16,17,20,.62); } html body #click-hint[hidden] { display: block; } html body #click-hint { will-change: opacity, transform; } html body #click-hint .ch-ring, html body #click-hint .ch-arrow { animation: none !important; }</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<!-- no caption overlay: Code Style Rules forbid UI outside the panel (the HINT spec key is kept for the scene note only) -->
+
+<!-- UI PANEL — remove this block to drop the controls -->
+<div id="ui-panel">
+  <button id="ui-toggle" type="button" aria-label="Toggle controls">⚙ controls</button>
+  <div id="ui-body"></div>
+  <pre id="ui-snapshot" title="Click to select, then copy. These are the current CONFIG values."></pre>
+</div>
+<!-- END UI PANEL -->
+
+<script type="module">
+import * as THREE from 'three'
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js'
+import { GammaCorrectionShader } from 'three/addons/shaders/GammaCorrectionShader.js'
+import { CopyShader } from 'three/addons/shaders/CopyShader.js'
+
+/* ============================================================
+   CONFIG  — every tweakable value lives here. Colors are '#rrggbb'
+   strings; everything else is a number.
+   SHOP SIGN: a premium storefront sign at night - halo-lit channel letters spelling the placeholder brand (an abstract mark +
+   BRAND, drawn on a canvas and traced into outlines so a real logo can be swapped in), each a solid with a chamfered face, deep
+   returns and a closed back, in brushed or painted metal, held 35 mm off a textured wall (board-formed concrete, dark brick,
+   fluted stone, lime plaster) on steel standoffs. A cool street light grazes the wall from above and to the side; the letters
+   throw long deep shadows. The halo LEDs behind the letters wash the wall in a soft warm glow that rakes its relief.
+   CLICK: the halo switches on in a left-to-right sweep, each letter warming over ~150 ms with a tiny ignition flicker; again:
+   off in a reverse sweep. OPENING: the camera glides in while the sign switches on. CURSOR: the camera turns toward the
+   pointer. No sound. Units: m.
+============================================================ */
+const CONFIG = {
+  // the brand (every variant = a fictional identity)
+  brandPrimary:  '#151618',
+  brandSecondary:'#8fb0ff',
+  brandInk:      '#151618',
+  brandMark:     3,           // 0 bitten disc, 1 linked squares, 2 ringed triangle, 3 stepped bars, 4 asterisk
+  brandWeight:   600,
+  // the sign: channel letters (the brand's mark + BRAND) on standoffs. brandPrimary = the faces, brandInk = the returns,
+  // brandSecondary = the halo LEDs
+  startLit:      1,             // 1: the sign switches on during the opening (the first click switches it off)
+  faceFinish:    1,             // 0 brushed metal, 1 satin paint
+  returnFinish:  1,             // 0 brushed metal, 1 satin paint
+  faceRough:     0.42,
+  returnRough:   0.45,
+  brush:         1,             // the brushing's streak strength
+  capHeight:     0.22,          // letter height (m)
+  letterDepth:   0.05,          // the returns (m)
+  standoff:      0.035,         // the gap to the wall (m)
+  bevel:         0.003,         // the face chamfer (m)
+  tracking:      0.11,
+  markScale:     1.3,           // the mark's height / the cap height
+  haloPower:     1.6,
+  haloCore:      1.15,          // the bright rim right behind the letters
+  haloSpread:    1.3,           // the blur of the spill (x the standoff-scale defaults)
+  bounce:        1.0,           // the lit wall's bounce on the returns
+  sweepStep:     0.11,          // s between letters in the sweep
+  warmTime:      0.15,          // s for one letter to warm up
+  ignFlicker:    1.0,           // the ignition flicker (dips while a letter warms up)
+  // the wall (a seamless tile baked once per look)
+  setKind:       2,             // 0 board-formed concrete, 1 dark brick, 2 fluted stone, 3 lime plaster
+  setC1:         '#c2bcb2',
+  setC2:         '#b2aca2',
+  setC3:         '#6e6458',
+  setPores:      0.5,
+  setScale:      1.0,
+  setBump:       1.0,
+  setRough:      0.9,
+  // the street light (keyTint / keyAz / keyElev / keyPower) aimed at lampAimX / lampAimY on the wall
+  lampDist:      2.8,
+  lampCone:      20,
+  lampSoft:      1.0,
+  lampAimX:      -0.55,
+  lampAimY:      0.45,
+  // the night street the metal reflects (env only)
+  envLo:         '#030405',
+  envHz:         '#1a130d',
+  envTop:        '#160f0a',
+  envWin:        1.0,
+  envLamp:       1.0,
+  // light
+  keyTint:       '#ffe0c0',
+  rimTint:       '#7a7064',
+  keyAz:         -52,
+  keyElev:       46,
+  keyPower:      2.0,
+  shadowDensity: 1,
+  floorShadow:   0.9,
+  contact:       0.5,
+  shadowTint:    '#070504',
+  rimPower:      0.12,
+  ambient:       0.05,
+  studioStrips:  1.0,
+  // the studio
+  bgColor:       '#000418',
+  bgEdge:        '#000830',
+  // opening
+  intro:         0,
+  introTime:     3.0,
+  // camera
+  camDist:       0.5,
+  camAz:         -24,
+  camElev:       6,
+  lookY:         0.0,
+  fov:           30,
+  fitHeight:     1.3,
+  fitHeightP:    4.4,
+  ctrX:          -0.037,
+  ctrY:          -0.024,
+  ctrXp:         -0.009,
+  ctrYp:         -0.004,
+  turnAz:        5,
+  turnEl:        2.5,
+  turnRate:      2.6,
+  parallax:      1.0,
+  exposure:      1.0,
+  vignette:      0.2,
+  glow:          0.45,
+  glowRadius:    0.5,
+  glowThreshold: 1.1,
+  bloomStrength: 0.0,
+  grain:         0.0,
+}
+
+/* ---------- DEFAULTS + localStorage (load BEFORE building the scene) ---------- */
+const DEFAULTS = JSON.parse(JSON.stringify(CONFIG))
+const STORAGE_KEY = 'getlayers:shop-sign'
+try { const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); if (s) for (const k in s) if (k in CONFIG) CONFIG[k] = s[k] } catch (e) {}
+function saveConfig() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(CONFIG)) } catch (e) {} }
+
+/* ---------- LAYERS / HELPERS / FINAL PASS ---------- */
+const LAYERS = { NONE: 0, TORUS_SCENE: 1, BLOOM_SCENE: 2, ENTIRE_SCENE: 3 }
+
+function hexToVec3(hex) {
+  const n = parseInt(hex.slice(1), 16)
+  return new THREE.Vector3(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255)
+}
+
+// Composite pass — scene + bloom over black, a grade, vignette, grain, fade.
+const FinalPass = {
+  uniforms: {
+    tDiffuse: { value: null }, torusTexture: { value: null }, bloomTexture: { value: null }, haloTexture: { value: null },
+    uFade: { value: 0 }, iTime: { value: 0 }, uGrain: { value: CONFIG.grain }, uVignette: { value: 1 },
+    uSkipBloom: { value: 0 }, uSkipTorus: { value: 0 }, uSkipHalo: { value: 0 }   // 1 = that texture is known to be all zero: skip the full-screen fetch (exact)
+  },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position, 1.0); }`,
+  fragmentShader: `
+    uniform sampler2D tDiffuse; uniform sampler2D bloomTexture; uniform sampler2D torusTexture; uniform sampler2D haloTexture;
+    uniform float uFade, iTime, uGrain, uVignette, uSkipBloom, uSkipTorus, uSkipHalo;
+    varying vec2 vUv;
+    float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    void main() {
+      vec3 col = texture2D(bloomTexture, vUv).xyz + texture2D(torusTexture, vUv).xyz + texture2D(tDiffuse, vUv).xyz + texture2D(haloTexture, vUv).xyz;
+      col *= uExposure;
+      col = bkNeutral(col);
+      col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2));
+      col = mix(col, col * col * (3.0 - 2.0 * col), 0.12);   // a gentle print-like S curve (no grey wash)
+      col += (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 255.0;
+      col *= mix(1.0 - 0.3 * uVignette, 1.0, smoothstep(1.25, 0.4, length((vUv - 0.5) * vec2(1.15, 1.0))));
+      col += (hash(vUv * 1000.0 + fract(iTime * 2.0)) - 0.5) * uGrain;
+      gl_FragColor = vec4(col * uFade, 1.);
+    }`
+}
+
+/* ---------- RENDERER / SCENE / CAMERA ---------- */
+const canvas = document.getElementById('scene')
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false })
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
+const scene = new THREE.Scene()
+scene.background = new THREE.Color(0x000000)
+const camera = new THREE.PerspectiveCamera(CONFIG.fov, window.innerWidth / window.innerHeight, 0.01, 120)
+camera.layers.enable(LAYERS.TORUS_SCENE); camera.layers.enable(LAYERS.BLOOM_SCENE); camera.layers.enable(LAYERS.ENTIRE_SCENE)
+scene.add(camera)
+
+/* ---------- COMPOSER (reduced bloom; final pass is composite-only) ---------- */
+const renderScene = new RenderPass(scene, camera)
+const torusComposer = new EffectComposer(renderer); torusComposer.renderToScreen = false
+torusComposer.addPass(renderScene)
+torusComposer.addPass(new ShaderPass(GammaCorrectionShader))
+torusComposer.addPass(new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.22, 0.2, 0))
+const torusCopy = new ShaderPass(CopyShader); torusComposer.addPass(torusCopy)
+const bloomComposer = new EffectComposer(renderer); bloomComposer.renderToScreen = false
+bloomComposer.addPass(renderScene)
+const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), CONFIG.bloomStrength, 0.6, 0)
+bloomComposer.addPass(bloomPass)
+bloomComposer.addPass(new ShaderPass(GammaCorrectionShader))
+const bloomCopy = new ShaderPass(CopyShader); bloomComposer.addPass(bloomCopy)
+const finalPass = new ShaderPass(FinalPass)
+finalPass.uniforms.bloomTexture.value = bloomComposer.renderTarget1.texture
+finalPass.uniforms.torusTexture.value = torusComposer.renderTarget1.texture
+const finalComposer = new EffectComposer(renderer)
+finalComposer.addPass(renderScene); finalComposer.addPass(finalPass)
+
+/* ============================================================
+   CORDKIT (task 34 group O): the street-signs rope, rebuilt as real geometry and pushed further. Shared by rope-knot,
+   cord-weave and yarn-knit (concatenated in front of each scene's code by its spec).
+   - CKCord: a cord swept along a centreline the scene supplies each frame (a dense polyline in arc length). The section is
+     S laid strands (S = 3: a twisted / laid rope; S = 1: a round cord) - each strand a pillowed lobe, the vertex grid twisted
+     WITH the lay so every crevice runs along one vertex column (no stair-stepping, no faceting); crevice columns are doubled
+     so each strand keeps its own normal and coordinates. Exact normals from the swept surface (the helix tilt included).
+     Attributes: aSt = (m: the cord's own material length, u: across its strand -0.5..0.5, k: strand index).
+   - ckRopeMaterial: MeshPhysical + per-strand colour / metal, ply grooves, fibres (footprint-faded, keyed on stable fibre ids),
+     crevice AO, a Kajiya-Kay fibre highlight (silk), an emissive core (neon), and a fuzz shell (a second, transparent draw
+     of the same geometry pushed out along the normal: a soft fibre halo at the silhouette).
+   - ckStudio: a seamless sweep (floor that fades into a gradient backdrop, no horizon), PCF shadows (a key + an overhead
+     contact light), and a PMREM env of shaped softboxes for the metal / gloss and a plain one for rough fibre.
+   Units: m.
+============================================================ */
+const ckLin = hex => new THREE.Color(hex).convertSRGBToLinear()
+const CK_DEG = Math.PI / 180
+const ckClamp01 = x => Math.min(1, Math.max(0, x))
+const ckSstep = (a, b, x) => { const t = ckClamp01((x - a) / (b - a)); return t * t * (3 - 2 * t) }
+const ckEase5 = t => { t = ckClamp01(t); return t * t * t * (t * (t * 6 - 15) + 10) }
+const ckHash = (a, b = 0) => { let h = Math.imul(a | 0, 374761393) ^ Math.imul(b | 0, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296 }
+// exact critically damped spring step; an underdamped spring on fixed 1/240 s substeps (semi-implicit, speed-capped)
+function ckCds(s, k, target, w, dt) { const dd = s[k] - target, c = s[k + 'v'] + w * dd, e = Math.exp(-w * dt); s[k] = target + (dd + c * dt) * e; s[k + 'v'] = (s[k + 'v'] - w * c * dt) * e }
+function ckUds(s, k, target, hz, zeta, dt, vmax) { const om = 2 * Math.PI * hz, h = 1 / 240; s[k + 'a'] = (s[k + 'a'] || 0) + dt
+  while (s[k + 'a'] >= h) { s[k + 'a'] -= h; s[k + 'v'] += (-om * om * (s[k] - target) - 2 * zeta * om * s[k + 'v']) * h; s[k + 'v'] = Math.max(-vmax, Math.min(vmax, s[k + 'v'])); s[k] += s[k + 'v'] * h } }
+
+const CK_NOISE = `
+float ckH12(vec2 p) { vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
+float ckVN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(ckH12(i), ckH12(i + vec2(1.0, 0.0)), f.x), mix(ckH12(i + vec2(0.0, 1.0)), ckH12(i + vec2(1.0, 1.0)), f.x), f.y); }
+vec3 ckBump(vec3 nrm, vec3 dx, vec3 dy, float hx, float hy) {
+  vec3 r1 = cross(dy, nrm), r2 = cross(nrm, dx); float det = dot(dx, r1);
+  vec3 g = sign(det) * (hx * r1 + hy * r2); vec3 rr = abs(det) * nrm - g; return dot(rr, rr) > 1e-30 ? normalize(rr) : nrm; }`
+
+/* ---------- a centreline: a dense polyline (Float32Array xyz, uniform spacing ds) ---------- */
+class CKLine {
+  constructor(maxN, ds) { this.P = new Float32Array(maxN * 3); this.n = 0; this.ds = ds }
+  // point at arc length s (linear between dense samples)
+  at(s, o) { const P = this.P, f = Math.max(0, Math.min(this.n - 1.0001, s / this.ds)), i = Math.floor(f), u = f - i
+    o[0] = P[3 * i] + (P[3 * i + 3] - P[3 * i]) * u; o[1] = P[3 * i + 1] + (P[3 * i + 4] - P[3 * i + 1]) * u; o[2] = P[3 * i + 2] + (P[3 * i + 5] - P[3 * i + 2]) * u; return o }
+  get len() { return (this.n - 1) * this.ds }
+}
+
+/* ---------- the cord ---------- */
+class CKCord {
+  // o: { R, strands (1|3), perStrand (columns per strand), depth (crevice depth, 0..0.5), lay (m per full turn of the strands),
+  //      maxLen (m), ring (m between rings) }
+  constructor(o) {
+    Object.assign(this, { R: 0.016, strands: 3, perStrand: 16, depth: 0.26, lay: 0.11, maxLen: 3, ring: 0.0025, flat: 1 }, o)
+    const S = this.strands, C = this.cols = S * (this.perStrand + 1), maxR = this.maxRings = Math.ceil(this.maxLen / this.ring) + 2
+    const g = this.geo = new THREE.BufferGeometry()
+    this.pos = new Float32Array(maxR * C * 3); this.nrm = new Float32Array(maxR * C * 3); this.st = new Float32Array(maxR * C * 3)
+    g.setAttribute('position', new THREE.BufferAttribute(this.pos, 3).setUsage(THREE.DynamicDrawUsage))
+    g.setAttribute('normal', new THREE.BufferAttribute(this.nrm, 3).setUsage(THREE.DynamicDrawUsage))
+    g.setAttribute('aSt', new THREE.BufferAttribute(this.st, 3).setUsage(THREE.DynamicDrawUsage))
+    if (this.ctr) { this.ctrA = new Float32Array(maxR * C * 3); g.setAttribute('aCtr', new THREE.BufferAttribute(this.ctrA, 3).setUsage(THREE.DynamicDrawUsage)) }
+    const idx = new Uint32Array((maxR - 1) * S * this.perStrand * 6); let q = 0
+    for (let r = 0; r < maxR - 1; r++) for (let k = 0; k < S; k++) for (let i = 0; i < this.perStrand; i++) {
+      const a = r * C + k * (this.perStrand + 1) + i, b = a + 1, c = a + C, d = b + C
+      idx[q++] = a; idx[q++] = b; idx[q++] = c; idx[q++] = b; idx[q++] = d; idx[q++] = c }
+    g.setIndex(new THREE.BufferAttribute(idx, 1))
+    g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 50)
+    this.section()
+    this.T = new THREE.Vector3(); this.N = new THREE.Vector3(); this.B = new THREE.Vector3(); this._a = [0, 0, 0]; this._b = [0, 0, 0]; this._c = [0, 0, 0]
+    this.end = { p: new THREE.Vector3(), t: new THREE.Vector3(), n: new THREE.Vector3() }
+  }
+  // per column: the angle offset from the strand centre, radius, d r / d angle, u, strand
+  section() {
+    const S = this.strands, P = this.perStrand, half = Math.PI / S, R = this.R, d = this.depth
+    this.colA = []; this.colR = []; this.colDR = []; this.colU = []; this.colK = []
+    for (let k = 0; k < S; k++) for (let i = 0; i <= P; i++) {
+      const x = -1 + 2 * i / P, D = x * half
+      let r = R, dr = 0
+      if (S > 1) { const q = 1 - 0.96 * x * x, f = Math.sqrt(q); r = R * (1 - d + d * f); dr = R * d * (-0.96 * x / f) / half }
+      else if (this.flat !== 1) { r = R * Math.sqrt(1 / (Math.cos(D) ** 2 + (Math.sin(D) / this.flat) ** 2)) }   // an elliptic section (flat > 1: wider than tall)
+      this.colA.push(2 * Math.PI * k / S + D); this.colR.push(r); this.colDR.push(dr); this.colU.push(x * 0.5); this.colK.push(k)
+    }
+    if (S === 1 && this.flat !== 1) for (let i = 0; i <= P; i++) { const e = 1e-3, a = this.colA[i], f = A => R * Math.sqrt(1 / (Math.cos(A) ** 2 + (Math.sin(A) / this.flat) ** 2)); this.colDR[i] = (f(a + e) - f(a - e)) / (2 * e) }
+  }
+  // sweep along line from s0 to s1 (m along the line); m0 = the cord's material length at s0 (the texture moves with the cord);
+  // up0 = the reference 'up' for the first frame (parallel transport after it); twist0 = extra roll (rad)
+  build(line, s0, s1, m0, up0, twist0 = 0) {
+    s1 = Math.min(s1, line.len); s0 = Math.max(0, Math.min(s0, s1 - 1e-4))
+    const ring = this.ring, nR = Math.min(this.maxRings, Math.max(2, Math.ceil((s1 - s0) / ring) + 1)), C = this.cols, S = this.strands
+    const pos = this.pos, nrm = this.nrm, st = this.st, a = this._a, b = this._b, c = this._c, T = this.T, N = this.N, B = this.B
+    const psi1 = S > 1 ? 2 * Math.PI / this.lay : 2 * Math.PI / this.lay, hstep = 0.003
+    let v = 0
+    for (let r = 0; r < nR; r++) {
+      const s = r === nR - 1 ? s1 : s0 + r * (s1 - s0) / (nR - 1)
+      line.at(s, c); line.at(Math.max(0, s - hstep), a); line.at(Math.min(line.len, s + hstep), b)
+      T.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize()
+      if (this.frameFn) { this.frameFn(c, T, N); N.addScaledVector(T, -N.dot(T)).normalize() }
+      else if (r === 0) { N.set(up0[0], up0[1], up0[2]); N.addScaledVector(T, -N.dot(T)); if (N.lengthSq() < 1e-8) N.set(1, 0, 0).addScaledVector(T, -T.x); N.normalize() }
+      else { N.addScaledVector(T, -N.dot(T)).normalize() }
+      B.crossVectors(T, N)
+      const m = m0 + (s - s0), psi = m * psi1 + twist0
+      for (let j = 0; j < C; j++) {
+        const ang = psi + this.colA[j], ca = Math.cos(ang), sa = Math.sin(ang), rr = this.colR[j], dr = this.colDR[j]
+        const erx = ca * N.x + sa * B.x, ery = ca * N.y + sa * B.y, erz = ca * N.z + sa * B.z
+        const epx = -sa * N.x + ca * B.x, epy = -sa * N.y + ca * B.y, epz = -sa * N.z + ca * B.z
+        pos[v] = c[0] + rr * erx; pos[v + 1] = c[1] + rr * ery; pos[v + 2] = c[2] + rr * erz
+        // normal = r e_r - r' e_phi + r r' psi' T (the strand helix tilts its normal along the cord)
+        let nx = rr * erx - dr * epx + rr * dr * psi1 * T.x, ny = rr * ery - dr * epy + rr * dr * psi1 * T.y, nz = rr * erz - dr * epz + rr * dr * psi1 * T.z
+        const il = 1 / Math.hypot(nx, ny, nz); nrm[v] = nx * il; nrm[v + 1] = ny * il; nrm[v + 2] = nz * il
+        st[v] = m; st[v + 1] = this.colU[j]; st[v + 2] = this.colK[j]
+        if (this.ctrA) { this.ctrA[v] = c[0]; this.ctrA[v + 1] = c[1]; this.ctrA[v + 2] = c[2] }
+        v += 3
+      }
+      if (r === nR - 1) { this.end.p.set(c[0], c[1], c[2]); this.end.t.copy(T); this.end.n.copy(N) }
+    }
+    const g = this.geo
+    g.setDrawRange(0, (nR - 1) * S * this.perStrand * 6)
+    for (const k of this.ctrA ? ['position', 'normal', 'aSt', 'aCtr'] : ['position', 'normal', 'aSt']) { const at = g.attributes[k]; at.updateRange.offset = 0; at.updateRange.count = nR * C * 3; at.needsUpdate = true }
+    this.rings = nR
+    return this
+  }
+}
+
+/* ---------- the rope material ---------- */
+// U: shared uniforms. Detail: ply grooves along each strand (the yarns twisted the other way), fibres along the cord with a
+// per-fibre shade (stable fibre id), crevice AO; all fade with their pixel footprint (no sparkle at DPR 1).
+function ckRopeUniforms() {
+  // r25 uPlyTilt: yarn ridges per m along the cord (9: nearly along the strand; ~200+: the yarns cross each strand obliquely)
+  return { uC0: { value: new THREE.Color() }, uC1: { value: new THREE.Color() }, uC2: { value: new THREE.Color() }, uMetal: { value: new THREE.Vector3() },
+    uLay: { value: 0.11 }, uS: { value: 3 }, uPly: { value: 5 }, uPlyD: { value: 1 }, uFib: { value: 1 }, uFibN: { value: 14 }, uPlyTilt: { value: 9 }, uAO: { value: 1 },
+    uKK: { value: 0 }, uKKc: { value: new THREE.Color(1, 1, 1) }, uKeyV: { value: new THREE.Vector3(0, 1, 0) }, uKKexp: { value: 60 },
+    uCore: { value: new THREE.Color(0, 0, 0) }, uCoreW: { value: 0.35 }, uFuzz: { value: 0.5 }, uFuzzLen: { value: 0.0016 }, uStripe: { value: new THREE.Vector4(0, 0, 0, 0) },
+    uStripeC: { value: new THREE.Color(1, 1, 1) }, uGlint: { value: 0 },
+    uKnit: { value: new THREE.Vector4(5, 0.0075, 0, 0) }, uGrad: { value: new THREE.Vector4(1, 0, 0, 0) },
+    // r25 braided cord (off by default): uBraid = (carriers per direction round the cord, carrier pitch m per turn, amount, pattern),
+    // uBraidP = (band width in carriers, accent every n carriers, over/under run 1 diamond | 2 regular, relief m)
+    uBraid: { value: new THREE.Vector4(16, 0.06, 0, 0) }, uBraidP: { value: new THREE.Vector4(4, 4, 1, 0.0006) } }
+}
+const CK_ROPE_VERT_HEAD = `attribute vec3 aSt; varying vec3 vSt; varying vec3 vTv; uniform float uFuzzLen; float ckFz = 1.0;`   // ckFz: a hook's collapse factor (no fuzz on collapsed rings)
+const CK_ROPE_FRAG_HEAD = `varying vec3 vSt; varying vec3 vTv;
+  uniform vec3 uC0, uC1, uC2, uMetal, uKKc, uKeyV, uCore, uStripeC; uniform float uLay, uS, uPly, uPlyD, uFib, uFibN, uPlyTilt, uAO, uKK, uKKexp, uCoreW, uFuzz, uFuzzLen, uGlint; uniform vec4 uStripe, uKnit, uGrad, uBraid, uBraidP;` + CK_NOISE
+// the shared detail block: evaluated at the top of main() (derivatives in uniform control flow: D3D)
+const CK_ROPE_DETAIL = `
+  vec3 ckDx = dFdx(-vViewPosition), ckDy = dFdy(-vViewPosition);
+  float ckM = vSt.x, ckU = vSt.y, ckK = floor(vSt.z + 0.5);
+  // the yarns: in a laid rope each strand is twisted from yarns the other way, so on the surface they run nearly ALONG the
+  // rope (constant angle round it) - uPly ridges per strand, slightly tilted; fibres finer still, with a stable per-fibre shade
+  float ckAng = ckM / uLay + (ckK + ckU) / uS;
+  float ckPlyPh = ckAng * uS * uPly + ckM * uPlyTilt;
+  float ckFibPh = ckAng * uFibN * uS + ckM * 14.0;
+  vec2 ckFw = vec2(fwidth(ckPlyPh), fwidth(ckFibPh));
+  float ckPlyF = 1.0 - smoothstep(0.2, 0.5, ckFw.x), ckFibF = 1.0 - smoothstep(0.15, 0.42, ckFw.y);
+  float ckPly = 0.5 + 0.5 * cos(6.2832 * ckPlyPh + 0.9 * (ckVN(vec2(ckPlyPh * 0.7, ckK * 5.0 + ckM * 1.3)) - 0.5));
+  float ckFid = floor(ckFibPh);
+  float ckFr = fract(ckFibPh);
+  float ckFib = (ckH12(vec2(ckFid, ckK * 17.0 + 3.0)) - 0.5) * (0.6 + 0.4 * ckVN(vec2(ckFid * 0.37, ckM * 22.0)));
+  float ckFibH = sin(3.14159 * ckFr);
+  float ckCrev = smoothstep(0.5, 0.12, abs(ckU));
+  // knitted i-cord (uKnit: columns round the cord, row length m, amount): each cell a V of two plump legs
+  float ckKnitH = 0.0, ckKnitAo = 1.0;
+  { vec2 kq = vec2((ckU + 0.5) * uKnit.x, ckM / uKnit.y); vec2 kc = fract(kq); float kfw = length(fwidth(kq)); float kF = (1.0 - smoothstep(0.25, 0.6, kfw)) * uKnit.z;
+    float xl = abs(kc.x - (0.5 - 0.36 * (kc.y))), xr = abs(kc.x - (0.5 + 0.36 * (kc.y)));   // the two legs lean out as they rise
+    float dl = xl / 0.21, dr = xr / 0.21;
+    float leg = max(sqrt(max(0.0, 1.0 - dl * dl)), sqrt(max(0.0, 1.0 - dr * dr))) * (0.75 + 0.25 * sin(3.14159 * kc.y));
+    ckKnitH = leg * 0.0016 * kF; ckKnitAo = mix(1.0, 0.55 + 0.45 * leg, kF); }
+  // r25 braided cord (kernmantle sheath / braided rope): S and Z carriers wind round the cord at +-pitch and pass over and under each
+  // other (run 1 = diamond 1/1, 2 = regular 2/2); each surfacing carrier is a plump flat bundle of fibres. Colour comes from the
+  // carriers: 0 spiral stripes (bands of S carriers), 1 checks (S x Z bands), 2 dots (accent Z carriers where they surface),
+  // 3 flecks (seeded carriers), 4 spots (a lattice of 2 x 2 clusters). Relief, AO and colour fade to their means with the footprint (no sparkle at DPR 1).
+  float ckBrH = 0.0, ckBrAo = 1.0; vec3 ckBrC = uC0; float ckBrOn = step(0.001, uBraid.z);
+  vec2 ckBq = vec2((ckAng - ckM / uBraid.y) * uBraid.x, (ckAng + ckM / uBraid.y) * uBraid.x);
+  vec2 ckBfw = fwidth(ckBq); float ckBF = (1.0 - smoothstep(0.28, 0.6, max(ckBfw.x, ckBfw.y))) * ckBrOn;
+  float ckBandF = 1.0 - smoothstep(0.3, 0.7, max(ckBfw.x, ckBfw.y) / max(1.0, uBraidP.x));
+  { vec2 bi = floor(ckBq), bf = fract(ckBq); float run = max(1.0, uBraidP.z);
+    bool sTop = mod(floor((bi.x + bi.y) / run), 2.0) < 0.5;
+    float acr = sTop ? bf.x : bf.y, alo = sTop ? bf.y : bf.x;
+    float across = sqrt(max(0.0, sin(3.14159 * acr))), along = sin(3.14159 * (run > 1.5 ? (mod(sTop ? bi.y : bi.x, 2.0) + alo) * 0.5 : alo));
+    float fib = 0.5 + 0.5 * cos(6.2832 * acr * 5.0);                       // the fibres in the flat bundle
+    float fibF = 1.0 - smoothstep(0.07, 0.13, max(ckBfw.x, ckBfw.y));                   // the fibre lines fade first (5 per carrier)
+    ckBrH = (across * (0.5 + 0.5 * along) + 0.08 * fib * across * fibF) * ckBF;
+    ckBrAo = mix(1.0, 0.42 + 0.58 * across * (0.55 + 0.45 * along), ckBF);
+    float ci = sTop ? bi.x : bi.y, bw = max(1.0, uBraidP.x), mode = floor(uBraid.w + 0.5), w2 = 0.0;
+    if (mode < 0.5) w2 = mod(floor(bi.x / bw), 2.0);                                              // spiral stripes
+    else if (mode < 1.5) w2 = mod(floor(bi.x / bw) + floor(bi.y / bw), 2.0);                     // checks
+    else if (mode < 2.5) w2 = (!sTop && mod(bi.y, max(1.0, uBraidP.y)) < 0.5) ? 2.0 : 0.0;      // dots
+    else if (mode < 3.5) w2 = ckH12(vec2(ci, sTop ? 3.0 : 7.0)) < 1.0 / max(1.0, uBraidP.y) ? 1.0 : 0.0;   // flecks
+    else { float sp = max(3.0, uBraidP.y); w2 = (mod(bi.x, sp) < 1.5 && mod(bi.y, sp) < 1.5) ? 1.0 : 0.0; }   // spots: a lattice of small 2 x 2 diamond clusters, one every n carriers each way (kernmantle tracer marks)
+    vec3 cm = mode < 1.5 ? 0.5 * (uC0 + uC1) : (mode < 2.5 ? mix(uC0, uC2, 0.5 / max(1.0, uBraidP.y)) : mix(uC0, uC1, mode < 3.5 ? 0.5 / max(1.0, uBraidP.y) : 4.0 / max(9.0, uBraidP.y * uBraidP.y)));
+    vec3 cc = w2 > 1.5 ? uC2 : (w2 > 0.5 ? uC1 : uC0);
+    float shade = 0.94 + 0.12 * ckH12(vec2(ci, bi.x - bi.y));                                    // each carrier its own dye lot
+    ckBrC = mix(cm, cc * shade, mode < 1.5 ? ckBandF : ckBF); }
+  float ckH = ckPly * 0.0012 * uPlyD * ckPlyF + ckFibH * 0.00007 * uFib * ckFibF + ckKnitH + ckBrH * uBraidP.w * uBraid.z;
+  float ckHx = dFdx(ckH), ckHy = dFdy(ckH);
+  // the fibre direction: the surface gradient of the material length (along the cord), view space
+  vec3 ckNg = normalize(cross(ckDx, ckDy));
+  vec3 ckTg; { float ckMx = dFdx(ckM), ckMy = dFdy(ckM); vec3 ckR1 = cross(ckDy, ckNg), ckR2 = cross(ckNg, ckDx); float ckDet = dot(ckDx, ckR1);
+    ckTg = (ckMx * ckR1 + ckMy * ckR2) / (abs(ckDet) > 1e-20 ? ckDet : 1e-20); ckTg = dot(ckTg, ckTg) > 1e-30 ? normalize(ckTg) : vec3(0.0, 1.0, 0.0); }
+  vec3 ckBase = ckK < 0.5 ? uC0 : (ckK < 1.5 ? uC1 : uC2);
+  // a colour gradient along the cord (uGrad: period m, on, offset): C0 -> C1 -> C2 -> C0, long soft blends (ombre-dyed yarn)
+  if (uGrad.y > 0.5) { float g = fract((ckM + uGrad.z) / uGrad.x) * 3.0; float gi = floor(g), gf = smoothstep(0.15, 0.85, fract(g));
+    vec3 a = gi < 0.5 ? uC0 : (gi < 1.5 ? uC1 : uC2), b = gi < 0.5 ? uC1 : (gi < 1.5 ? uC2 : uC0); ckBase = mix(a, b, gf); }
+  // stripes along the cord (uStripe: period m, duty, softness, on) - a tracer / a dyed band
+  float ckSt = uStripe.w * smoothstep(uStripe.y + uStripe.z, uStripe.y - uStripe.z, abs(fract(ckM / max(1e-3, uStripe.x) + ckAng * 0.0) - 0.5) * 2.0);
+  ckBase = mix(ckBase, uStripeC, ckSt);
+  ckBase = mix(ckBase, ckBrC, ckBrOn);
+  float ckMet = ckK < 0.5 ? uMetal.x : (ckK < 1.5 ? uMetal.y : uMetal.z);
+  float ckAo = mix(1.0, ckBrAo, uBraid.z) * ckKnitAo * mix(1.0, mix(0.22, 1.0, mix(1.0, ckCrev, step(1.5, uS))) * (1.0 - 0.42 * uPlyD * (1.0 - ckPly) * ckPlyF), uAO);`
+
+// MeshPhysical rope + its fuzz shell. opts: { roughness, sheen, clearcoat }
+// opts.vHead / opts.vNormal (after beginnormal: may change objectNormal) / opts.vPos (after begin_vertex: may change transformed
+// and vSt) - a scene's own vertex work (windows, displacement fields); opts.depth: also make a matching shadow depth material
+function ckRopeMaterial(U, opts = {}) {
+  const VH = opts.vHead || '', VN = opts.vNormal || '', VP = opts.vPos || ''
+  const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: opts.roughness ?? 0.72, metalness: 0, sheen: opts.sheen ?? 0.8, sheenRoughness: 0.45,
+    sheenColor: new THREE.Color(1, 1, 1), clearcoat: opts.clearcoat ?? 0, clearcoatRoughness: 0.3, envMapIntensity: 1, specularIntensity: opts.spec ?? 0.55 })
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, U)
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + CK_ROPE_VERT_HEAD + VH)
+      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n' + VN)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+        vSt = aSt; vTv = vec3(0.0);` + VP)
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + CK_ROPE_FRAG_HEAD)
+      .replace('void main() {', 'void main() {\n' + CK_ROPE_DETAIL)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        diffuseColor.rgb = ckBase * ckAo * (1.0 + 0.3 * ckFib * ckFibF);`)
+      .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
+        metalnessFactor = ckMet; roughnessFactor = mix(roughnessFactor, 0.28 + 0.12 * ckPly, ckMet);`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        normal = ckBump(normal, ckDx, ckDy, ckHx, ckHy);`)
+      .replace('#include <lights_physical_fragment>', `#include <lights_physical_fragment>
+        material.sheenColor *= ckAo * ckAo; material.specularColor *= ckAo;`)
+      .replace('#include <aomap_fragment>', `#include <aomap_fragment>
+        reflectedLight.indirectDiffuse *= ckAo; reflectedLight.indirectSpecular *= mix(ckAo, 1.0, 0.3);
+        { // a fibre highlight (Kajiya-Kay) about the fibre direction: the cord's axis tilted by the ply twist; the key's direction
+          vec3 ckTv = ckTg - normal * dot(ckTg, normal); ckTv = dot(ckTv, ckTv) > 1e-12 ? normalize(ckTv) : ckTg;
+          vec3 Vv = normalize(vViewPosition), Hh = normalize(uKeyV + Vv);
+          float th = dot(ckTv, Hh); float kk = pow(max(0.0, 1.0 - th * th), uKKexp * 0.5) * max(0.0, dot(normal, uKeyV));
+          float th2 = dot(ckTv, normalize(uKeyV * 0.7 + Vv)); float kk2 = pow(max(0.0, 1.0 - th2 * th2), uKKexp * 0.15) * max(0.0, dot(normal, uKeyV));
+          reflectedLight.directSpecular += uKK * ckAo * (uKKc * kk + ckBase * kk2 * 0.6) * (0.75 + 0.5 * ckFib * ckFibF); }`)
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        { float ckNv = abs(dot(normalize(normal), normalize(vViewPosition)));
+          totalEmissiveRadiance += uCore * (smoothstep(1.0 - uCoreW, 1.0, ckNv) * 0.9 + 0.1) + uGlint * ckBase * ckFibF * max(0.0, ckFib); }`)
+  }
+  // the fuzz shell: the same geometry pushed out; alpha = a soft fibre halo, strongest at grazing angles (the silhouette)
+  const f = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.9, metalness: 0, sheen: 1, sheenRoughness: 0.6, sheenColor: new THREE.Color(1, 1, 1),
+    transparent: true, depthWrite: false, envMapIntensity: 0.8 })
+  f.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, U)
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + CK_ROPE_VERT_HEAD + VH)
+      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n' + VN)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+        vSt = aSt; vTv = vec3(0.0);` + VP + `
+        transformed += objectNormal * uFuzzLen * ckFz;`)
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + CK_ROPE_FRAG_HEAD)
+      .replace('void main() {', 'void main() {\n' + CK_ROPE_DETAIL)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        diffuseColor.rgb = ckBase * (0.85 + 0.3 * ckVN(vec2(ckFibPh * 0.5, ckM * 40.0)));`)
+      .replace('#include <output_fragment>', `
+        float ckNv = abs(dot(normalize(normal), normalize(vViewPosition)));
+        float ckHair = mix(0.35, smoothstep(0.35, 0.95, ckVN(vec2(ckFibPh * 1.7, ckM * 90.0 + ckK * 7.0))), ckFibF);
+        diffuseColor.a = clamp(uFuzz * pow(1.0 - ckNv, 2.2) * ckHair, 0.0, 0.7);
+        #include <output_fragment>`)
+  }
+  f.customProgramCacheKey = () => 'ckFuzz' + (opts.key || '')
+  m.customProgramCacheKey = () => 'ckRope' + (opts.key || '')
+  let d = null
+  if (opts.depth) {
+    d = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking })
+    d.onBeforeCompile = sh => { Object.assign(sh.uniforms, U)
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + CK_ROPE_VERT_HEAD + VH)
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\n vec3 objectNormal = vec3(normal);\n' + VN + '\n vSt = aSt; vTv = vec3(0.0);' + VP) }
+    d.customProgramCacheKey = () => 'ckDepth' + (opts.key || '')
+  }
+  return { rope: m, fuzz: f, depth: d }
+}
+
+/* ---------- a crimped metal aglet (ferrule) for a cord end: lathe along +y, the cord end at y = 0, its tip ahead ---------- */
+function ckAgletGeo(Rc, L) {
+  const R = Rc * 1.16, pts = []
+  pts.push([0.0001, -L]); pts.push([R * 0.92, -L]); pts.push([R, -L + 0.0012 * Rc / 0.016])
+  const gv = (y, d) => { pts.push([R, y - 0.1 * Rc]); pts.push([R - d, y - 0.03 * Rc]); pts.push([R - d, y + 0.03 * Rc]); pts.push([R, y + 0.1 * Rc]) }
+  gv(-L + 0.2 * L, 0.05 * Rc); gv(-0.35 * L, 0.05 * Rc)
+  pts.push([R, -0.1 * Rc]); pts.push([R * 0.97, 0.025 * Rc]); for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI / 2; pts.push([Math.max(0.0001, R * 0.97 * Math.cos(a)), 0.025 * Rc + R * 0.55 * Math.sin(a)]) }
+  return new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), 48)
+}
+function ckAgletMat() {
+  const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.22, clearcoat: 0.3, clearcoatRoughness: 0.1, envMapIntensity: 1.2 })
+  m.onBeforeCompile = sh => {
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vAy;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAy = position.y;')
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAy;')
+      .replace('void main() {', 'void main() {\n float agPh = vAy * 2600.0; float agF = 1.0 - smoothstep(0.3, 0.7, fwidth(agPh)); float agR = 0.5 + 0.5 * sin(agPh) * agF;')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = clamp(roughnessFactor + (agR - 0.5) * 0.12, 0.04, 1.0);')
+  }
+  m.customProgramCacheKey = () => 'ckAglet'
+  return m
+}
+
+/* ---------- the studio ---------- */
+// env: a dark-ish room round shaped softboxes (key pair, top strip, side strips) for metal / gloss; rough fibre gets a plain env
+function ckEnv(pmrem, o) {
+  const es = new THREE.Scene(), bc = ckLin(o.bg)
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { uC: { value: new THREE.Vector3(bc.r, bc.g, bc.b) }, uLo: { value: o.room ?? 0.12 }, uHi: { value: o.roomHi ?? 0.35 } },
+    vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: 'uniform vec3 uC; uniform float uLo, uHi; varying vec3 vD; void main(){ gl_FragColor = vec4(uC * mix(uLo, uHi, smoothstep(-0.5, 0.7, vD.y)), 1.0); }' }))
+  es.add(dome)
+  const dir = (az, el) => new THREE.Vector3(Math.sin(az * CK_DEG) * Math.cos(el * CK_DEG), Math.sin(el * CK_DEG), Math.cos(az * CK_DEG) * Math.cos(el * CK_DEG))
+  const panel = (w, h, d, v, col) => {
+    const c = col ? ckLin(col) : new THREE.Color(1, 1, 1)
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.ShaderMaterial({ side: THREE.DoubleSide, depthWrite: false, uniforms: { uC: { value: new THREE.Vector3(c.r * v, c.g * v, c.b * v) } },
+      vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'uniform vec3 uC; varying vec2 vU; void main(){ vec2 q = abs(vU - 0.5) * 2.0; float e = (1.0 - smoothstep(0.82, 0.98, q.x)) * (1.0 - smoothstep(0.82, 0.98, q.y)) * (0.82 + 0.18 * (1.0 - q.x * q.x)); gl_FragColor = vec4(uC * e, 1.0); }' }))
+    m.position.copy(d).multiplyScalar(30); m.lookAt(0, 0, 0); es.add(m)
+  }
+  const k = o.strips ?? 1
+  if (o.plain) { const rt = pmrem.fromScene(es, 0.04, 0.5, 200); es.traverse(q => { if (q.geometry) q.geometry.dispose(); if (q.material) q.material.dispose() }); return rt }
+  panel(10, 14, dir(o.keyAz - 8, o.keyElev), 6 * (o.keyBox ?? 1), o.keyCol)
+  panel(10, 14, dir(o.keyAz + 8, o.keyElev), 5 * (o.keyBox ?? 1), o.keyCol)
+  panel(40, 4, new THREE.Vector3(0.05, 0.98, -0.15).normalize(), 5 * k, o.topCol)
+  panel(4, 26, dir(o.keyAz + 120, 12), 3 * k, o.rimCol)
+  panel(4, 26, dir(o.keyAz - 130, 12), 2.2 * k, o.rimCol2 || o.rimCol)
+  panel(24, 6, dir(o.camAz ?? 0, 22), 1.6 * k, o.frontCol)
+  const rt = pmrem.fromScene(es, 0.0, 0.5, 200)
+  es.traverse(q => { if (q.geometry) q.geometry.dispose(); if (q.material) q.material.dispose() })
+  return rt
+}
+// the seamless sweep: a floor at y = 0 that fades into the backdrop colour with distance; the backdrop a gradient sphere
+function ckSweep(scene) {
+  const U = { uBg: { value: new THREE.Color() }, uEdge: { value: new THREE.Color() }, uFloorFade: { value: new THREE.Vector2(1.2, 4.5) }, uCamF: { value: new THREE.Vector3(0, 0, -1) }, uHorizon: { value: 0.0 } }
+  const bm = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: U,
+    vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+    fragmentShader: `uniform vec3 uBg, uEdge, uCamF; varying vec3 vW;
+      void main(){ vec3 d = normalize(vW - cameraPosition); float c = max(dot(d, uCamF), 0.0);
+        vec3 col = mix(uEdge, uBg, smoothstep(0.72, 0.99, c)); gl_FragColor = vec4(col, 1.0); }` })
+  const back = new THREE.Mesh(new THREE.SphereGeometry(40, 48, 32), bm); back.renderOrder = -2; back.frustumCulled = false; scene.add(back)
+  // the floor is not lit: it IS the backdrop colour, darkened only by the shadows (a key shadow of a given density and the
+  // overhead light's soft contact shadow) - a photographic sweep never goes grey or blows out with the light level
+  const fm = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0 })
+  U.uShK = { value: 0.5 }; U.uShT = { value: 0.5 }; U.uShTint = { value: new THREE.Color(0, 0, 0) }
+  fm.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, U)
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp;').replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvWp = (modelMatrix * vec4(transformed, 1.0)).xyz;')
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp; uniform vec3 uBg, uEdge, uCamF, uShTint; uniform vec2 uFloorFade; uniform float uShK, uShT;')
+      .replace('#include <output_fragment>', `#include <output_fragment>
+        { vec3 d = normalize(vWp - cameraPosition); float c = max(dot(d, uCamF), 0.0);
+          vec3 back = mix(uEdge, uBg, smoothstep(0.72, 0.99, c));
+          float sh0 = 1.0, sh1 = 1.0;
+          #if NUM_DIR_LIGHT_SHADOWS > 0
+            DirectionalLightShadow ckS;
+            #pragma unroll_loop_start
+            for (int i = 0; i < NUM_DIR_LIGHT_SHADOWS; i++) {
+              ckS = directionalLightShadows[ i ];
+              if (UNROLLED_LOOP_INDEX == 0) sh0 = getShadow(directionalShadowMap[ i ], ckS.shadowMapSize, ckS.shadowBias, ckS.shadowRadius, vDirectionalShadowCoord[ i ]);
+              else sh1 = getShadow(directionalShadowMap[ i ], ckS.shadowMapSize, ckS.shadowBias, ckS.shadowRadius, vDirectionalShadowCoord[ i ]);
+            }
+            #pragma unroll_loop_end
+          #endif
+          float occ = (1.0 - uShK * (1.0 - sh0)) * (1.0 - uShT * (1.0 - sh1));
+          vec3 col = back * mix(uShTint, vec3(1.0), occ);
+          float f = smoothstep(uFloorFade.x, uFloorFade.y, length(vWp.xz));
+          gl_FragColor.rgb = mix(col, back, f); }`)
+  }
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), fm); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; floor.renderOrder = -1; scene.add(floor)
+  return { U, back, floor, mat: fm }
+}
+// lights: a key (shadowed), its unshadowed share, an overhead contact light (soft shadow: contact AO), a fill
+function ckLights(scene, box) {
+  const L = {}
+  const mk = (cast, size, rad) => { const l = new THREE.DirectionalLight(0xffffff, 1); if (cast) { l.castShadow = true; l.shadow.mapSize.set(size, size); const c = l.shadow.camera
+      c.left = -box; c.right = box; c.top = box; c.bottom = -box; c.near = 0.5; c.far = 9; l.shadow.bias = -0.0002; l.shadow.normalBias = 0.0025; l.shadow.radius = rad }
+    scene.add(l); scene.add(l.target); return l }
+  L.key = mk(true, 2048, 3); L.key2 = mk(false); L.top = mk(true, 1024, 9); L.fill = mk(false)
+  L.amb = new THREE.HemisphereLight(0xffffff, 0xffffff, 0); scene.add(L.amb)
+  return L
+}
+
+/* ============================================================
+   BRANDKIT (task 34 branding batch, 2026-11-19): the neutral placeholder brand shared by the branding mockup scenes.
+   An abstract mark (5 kinds, `brandMark`) + the "BRAND" wordmark, drawn on canvases so a real logo can be swapped in later
+   (replace bkMark / the wordmark text, or hand bkPrint a loaded image). Colours come from CONFIG: brandPrimary (the ground),
+   brandSecondary (an accent), brandInk (the print). Every variant is a different fictional identity = a different palette,
+   mark and weight. No real brand is drawn.
+============================================================ */
+window.__camera = camera; window.__cfg = CONFIG   // for the probes (stepped QA tools)
+const BK_WORDS = ['STUDIO', 'STUDIO', 'STUDIO', 'STUDIO']   // the placeholder wordmark (index by `brandWord`; kept neutral)
+// the mark, centred at (cx, cy), size s (its height), in the current fill style
+function bkMark(x, kind, cx, cy, s) {
+  const r = s / 2
+  x.save(); x.translate(cx, cy)
+  if (kind === 0) {          // a disc with a quarter bite
+    x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, r, -Math.PI / 2, Math.PI, false); x.closePath(); x.fill()
+    x.beginPath(); x.arc(r * 0.18, -r * 0.18, r * 0.46, -Math.PI / 2, 0); x.lineTo(r * 0.18, -r * 0.18); x.closePath(); x.fill()
+  } else if (kind === 1) {   // two overlapping rounded squares
+    const q = r * 0.78, rr = r * 0.22
+    const rsq = (ox, oy) => { x.beginPath(); x.moveTo(ox - q + rr, oy - q); x.arcTo(ox + q, oy - q, ox + q, oy + q, rr); x.arcTo(ox + q, oy + q, ox - q, oy + q, rr); x.arcTo(ox - q, oy + q, ox - q, oy - q, rr); x.arcTo(ox - q, oy - q, ox + q, oy - q, rr); x.closePath() }
+    rsq(-r * 0.22, -r * 0.22); x.fill(); x.globalCompositeOperation = 'destination-out'; rsq(r * 0.3, r * 0.3); x.fill(); x.globalCompositeOperation = 'source-over'
+    x.lineWidth = r * 0.16; rsq(r * 0.22, r * 0.22); x.strokeStyle = x.fillStyle; x.stroke()
+  } else if (kind === 2) {   // a triangle in a ring
+    x.lineWidth = r * 0.16; x.strokeStyle = x.fillStyle; x.beginPath(); x.arc(0, 0, r * 0.92, 0, Math.PI * 2); x.stroke()
+    x.beginPath(); x.moveTo(0, -r * 0.6); x.lineTo(r * 0.55, r * 0.42); x.lineTo(-r * 0.55, r * 0.42); x.closePath(); x.fill()
+  } else if (kind === 3) {   // three stepped bars
+    for (let i = 0; i < 3; i++) { const w = r * (1.9 - i * 0.45), hh = r * 0.42, y = -r + i * r * 0.72; x.beginPath(); x.roundRect ? x.roundRect(-r, y, w, hh, hh / 2) : x.rect(-r, y, w, hh); x.fill() }
+  } else {                   // a six-spoke asterisk
+    x.lineCap = 'round'; x.lineWidth = r * 0.3; x.strokeStyle = x.fillStyle
+    for (let i = 0; i < 3; i++) { const a = i * Math.PI / 3 + Math.PI / 2; x.beginPath(); x.moveTo(Math.cos(a) * r * 0.85, Math.sin(a) * r * 0.85); x.lineTo(-Math.cos(a) * r * 0.85, -Math.sin(a) * r * 0.85); x.stroke() }
+  }
+  x.restore()
+}
+// the lockup: mark + wordmark side by side (horizontal) or stacked; returns its width
+function bkLockup(x, cx, cy, h, opt = {}) {
+  const word = BK_WORDS[(opt.word | 0) % BK_WORDS.length], weight = opt.weight || 800, stacked = !!opt.stacked
+  x.font = `${weight} ${Math.round(h)}px "Helvetica Neue", Helvetica, Arial, sans-serif`
+  const ls = h * (opt.spacing ?? 0.08)
+  let tw = 0; for (const ch of word) tw += x.measureText(ch).width + ls; tw -= ls
+  const ms = h * (stacked ? 1.5 : 1.15), gap = h * 0.35
+  const drawWord = (x0, y0) => { x.textBaseline = 'alphabetic'; x.textAlign = 'left'; let px = x0; for (const ch of word) { x.fillText(ch, px, y0); px += x.measureText(ch).width + ls } }
+  if (stacked) { bkMark(x, opt.mark | 0, cx, cy - h * 0.55 - ms / 2, ms); drawWord(cx - tw / 2, cy + h * 0.82); return Math.max(tw, ms) }
+  const W = ms + gap + tw, x0 = cx - W / 2
+  bkMark(x, opt.mark | 0, x0 + ms / 2, cy, ms); drawWord(x0 + ms + gap, cy + h * 0.36)
+  return W
+}
+// a canvas texture: draw(ctx, w, h) on a w x h canvas (sRGB colour, mipmapped, anisotropic)
+function bkPrint(w, h, draw, repeat) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d')
+  draw(x, w, h)
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter
+  if (repeat) { t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping }
+  return t
+}
+const bkHex = h => '#' + new THREE.Color(h).getHexString()
+// HERO CENTRED (owner 2026-11-17): slide the rig after aiming (ctrX / ctrY desktop, ctrXp / ctrYp phone, blended by aspect)
+const _bkV = new THREE.Vector3()
+function bkCentre(cam, d) {
+  const a = cam.aspect, k = Math.min(1, Math.max(0, (a - 0.462) / 1.138))
+  const sx = CONFIG.ctrXp + (CONFIG.ctrX - CONFIG.ctrXp) * k, sy = CONFIG.ctrYp + (CONFIG.ctrY - CONFIG.ctrYp) * k
+  if (!sx && !sy) return
+  const ta = Math.tan(cam.fov * Math.PI / 360)
+  cam.position.add(_bkV.set(2 * sx * d * ta * a, 2 * sy * d * ta, 0).applyQuaternion(cam.quaternion)); cam.updateMatrixWorld()
+}
+// the house grade (exposure, Khronos PBR Neutral, a fade from the studio colour) and an optional tight bloom
+function bkGrade(fadeCol) {
+  FinalPass.fragmentShader = FinalPass.fragmentShader
+    .replace('uniform float uFade,', 'uniform float uExposure; uniform vec3 uFadeCol;\n    uniform float uFade,')
+    .replace('void main() {', `vec3 bkNeutral(vec3 c) {
+      float x = min(c.r, min(c.g, c.b)); float off = x < 0.08 ? x - 6.25 * x * x : 0.04; c -= off;
+      float pk = max(c.r, max(c.g, c.b)); if (pk < 0.76) return c;
+      float d = 0.24, np = 1.0 - d * d / (pk + d - 0.76); c *= np / pk;
+      float g = 1.0 - 1.0 / (0.15 * (pk - np) + 1.0); return mix(c, vec3(np), g);
+    }
+    void main() {`)
+    .replace('gl_FragColor = vec4(col * uFade, 1.);', 'gl_FragColor = vec4(mix(uFadeCol, col, uFade), 1.);')
+  finalPass.material.fragmentShader = FinalPass.fragmentShader
+  for (const [k, v] of Object.entries({ uExposure: CONFIG.exposure, uFadeCol: new THREE.Vector3(...fadeCol) }))
+    finalPass.uniforms[k] = finalPass.material.uniforms[k] = { value: v }
+  finalPass.material.needsUpdate = true
+  for (const rt of [finalComposer.renderTarget1, finalComposer.renderTarget2]) { rt.texture.type = THREE.HalfFloatType; rt.stencilBuffer = true }
+  const glow = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), CONFIG.glow, CONFIG.glowRadius, CONFIG.glowThreshold)
+  for (const rt of [glow.renderTargetBright, ...glow.renderTargetsHorizontal, ...glow.renderTargetsVertical]) rt.texture.type = THREE.HalfFloatType
+  finalComposer.insertPass(glow, 1)
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap
+  return glow
+}
+// the studio from cordkit (sweep + lights + two envs), wired to the common CONFIG keys; call apply each CONFIG change
+function bkStudio(scene, box) { return { sweep: ckSweep(scene), L: ckLights(scene, box), sig: '' } }
+function bkStudioApply(st, pmrem, mats, roughMats) {
+  const sig = [CONFIG.bgColor, CONFIG.keyAz, CONFIG.keyElev, CONFIG.studioStrips, CONFIG.keyTint, CONFIG.rimTint, CONFIG.camAz].join('|')
+  if (sig !== st.sig) { st.sig = sig
+    if (st.env) st.env.dispose(); if (st.env2) st.env2.dispose()
+    const o = { bg: CONFIG.bgColor, keyAz: CONFIG.keyAz, keyElev: CONFIG.keyElev, strips: CONFIG.studioStrips * 0.6, keyCol: CONFIG.keyTint, rimCol: CONFIG.rimTint, camAz: CONFIG.camAz, keyBox: 0.8 }
+    st.env = ckEnv(pmrem, o); st.env2 = ckEnv(pmrem, Object.assign({ plain: true }, o))
+    for (const m of mats) { m.envMap = st.env.texture; m.needsUpdate = true }
+    for (const m of roughMats) { m.envMap = st.env2.texture; m.needsUpdate = true } }
+  const L = st.L, dir = (az, el, o) => o.set(Math.sin(az * CK_DEG) * Math.cos(el * CK_DEG), Math.sin(el * CK_DEG), Math.cos(az * CK_DEG) * Math.cos(el * CK_DEG))
+  const kc = ckLin(CONFIG.keyTint)
+  dir(CONFIG.keyAz, CONFIG.keyElev, L.key.position).multiplyScalar(4); L.key.color.copy(kc); L.key.intensity = CONFIG.keyPower * CONFIG.shadowDensity
+  L.key2.position.copy(L.key.position); L.key2.color.copy(kc); L.key2.intensity = CONFIG.keyPower * (1 - CONFIG.shadowDensity)
+  L.top.position.set(0.05, 4, 0.1); L.top.intensity = 0.3; L.top.color.set(0xffffff)
+  dir(CONFIG.keyAz + 150, 18, L.fill.position).multiplyScalar(4); L.fill.intensity = CONFIG.rimPower; L.fill.color.copy(ckLin(CONFIG.rimTint))
+  L.amb.color.copy(ckLin(CONFIG.bgColor)); L.amb.groundColor.copy(ckLin(CONFIG.bgColor)).multiplyScalar(0.5); L.amb.intensity = CONFIG.ambient
+  for (const l of [L.key, L.key2, L.top, L.fill]) l.target.position.set(0, 0.08, 0)
+  const SU = st.sweep.U; SU.uShK.value = CONFIG.floorShadow; SU.uShT.value = CONFIG.contact; SU.uShTint.value.copy(ckLin(CONFIG.shadowTint))
+  SU.uBg.value.copy(ckLin(CONFIG.bgColor)); SU.uEdge.value.copy(ckLin(CONFIG.bgEdge))
+}
+// the common rest camera for the fitHeight scenes (orbits against the pointer = the scene turns toward it)
+function bkRestPose(cam, pos, look) {
+  const asp = camera.aspect, kk = Math.min(1, Math.max(0, (asp - 0.462) / 1.138)), fh = CONFIG.fitHeightP + (CONFIG.fitHeight - CONFIG.fitHeightP) * kk
+  const D = Math.PI / 180, az = (CONFIG.camAz - cam.x * CONFIG.turnAz * CONFIG.parallax) * D, el = (CONFIG.camElev - cam.y * CONFIG.turnEl * CONFIG.parallax) * D
+  const d = Math.max(CONFIG.camDist, fh / (2 * Math.tan(CONFIG.fov * D / 2)))
+  look.set(0, CONFIG.lookY, 0)
+  pos.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(d).add(look)
+}
+// the camera each frame: the pointer turn, an opening glide (from higher, wider, rotated), centring, an adaptive near plane
+function bkCameraFrame(S, pointer, dt, t) {
+  const tx = pointer.active ? Math.max(-1, Math.min(1, pointer.x)) : 0, ty = pointer.active ? Math.max(-1, Math.min(1, pointer.y)) : 0
+  if (dt > 0) { ckCds(S.cam, 'x', tx, CONFIG.turnRate, dt); ckCds(S.cam, 'y', ty, CONFIG.turnRate, dt) }
+  let ip = 1; if (S.introOn) { ip = Math.min(1, t / Math.max(1.5, CONFIG.introTime)); if (ip >= 1) S.introOn = false }
+  const rp = S._rp || (S._rp = new THREE.Vector3()), rl = S._rl || (S._rl = new THREE.Vector3()); bkRestPose(S.cam, rp, rl)
+  if (ip < 1) { const e = ckEase5(ip), d = rp.distanceTo(rl), D = Math.PI / 180, az = Math.atan2(rp.x - rl.x, rp.z - rl.z) + 28 * (1 - e) * D, el = Math.asin((rp.y - rl.y) / d) + 12 * (1 - e) * D   // INTRO HANDOFF (r26): relative to the rest pose incl. the cursor turn
+    camera.position.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(d * (1 + 0.4 * (1 - e))).add(rl) } else camera.position.copy(rp)
+  camera.lookAt(rl); camera.updateMatrixWorld(); bkCentre(camera, camera.position.distanceTo(rl))
+  const nr = Math.max(0.004, camera.position.distanceTo(rl) * 0.02); if (Math.abs(camera.near - nr) > 1e-4) { camera.near = nr; camera.updateProjectionMatrix() }
+  camera.updateMatrixWorld()
+  return { tx, ty, ip }
+}
+function bkFinish(glow, t) {
+  glow.strength = CONFIG.glow; glow.radius = CONFIG.glowRadius; glow.threshold = CONFIG.glowThreshold; glow.enabled = CONFIG.glow > 0
+  finalPass.uniforms.uExposure.value = CONFIG.exposure; finalPass.uniforms.uVignette.value = CONFIG.vignette
+  const b = new THREE.Color(CONFIG.bgColor); finalPass.uniforms.uFadeCol.value.set(b.r, b.g, b.b)
+}
+
+/* ============================================================
+   SCENE: SHOP SIGN (task 34 branding batch 2 #7, owner 2026-11-21 "make 10 more like these")
+   A premium storefront sign at night: halo-lit channel letters - the placeholder mark + BRAND (brandkit.js, drawn on a canvas and
+   traced into outlines, so a real logo can be swapped in) - each a real solid: a face with a crisp 45-degree chamfer, returns
+   (sides) 50 mm deep, a closed back, in brushed or painted metal (MeshPhysicalMaterial on a PMREM captured from this scene + an
+   env-only night street), held 35 mm off the wall on brushed steel standoffs.
+   WALL: board-formed concrete / dark brick / fluted stone / lime plaster, a seamless tile baked once per look (height -> normal by
+   central differences, mipmapped), lit by a cool street light grazing it from above and to the side (a shadowed spot): the letters
+   throw long deep shadows.
+   HALO: the LEDs behind each letter wash the wall - the letter outline blurred at two scales (a tight core ~ the standoff and a
+   soft tail) baked once into a half-float mask in wall space; per letter its own level; lit in the wall shader with a direction
+   from the mask's gradient, so the halo rakes the wall's relief; the warm wall bounces onto the returns near the back.
+   CLICK: the halo LEDs switch on in a left-to-right sweep, each letter warming over ~150 ms with a tiny ignition flicker; again:
+   they switch off in a reverse sweep. The page opens with the sign switching on during the opening glide (startLit).
+   CURSOR: the camera turns toward the pointer. No sound. Units: m.
+============================================================ */
+const ssGlow = bkGrade([0.006, 0.008, 0.014])
+renderer.shadowMap.type = THREE.PCFSoftShadowMap
+const SS_D = Math.PI / 180
+const SS_N = 7                                   // glyphs: 0 the mark, 1..5 B R A N D
+const ssSmooth = u => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u) }
+
+/* ---------- r28 PHOTO STUDIO helpers (scene-local copies: candle-jar) ---------- */
+import { FXAAShader } from 'three/addons/shaders/FXAAShader.js'
+function p28AA() {
+  const ms = renderer.capabilities.isWebGL2 && renderer.extensions.has('EXT_color_buffer_float')
+  const fx = new ShaderPass(FXAAShader); fx.enabled = !ms; finalComposer.addPass(fx)
+  { const fs = fx.material.fragmentShader; fx.material.fragmentShader = fs.replace('const float edgeDetectionQuality = .2;', 'const float edgeDetectionQuality = .08;'); fx.material.needsUpdate = true }
+  { const fr = finalComposer.render.bind(finalComposer); finalComposer.render = dt => { finalComposer.writeBuffer = finalComposer.renderTarget1; finalComposer.readBuffer = finalComposer.renderTarget2; fr(dt) } }
+  const sync = () => { const rt = finalComposer.renderTarget2, n = ms ? (renderer.getPixelRatio() >= 1.5 ? 2 : 4) : 0; if (rt.samples !== n) { rt.samples = n; rt.dispose() }
+    const s = renderer.getDrawingBufferSize(new THREE.Vector2()); fx.material.uniforms.resolution.value.set(1 / s.x, 1 / s.y) }
+  sync(); return { ms, fx, sync }
+}
+const ssAA = p28AA()
+
+/* ---------- tracing a canvas drawing into outlines (marching squares on the coverage, RDP simplified) ---------- */
+// returns closed loops in canvas px (y down)
+function ssTrace(cv) {
+  const w = cv.width, h = cv.height, px = cv.getContext('2d').getImageData(0, 0, w, h).data, v = new Float32Array(w * h)
+  for (let i = 0; i < w * h; i++) v[i] = px[i * 4 + 3] / 255
+  const V = (i, j) => v[j * w + i], T = 0.5
+  const kH = (i, j) => (j * w + i) * 2, kV = (i, j) => (j * w + i) * 2 + 1
+  const pt = k => { const e = k >> 1, i = e % w, j = (e - i) / w
+    if (k & 1) { const a = V(i, j), b = V(i, j + 1); return [i, j + (T - a) / (b - a)] }
+    const a = V(i, j), b = V(i + 1, j); return [i + (T - a) / (b - a), j] }
+  const segs = [], adj = new Map(), link = (a, b) => { const s = segs.length; segs.push([a, b]); for (const k of [a, b]) { const l = adj.get(k); if (l) l.push(s); else adj.set(k, [s]) } }
+  for (let j = 0; j < h - 1; j++) for (let i = 0; i < w - 1; i++) {
+    const a = V(i, j) >= T, b = V(i + 1, j) >= T, c = V(i + 1, j + 1) >= T, d = V(i, j + 1) >= T, cs = (a ? 8 : 0) | (b ? 4 : 0) | (c ? 2 : 0) | (d ? 1 : 0)
+    if (cs === 0 || cs === 15) continue
+    const Tp = kH(i, j), R = kV(i + 1, j), B = kH(i, j + 1), L = kV(i, j)
+    const ctr = (V(i, j) + V(i + 1, j) + V(i + 1, j + 1) + V(i, j + 1)) / 4 >= T
+    switch (cs) {
+      case 1: case 14: link(L, B); break
+      case 2: case 13: link(B, R); break
+      case 3: case 12: link(L, R); break
+      case 4: case 11: link(Tp, R); break
+      case 6: case 9: link(Tp, B); break
+      case 7: case 8: link(Tp, L); break
+      case 5: if (ctr) { link(Tp, L); link(B, R) } else { link(Tp, R); link(L, B) } break
+      case 10: if (ctr) { link(Tp, R); link(L, B) } else { link(Tp, L); link(B, R) } break
+    }
+  }
+  const used = new Uint8Array(segs.length), loops = []
+  for (let s0 = 0; s0 < segs.length; s0++) { if (used[s0]) continue
+    used[s0] = 1; const start = segs[s0][0]; let cur = segs[s0][1]; const keys = [start, cur]
+    for (let guard = 0; guard < 200000; guard++) { const l = adj.get(cur); let nx = -1; for (const s of l) if (!used[s]) { nx = s; break }
+      if (nx < 0) break; used[nx] = 1; cur = segs[nx][0] === cur ? segs[nx][1] : segs[nx][0]; if (cur === start) break; keys.push(cur) }
+    if (keys.length > 8) { const raw = []; for (const k of keys) { const q = pt(k), l = raw[raw.length - 1]; if (!l || Math.hypot(q[0] - l[0], q[1] - l[1]) > 1e-3) raw.push(q) } loops.push(ssRDP(raw, 0.65)) } }
+  return loops
+}
+function ssRDP(P, eps) {   // closed loop: split at the point farthest from P[0], simplify both halves
+  let far = 0, fd = -1; for (let i = 1; i < P.length; i++) { const d = (P[i][0] - P[0][0]) ** 2 + (P[i][1] - P[0][1]) ** 2; if (d > fd) { fd = d; far = i } }
+  const rdp = (A) => { if (A.length < 3) return A; const a = A[0], b = A[A.length - 1], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1e-9
+    let mi = 0, md = -1; for (let i = 1; i < A.length - 1; i++) { const d = Math.abs((A[i][0] - a[0]) * dy - (A[i][1] - a[1]) * dx) / L; if (d > md) { md = d; mi = i } }
+    if (md <= eps) return [a, b]; const l = rdp(A.slice(0, mi + 1)), r = rdp(A.slice(mi)); return l.slice(0, -1).concat(r) }
+  const h1 = rdp(P.slice(0, far + 1)), h2 = rdp(P.slice(far).concat([P[0]]))
+  return h1.slice(0, -1).concat(h2.slice(0, -1))
+}
+const ssArea = L => { let a = 0; for (let i = 0; i < L.length; i++) { const p = L[i], q = L[(i + 1) % L.length]; a += p[0] * q[1] - q[0] * p[1] } return a / 2 }
+function ssInside(L, x, y) { let c = false; for (let i = 0, j = L.length - 1; i < L.length; j = i++) { const a = L[i], b = L[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c } return c }
+// loops (m, y up) -> shapes { outer (CCW), holes (CW) } by nesting depth
+function ssShapes(loops) {
+  const info = loops.map((L, i) => { let depth = 0; for (let k = 0; k < loops.length; k++) if (k !== i && ssInside(loops[k], L[0][0], L[0][1])) depth++; return { L, depth, A: Math.abs(ssArea(L)) } })
+  const outs = info.filter(o => o.depth % 2 === 0).map(o => ({ outer: ssArea(o.L) > 0 ? o.L : o.L.slice().reverse(), holes: [], A: o.A, depth: o.depth }))
+  for (const o of info.filter(o => o.depth % 2 === 1)) { let best = null
+    for (const s of outs) if (s.depth === o.depth - 1 && ssInside(s.outer, o.L[0][0], o.L[0][1]) && (!best || s.A < best.A)) best = s
+    if (best) best.holes.push(ssArea(o.L) < 0 ? o.L : o.L.slice().reverse()) }
+  return outs
+}
+
+/* ---------- a channel letter: face (+ a 45-degree chamfer), returns, a closed back; normals smooth below a 32-degree crease ---------- */
+// attributes: aPart (0 face, 1 chamfer, 2 return, 3 back), uv (brushing: face x/y, sides arc length / z)
+function ssLetterGeo(shapes, z0, D, b, li) {
+  const P = [], N = [], U = [], PT = [], z1 = z0 + D, zc = z1 - b, CR = Math.cos(32 * SS_D)
+  const push = (x, y, z, nx, ny, nz, u, v, part) => { P.push(x, y, z); N.push(nx, ny, nz); U.push(u, v); PT.push(part) }
+  const tri2 = (pts, holes, z, nz, part) => {   // triangulated cap, wound to face nz
+    const all = pts.concat(...holes), f = THREE.ShapeUtils.triangulateShape(pts.map(p => new THREE.Vector2(p[0], p[1])), holes.map(hh => hh.map(p => new THREE.Vector2(p[0], p[1]))))
+    let ar = 0; for (const t of f) { const [a, bb, c] = t.map(i => all[i]); ar += Math.abs((bb[0] - a[0]) * (c[1] - a[1]) - (bb[1] - a[1]) * (c[0] - a[0])) / 2 }
+    const want = Math.abs(ssArea(pts)) - holes.reduce((x, hh) => x + Math.abs(ssArea(hh)), 0)
+    if (Math.abs(ar - want) > 0.03 * want) console.warn('shop-sign: cap triangulation off', part, (ar / want).toFixed(3), pts.length, holes.length)
+    for (const t of f) { const [a, bb, c] = t.map(i => all[i]); const cr = (bb[0] - a[0]) * (c[1] - a[1]) - (bb[1] - a[1]) * (c[0] - a[0]); const o = cr * nz > 0 ? [a, bb, c] : [a, c, bb]
+      for (const p of o) push(p[0], p[1], z, 0, 0, nz, p[0], p[1], part) } }
+  for (const sh of shapes) {
+    const insets = []
+    for (const L of [sh.outer, ...sh.holes]) {
+      const n = L.length, sn = [], vn = [], crease = [], inset = [], arc = [0]
+      for (let k = 0; k < n; k++) { const p = L[k], q = L[(k + 1) % n], dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1e-9; sn.push([dy / l, -dx / l]); arc.push(arc[k] + l) }
+      for (let k = 0; k < n; k++) { const a = sn[(k + n - 1) % n], c = sn[k], d = a[0] * c[0] + a[1] * c[1], m = 1 + d
+        crease.push(d < CR); const s = Math.hypot(a[0] + c[0], a[1] + c[1]) || 1; vn.push([(a[0] + c[0]) / s, (a[1] + c[1]) / s])
+        let mx = (a[0] + c[0]) / Math.max(m, 0.05), my = (a[1] + c[1]) / Math.max(m, 0.05); const ml = Math.hypot(mx, my); if (ml > 2.1) { mx *= 2.1 / ml; my *= 2.1 / ml } inset.push([L[k][0] - mx * b, L[k][1] - my * b]) }
+      insets.push(inset)
+      for (let k = 0; k < n; k++) { const k1 = (k + 1) % n, p = L[k], q = L[k1], pi = inset[k], qi = inset[k1]
+        const na = crease[k] ? sn[k] : vn[k], nb = crease[k1] ? sn[k] : vn[k1], s0 = arc[k], s1 = arc[k + 1]
+        // the return: z0 .. zc
+        const quad = (A, B, C, Dd) => { for (const v of [A, B, C, A, C, Dd]) push(...v) }
+        quad([p[0], p[1], z0, na[0], na[1], 0, s0, z0, 2], [q[0], q[1], z0, nb[0], nb[1], 0, s1, z0, 2], [q[0], q[1], zc, nb[0], nb[1], 0, s1, zc, 2], [p[0], p[1], zc, na[0], na[1], 0, s0, zc, 2])
+        // the chamfer: (outline, zc) -> (inset, z1), normal 45 degrees out
+        const h = Math.SQRT1_2
+        quad([p[0], p[1], zc, na[0] * h, na[1] * h, h, s0, zc, 1], [q[0], q[1], zc, nb[0] * h, nb[1] * h, h, s1, zc, 1], [qi[0], qi[1], z1, nb[0] * h, nb[1] * h, h, s1, z1, 1], [pi[0], pi[1], z1, na[0] * h, na[1] * h, h, s0, z1, 1])
+      }
+    }
+    tri2(insets[0], insets.slice(1), z1, 1, 0)
+    tri2(sh.outer, sh.holes, z0, -1, 3)
+  }
+  const g = new THREE.BufferGeometry()
+  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3))
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setAttribute('aPart', new THREE.Float32BufferAttribute(PT, 1)); g.setAttribute('aLi', new THREE.Float32BufferAttribute(new Float32Array(PT.length).fill(li), 1))
+  g.computeBoundingBox(); g.computeBoundingSphere(); return g
+}
+
+/* ---------- the wall: a seamless tile baked once per look (sqrt albedo rgb, height alpha in -1..1 -> 0..1; half float, mipmapped) ---------- */
+// 0 board-formed concrete (8 boards of 150 mm per 1.2 m tile), 1 dark brick (running bond, 4 x 8 per 0.9 x 0.6 m), 2 fluted stone
+// panels (12 flutes per 0.6 m panel, 1.2 m tall), 3 lime plaster (1 m)
+const SS_NZ = `
+  vec3 sbH3(vec2 i, vec2 P, float s) { i = mod(i, P); vec3 p = vec3(dot(i, vec2(127.1, 311.7)) + s * 17.17, dot(i, vec2(269.5, 183.3)) + s * 3.71, dot(i, vec2(113.5, 271.9)) + s * 9.13); return fract(sin(p) * 43758.5453); }
+  float sbVN(vec2 p, vec2 P, float s) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(sbH3(i, P, s).x, sbH3(i + vec2(1.0, 0.0), P, s).x, f.x), mix(sbH3(i + vec2(0.0, 1.0), P, s).x, sbH3(i + vec2(1.0, 1.0), P, s).x, f.x), f.y); }
+  float ccFbm(vec2 q, vec2 F, float s) { float a = 0.5, t = 0.0, n = 0.0; for (int k = 0; k < 4; k++) { t += a * sbVN(q * F, F, s + float(k) * 7.0); n += a; F *= 2.0; a *= 0.5; } return t / n; }`
+const SS_BAKE = `uniform float uK, uPor; uniform vec3 uC1, uC2, uC3; varying vec2 vUv;` + SS_NZ + `
+  void main() { vec2 q = vUv; float h = 0.0; vec3 alb = uC1;
+    float gr = sbVN(q * 900.0, vec2(900.0), 11.0) - 0.5 + 0.7 * (sbVN(q * 2600.0, vec2(2600.0), 12.0) - 0.5);
+    float mo = ccFbm(q, vec2(3.0), 1.0);
+    if (uK < 0.5) {            // 0 board-formed concrete
+      float by = q.y * 8.0, bi = floor(by), bf = fract(by); vec3 rh = sbH3(vec2(bi, 0.0), vec2(8.0, 1e4), 1.0);
+      float xs = fract(q.x - rh.x), seg = step(rh.z, 0.55), xe = xs; vec3 bh = sbH3(vec2(bi, seg * floor(xs * 1.0)), vec2(8.0, 2.0), 2.0);
+      vec2 w = vec2(ccFbm(q, vec2(4.0), 3.0), ccFbm(q + 0.31, vec2(4.0), 4.0)) - 0.5;
+      float lines = sin(6.2831853 * (bf * (5.0 + 4.0 * bh.z) + w.x * 2.2 + 1.3 * sbVN(vec2(q.x * 3.0, bi), vec2(3.0, 8.0), 5.0) + bh.y * 7.0));
+      float grain = 0.55 * (ccFbm(vec2(q.x, q.y) + vec2(0.0, w.y * 0.02), vec2(3.0, 220.0), 6.0) - 0.5) + 0.35 * lines * (0.4 + 0.6 * ccFbm(q, vec2(6.0, 24.0), 7.0));
+      float knot = smoothstep(0.82, 0.9, sbVN(q * vec2(10.0, 40.0), vec2(10.0, 40.0), 8.0));
+      float fd = min(bf, 1.0 - bf) * 0.15, fin = 1.0 - smoothstep(0.0006, 0.0022, fd);
+      float ed = min(xe, 1.0 - xe) * 1.2, butt = seg * (1.0 - smoothstep(0.0008, 0.0025, ed));
+      float cl = ccFbm(q, vec2(5.0), 9.0), thr = 0.8 - 0.16 * uPor * (cl - 0.35);
+      float v1 = smoothstep(thr, thr + 0.02, ccFbm(q + w * 0.02, vec2(90.0), 10.0)) * smoothstep(0.4, 0.6, cl), v2 = smoothstep(thr + 0.04, thr + 0.06, ccFbm(q + 0.3, vec2(220.0), 13.0)) * smoothstep(0.45, 0.65, cl);
+      float vd = max(v1, v2) * uPor;
+      vec2 tq = fract(q * 2.0) - 0.5; tq.y = fract(q.y * 2.0 + 0.0) - 0.5; float tr = length(tq * vec2(1.2, 1.2)), tie = 1.0 - smoothstep(0.012, 0.016, tr), lip = smoothstep(0.012, 0.02, tr) * (1.0 - smoothstep(0.02, 0.032, tr));
+      float tone = bh.x * 0.6 + rh.y * 0.4;
+      alb = mix(uC1, uC2, smoothstep(0.25, 0.85, tone)) * (1.0 + 0.16 * (mo - 0.5) + 0.12 * grain + 0.05 * gr) * (1.0 - 0.12 * knot);
+      alb = mix(alb, uC3, 0.6 * vd + 0.6 * tie + 0.1 * fin + 0.2 * butt); alb *= 1.0 + 0.1 * lip;
+      h = 0.16 * (rh.y - 0.5) + 0.06 * (bh.y - 0.5) + 0.12 * grain + 0.05 * gr + 0.12 * fin - 0.12 * butt - 0.4 * vd - 0.7 * tie + 0.06 * lip - 0.05 * knot;
+    } else if (uK < 1.5) {     // 1 dark brick, running bond, raked mortar
+      float cy = q.y * 8.0, ci = floor(cy), cf = fract(cy), cx = q.x * 4.0 + mod(ci, 2.0) * 0.5, bi = floor(cx), bx = fract(cx);
+      vec3 bh = sbH3(vec2(mod(bi, 4.0), ci), vec2(4.0, 8.0), 3.0);
+      float dy = min(cf, 1.0 - cf) * 75.0, dx = min(bx, 1.0 - bx) * 225.0, e = min(dx, dy);     // mm from the brick's edge
+      float wob = 1.2 * (sbVN(q * vec2(60.0, 40.0), vec2(60.0, 40.0), 4.0) - 0.5), mor = 1.0 - smoothstep(4.0 + wob, 5.5 + wob, e);
+      float ars = smoothstep(4.5, 9.0, e);
+      float pit = smoothstep(0.76, 0.84, ccFbm(q + bh.xy, vec2(70.0, 110.0), 5.0)), fire = ccFbm(q * vec2(1.0, 1.5) + bh.yz, vec2(8.0, 12.0), 6.0);
+      vec3 b = mix(uC1, uC2, smoothstep(0.2, 0.9, bh.x)) * (0.82 + 0.3 * bh.y) * (1.0 + 0.3 * (fire - 0.5) + 0.08 * gr);
+      b *= 1.0 - 0.25 * smoothstep(0.55, 0.75, sbVN(q * vec2(16.0, 32.0) + bh.z * 9.0, vec2(16.0, 32.0), 7.0)) * bh.z;
+      vec3 m = uC3 * (1.0 + 0.25 * (sbVN(q * 700.0, vec2(700.0), 8.0) - 0.5) + 0.1 * (mo - 0.5));
+      alb = mix(b * (1.0 - 0.35 * pit), m, mor);
+      h = mix(-0.8 + 0.06 * gr, 0.04 * (bh.z - 0.5) + 0.05 * (fire - 0.5) + 0.03 * gr - 0.25 * pit - 0.25 * (1.0 - ars), 1.0 - mor);
+    } else if (uK < 2.5) {     // 2 fluted stone panels: honed dark limestone, concave flutes, hairline panel joints
+      float fx = q.x * 12.0, ff = fract(fx), u = (ff - 0.06) / 0.88, pr = (u > 0.0 && u < 1.0) ? sqrt(max(0.0, 1.0 - (2.0 * u - 1.0) * (2.0 * u - 1.0))) : 0.0;
+      float jx = min(q.x, 1.0 - q.x) * 600.0, jy = min(q.y, 1.0 - q.y) * 1200.0, jt = 1.0 - smoothstep(1.0, 2.2, min(jx, jy));
+      float fos = smoothstep(0.78, 0.86, ccFbm(q * vec2(1.0, 2.0), vec2(40.0, 80.0), 5.0)), sp = smoothstep(0.7, 0.8, sbVN(q * vec2(500.0, 1000.0), vec2(500.0, 1000.0), 6.0));
+      float cloud = ccFbm(q + 0.2 * vec2(ccFbm(q, vec2(2.0, 4.0), 2.0)), vec2(3.0, 6.0), 3.0);
+      alb = mix(uC1, uC2, smoothstep(0.3, 0.75, cloud)) * (1.0 + 0.06 * gr) * (1.0 - 0.15 * fos); alb = mix(alb, uC3, 0.35 * sp + 0.8 * jt);
+      alb *= 1.0 - 0.1 * pr;      // the flute bottoms a touch darker (honed less)
+      h = -0.9 * pr - 0.6 * jt + 0.02 * gr;
+    } else {                   // 3 lime plaster: trowel mottle, clustered ragged voids, speckle
+      vec2 w = vec2(ccFbm(q, vec2(6.0), 2.0), ccFbm(q + 0.5, vec2(6.0), 3.0)) - 0.5;
+      float cl = ccFbm(q, vec2(5.0), 9.0), thr = 0.76 - 0.1 * uPor * (cl - 0.3);
+      float v1 = smoothstep(thr, thr + 0.02, ccFbm(q + w * 0.03, vec2(110.0), 5.0)), v2 = smoothstep(thr + 0.03, thr + 0.05, ccFbm(q + 0.3, vec2(260.0), 6.0)) * smoothstep(0.45, 0.65, cl);
+      float pr = max(v1, v2) * uPor, ag = smoothstep(0.7, 0.78, sbVN(q * 420.0, vec2(420.0), 7.0));
+      float tw = ccFbm(q + w * 0.2, vec2(2.0, 7.0), 15.0), sw = sin(6.2831853 * (ccFbm(q, vec2(3.0), 16.0) * 3.0 + q.x * 2.0));
+      alb = uC1 * (1.0 + 0.24 * (mo - 0.5) + 0.14 * (tw - 0.5) + 0.06 * gr); alb = mix(alb, uC2, 0.3 * ag); alb = mix(alb, uC3, 0.5 * pr);
+      h = 0.05 * gr + 0.04 * ag - 0.3 * pr + 0.12 * (ccFbm(q, vec2(40.0), 15.0) - 0.5) + 0.06 * sw * tw;
+    }
+    gl_FragColor = vec4(sqrt(clamp(alb, 0.0, 1.0)), clamp(0.5 + 0.5 * h, 0.0, 1.0)); }`
+const SS_TILE = [[1.2, 1.2, 0.010], [0.9, 0.6, 0.010], [0.6, 1.2, 0.014], [1.0, 1.0, 0.004]]   // tile (m) and the height span (m) per kind
+
+class ShopSign {
+  constructor(scene) {
+    this.scene = scene
+    this.clock = 0; this.tPrev = performance.now(); this.stepMode = false; this.stepPending = 0
+    this.cam = { x: 0, xv: 0, y: 0, yv: 0 }
+    this.lv = new Float32Array(SS_N); this.l0 = new Float32Array(SS_N); this.sw = null
+    this.jit = Array.from({ length: SS_N }, (_, i) => [ckHash(i, 1), ckHash(i, 2), ckHash(i, 3)])
+    this.introOn = !!CONFIG.intro
+    this.lit = !!CONFIG.startLit
+    if (this.lit && !this.introOn) this.lv.fill(1)
+    this.autoOn = this.lit && this.introOn      // the sign switches on during the opening glide
+    if (this.autoOn) this.lit = false
+    this.pmrem = new THREE.PMREMGenerator(renderer)
+    this.U = { uOn: { value: Array.from({ length: SS_N }, () => 0) }, uLx: { value: Array.from({ length: SS_N }, () => 0) }, uHaloCol: { value: new THREE.Color() },
+      uMask: { value: null }, uMaskO: { value: new THREE.Vector2() }, uMaskS: { value: new THREE.Vector2(1, 1) }, uMaskE: { value: new THREE.Vector2() },
+      uCore: { value: 1 }, uTail: { value: 1 }, uBounce: { value: 1 }, uZ0: { value: 0.035 }, uDep: { value: 0.05 } }
+    this.buildLights(); this.buildWall(); this.buildMaterials(); this.buildEnvProps()
+    this.sign = new THREE.Group(); scene.add(this.sign)
+    this.letters = []; this.geoSig = ''
+    this.apply(); this.lv.forEach((v, i) => { this.U.uOn.value[i] = v })
+    scene.traverse(o => o.layers.enable(LAYERS.ENTIRE_SCENE))
+    try { renderer.compile(scene, camera) } catch (e) {}
+  }
+
+  buildLights() {
+    const s = this.spot = new THREE.SpotLight(0xffffff, 1, 0, 0.6, 0.85, 1)
+    s.castShadow = true; s.shadow.mapSize.set(2048, 2048); s.shadow.bias = -0.00012; s.shadow.normalBias = 0.0012; s.shadow.camera.near = 0.6; s.shadow.camera.far = 9; s.shadow.focus = 1
+    this.scene.add(s); this.scene.add(s.target)
+    this.fill = new THREE.DirectionalLight(0xffffff, 0); this.scene.add(this.fill); this.scene.add(this.fill.target)
+    this.amb = new THREE.HemisphereLight(0xffffff, 0x000000, 0); this.scene.add(this.amb)
+  }
+
+  /* ---------- the wall ---------- */
+  buildWall() {
+    const B = this.bake = { U: { uK: { value: 0 }, uPor: { value: 0.5 }, uC1: { value: new THREE.Color() }, uC2: { value: new THREE.Color() }, uC3: { value: new THREE.Color() } }, sig: '' }
+    B.rt = new THREE.WebGLRenderTarget(2048, 2048, { type: THREE.HalfFloatType, depthBuffer: false, stencilBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping })
+    B.rt.texture.anisotropy = 8
+    B.scene = new THREE.Scene(); B.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1)
+    B.scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: B.U, depthTest: false, depthWrite: false,
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: SS_BAKE })))
+    const WU = this.WU = { uTex: { value: B.rt.texture }, uTile: { value: new THREE.Vector2(1, 1) }, uHAmp: { value: 0.01 }, uBmp: { value: 1 } }
+    const U = this.U
+    const wm = this.wallMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, metalness: 0 })
+    wm.onBeforeCompile = sh => { Object.assign(sh.uniforms, WU, U)
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vSsW;').replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvSsW = (modelMatrix * vec4(transformed, 1.0)).xyz;')
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+        varying vec3 vSsW; uniform sampler2D uTex, uMask; uniform vec2 uTile, uMaskO, uMaskS, uMaskE; uniform float uHAmp, uBmp, uCore, uTail; uniform vec3 uHaloCol;
+        uniform float uOn[${SS_N}], uLx[${SS_N}];
+        // the halo level at x: each channel pair holds alternate letters; weight the alternate letters' levels by proximity
+        vec2 ssLev(float x) { vec2 s = vec2(0.0), w = vec2(1e-5);
+          for (int k = 0; k < ${SS_N}; k++) { float d = (x - uLx[k]) / 0.3, g = exp(-d * d) + 1e-4; if (k == (k / 2) * 2) { s.x += g * uOn[k]; w.x += g; } else { s.y += g * uOn[k]; w.y += g; } }
+          return s / w; }
+        float ssHalo(vec2 p, vec2 lev) { vec4 m = texture2D(uMask, (p - uMaskO) / uMaskS); return uCore * dot(m.rg, lev) + uTail * dot(m.ba, lev); }`)
+        .replace('void main() {', `void main() {
+          vec2 q = vSsW.xy / uTile; vec2 gx = dFdx(q), gy = dFdy(q); float ee = max(1.0 / 2048.0, 0.5 * max(length(gx), length(gy)));
+          vec4 sT = textureGrad(uTex, q, gx, gy);
+          float hu = textureGrad(uTex, q + vec2(ee, 0.0), gx, gy).a - textureGrad(uTex, q - vec2(ee, 0.0), gx, gy).a;
+          float hv = textureGrad(uTex, q + vec2(0.0, ee), gx, gy).a - textureGrad(uTex, q - vec2(0.0, ee), gx, gy).a;
+          vec2 ssSl = vec2(hu / (2.0 * ee * uTile.x), hv / (2.0 * ee * uTile.y)) * 2.0 * uHAmp * uBmp;     // dh/dx, dh/dy (m/m)
+          vec3 ssAlb = sT.rgb * sT.rgb;`)
+        .replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= ssAlb;')
+        .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+          vec3 ssNw = normalize(vec3(-ssSl, 1.0)); normal = normalize((viewMatrix * vec4(ssNw, 0.0)).xyz);`)
+        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+          { vec2 lev = ssLev(vSsW.x); if (lev.x + lev.y > 0.0) {
+              float I = ssHalo(vSsW.xy, lev);
+              vec2 e = uMaskE * 1.5; vec2 g = vec2(ssHalo(vSsW.xy + vec2(e.x, 0.0), lev) - ssHalo(vSsW.xy - vec2(e.x, 0.0), lev), ssHalo(vSsW.xy + vec2(0.0, e.y), lev) - ssHalo(vSsW.xy - vec2(0.0, e.y), lev)) / (2.0 * e);
+              vec3 Lh = vec3(g * 0.045 / max(I, 0.02), 1.0); Lh /= length(Lh);
+              float sh = clamp(dot(ssNw, Lh) / Lh.z, 0.0, 2.5);
+              totalEmissiveRadiance += uHaloCol * I * sh * diffuseColor.rgb; } }`)
+      if (sh.fragmentShader.indexOf('diffuseColor.rgb *= ssAlb') < 0 || sh.fragmentShader.indexOf('ssNw = normalize') < 0 || sh.fragmentShader.indexOf('ssHalo(vSsW.xy, lev)') < 0) console.warn('shop-sign: wall not patched') }
+    wm.customProgramCacheKey = () => 'ssWall1'
+    this.wall = new THREE.Mesh(new THREE.PlaneGeometry(14, 9), wm); this.wall.position.set(0, 0.6, 0); this.wall.receiveShadow = true; this.scene.add(this.wall)
+  }
+  applyWall() {
+    const C = CONFIG, B = this.bake, kind = Math.max(0, Math.min(3, Math.round(C.setKind)))
+    { const sig = [kind, C.setC1, C.setC2, C.setC3, C.setPores].join('|')
+      if (sig !== B.sig) { B.sig = sig; B.U.uK.value = kind; B.U.uPor.value = C.setPores; B.U.uC1.value.copy(ckLin(C.setC1)); B.U.uC2.value.copy(ckLin(C.setC2)); B.U.uC3.value.copy(ckLin(C.setC3))
+        const prev = renderer.getRenderTarget(); renderer.setRenderTarget(B.rt); renderer.render(B.scene, B.cam); renderer.setRenderTarget(prev) } }
+    const T = SS_TILE[kind]; this.WU.uTile.value.set(T[0] * C.setScale, T[1] * C.setScale); this.WU.uHAmp.value = T[2] * C.setScale; this.WU.uBmp.value = C.setBump
+    this.wallMat.roughness = C.setRough
+  }
+
+  /* ---------- materials: the letters (face / chamfer / returns / back in one program), the standoffs ---------- */
+  buildMaterials() {
+    // the brushing: a 512^2 streak tile (rows = across the brushing), long correlated streaks + finer scratches; mipmapped
+    { const n = 512, d = new Uint8Array(n * n * 4); let s = 7
+      const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647 }
+      const row = new Float32Array(n), ph = new Float32Array(n), fq = new Float32Array(n)
+      for (let j = 0; j < n; j++) { row[j] = rnd() - 0.5; ph[j] = rnd() * 6.283; fq[j] = 1 + Math.floor(rnd() * 3) }
+      for (let j = 0; j < n; j++) { const band = 0.5 * (row[(j + 1) % n] + row[(j + n - 1) % n]) * 0.6 + row[j] * 0.4, big = Math.sin(j / n * 6.283 * 7 + 1.3) * 0.15 + Math.sin(j / n * 6.283 * 19) * 0.08
+        for (let i = 0; i < n; i++) { const along = 0.5 + 0.5 * Math.sin(i / n * 6.283 * fq[j] + ph[j]); const v = 0.5 + 0.9 * band * (0.5 + 0.5 * along) + big; const k = (j * n + i) * 4; d[k] = d[k + 1] = d[k + 2] = Math.max(0, Math.min(255, v * 255)); d[k + 3] = 255 } }
+      const t = this.brushTex = new THREE.DataTexture(d, n, n, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 8; t.needsUpdate = true }
+    const LU = this.LU = { uBrush: { value: this.brushTex }, uBrushA: { value: 1 }, uFaceC: { value: new THREE.Color() }, uRetC: { value: new THREE.Color() },
+      uFaceR: { value: 0.3 }, uRetR: { value: 0.35 }, uFaceM: { value: 1 }, uRetM: { value: 1 } }
+    const U = this.U
+    const lm = this.letterMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.3, envMapIntensity: 1, clearcoat: 0, clearcoatRoughness: 0.2 })
+    lm.onBeforeCompile = sh => { Object.assign(sh.uniforms, LU, U)
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>
+          attribute float aPart, aLi; uniform float uOn[${SS_N}]; varying float vPart, vOnL; varying vec2 vSsUv; varying float vSsZ;`)
+        .replace('#include <begin_vertex>', `#include <begin_vertex>
+          vPart = aPart; vSsUv = uv; vSsZ = position.z; vOnL = 0.0; for (int k = 0; k < ${SS_N}; k++) if (float(k) == aLi) vOnL = uOn[k];`)
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+          uniform sampler2D uBrush; uniform float uBrushA, uFaceR, uRetR, uFaceM, uRetM, uBounce, uCore, uZ0, uDep; uniform vec3 uFaceC, uRetC, uHaloCol;
+          varying float vPart, vOnL; varying vec2 vSsUv; varying float vSsZ;`)
+        .replace('#include <color_fragment>', `#include <color_fragment>
+          float ssRet = step(1.5, vPart) * (1.0 - step(2.5, vPart)), ssBack = step(2.5, vPart);
+          vec2 ssBu = ssRet > 0.5 || (vPart > 0.5 && vPart < 1.5) ? vec2(vSsUv.x / 0.21, vSsZ / 0.017) : vec2(vSsUv.x / 0.23, vSsUv.y / 0.019);
+          float ssB = (texture2D(uBrush, ssBu).r - 0.5) * uBrushA;
+          diffuseColor.rgb = mix(uFaceC, uRetC, ssRet) * (1.0 + 0.16 * ssB * mix(uFaceM, uRetM, ssRet));
+          if (ssBack > 0.5) diffuseColor.rgb = vec3(0.03);`)
+        .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+          roughnessFactor = clamp(mix(uFaceR, uRetR, ssRet) + 0.09 * ssB * mix(uFaceM, uRetM, ssRet) + 0.14 * step(0.5, vPart) * (1.0 - step(1.5, vPart)), 0.04, 1.0);   // the chamfer a touch rougher: no pin-point lamp glints`)
+        .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
+          metalnessFactor = mix(uFaceM, uRetM, ssRet) * (1.0 - ssBack);`)
+        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+          { // the lit wall behind bounces onto the returns (strongest at the back edge) and a hair onto the chamfer
+            float zf = clamp((vSsZ - uZ0) / uDep, 0.0, 1.0), side = ssRet + 0.25 * step(0.5, vPart) * (1.0 - step(1.5, vPart));
+            vec3 ref = mix(diffuseColor.rgb, vec3(0.9), 0.15);
+            totalEmissiveRadiance += uHaloCol * vOnL * uBounce * uCore * side * ref * (0.5 * (1.0 - zf) * (1.0 - zf) + 0.03); }`)
+      if (sh.fragmentShader.indexOf('ssRet = step') < 0 || sh.fragmentShader.indexOf('metalnessFactor = mix') < 0 || sh.fragmentShader.indexOf('roughnessFactor = clamp') < 0 || sh.vertexShader.indexOf('vOnL = uOn[k]') < 0) console.warn('shop-sign: letters not patched') }
+    lm.customProgramCacheKey = () => 'ssLetter1'
+    // the standoffs: brushed steel pins, immersed in the halo
+    const sm = this.studMat = new THREE.MeshStandardMaterial({ color: 0xb8bcc0, metalness: 1, roughness: 0.35, envMapIntensity: 1 })
+    sm.onBeforeCompile = sh => { Object.assign(sh.uniforms, U)
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>\nattribute float aLi; uniform float uOn[${SS_N}]; varying float vOnS;`)
+        .replace('#include <begin_vertex>', `#include <begin_vertex>\nvOnS = 0.0; for (int k = 0; k < ${SS_N}; k++) if (float(k) == aLi) vOnS = uOn[k];`)
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vOnS; uniform vec3 uHaloCol; uniform float uCore;')
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += uHaloCol * uCore * vOnS * 0.04 * diffuseColor.rgb;') }
+    sm.customProgramCacheKey = () => 'ssStud1'
+  }
+
+  /* ---------- the lockup: trace the glyphs, build the letters, the standoffs and the halo mask ---------- */
+  buildSign() {
+    const C = CONFIG, F = 400, pad = 40, wt = Math.round(C.brandWeight), font = `${wt} ${F}px "Helvetica Neue", Helvetica, Arial, sans-serif`
+    const word = BK_WORDS[0], glyphs = []
+    const mk = (w, h, draw) => { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); const x = c.getContext('2d'); x.fillStyle = '#fff'; draw(x); return c }
+    const base = pad + F * 0.8, H = F + 2 * pad
+    // measure the cap height from the traced B
+    const meas = document.createElement('canvas').getContext('2d'); meas.font = font
+    const capPx = (() => { const c = mk(F + 2 * pad, H, x => { x.font = font; x.textBaseline = 'alphabetic'; x.fillText('H', pad, base) }); const L = ssTrace(c); let y0 = 1e9, y1 = -1e9; for (const l of L) for (const p of l) { y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]) } return y1 - y0 })()
+    const s = C.capHeight / capPx, cy = base - capPx / 2
+    let xc = 0
+    { const mw = meas.measureText('C2').width, c = mk(mw + 2 * pad, H, x => { x.font = font; x.textBaseline = 'alphabetic'; x.fillText('C2', pad, base) })
+      glyphs.push({ loops: ssTrace(c).map(L => L.map(p => [p[0] - pad, p[1]])), x0: 0 }); xc = mw + capPx * 0.62 }
+    for (const ch of word) { const adv = meas.measureText(ch).width, c = mk(adv + 2 * pad, H, x => { x.font = font; x.textBaseline = 'alphabetic'; x.fillText(ch, pad, base) })
+      glyphs.push({ loops: ssTrace(c).map(L => L.map(p => [p[0] - pad + xc, p[1]])) }); xc += adv + F * C.tracking }
+    // to metres (y up), centred on the lockup's ink box
+    let X0 = 1e9, X1 = -1e9, Y0 = 1e9, Y1 = -1e9
+    for (const g of glyphs) for (const L of g.loops) for (const p of L) { X0 = Math.min(X0, p[0]); X1 = Math.max(X1, p[0]); Y0 = Math.min(Y0, p[1]); Y1 = Math.max(Y1, p[1]) }
+    const ox = (X0 + X1) / 2, oy = (Y0 + Y1) / 2
+    for (const g of glyphs) { g.L = g.loops.map(L => L.map(p => [(p[0] - ox) * s, -(p[1] - oy) * s])); g.shapes = ssShapes(g.L)
+      let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (const L of g.L) for (const p of L) { a = Math.min(a, p[0]); b = Math.max(b, p[0]); c = Math.min(c, p[1]); d = Math.max(d, p[1]) } g.box = [a, b, c, d] }
+    this.box = [(X0 - ox) * s, (X1 - ox) * s, -(Y1 - oy) * s, -(Y0 - oy) * s]
+    // the letters
+    for (const m of this.letters) { this.sign.remove(m); m.geometry.dispose() } this.letters = []
+    const z0 = C.standoff, D = C.letterDepth, bev = C.bevel
+    glyphs.forEach((g, i) => {
+      const m = new THREE.Mesh(ssLetterGeo(g.shapes, z0, D, bev, i), this.letterMat); m.castShadow = true; m.receiveShadow = false; m.layers.enable(LAYERS.ENTIRE_SCENE); this.sign.add(m); this.letters.push(m)
+      this.U.uLx.value[i] = (g.box[0] + g.box[1]) / 2 })
+    this.glyphs = glyphs
+    // the standoffs: 2-4 per glyph, farthest-point picks among points deep inside the outline (>= 14 mm from any edge)
+    { const studs = [], rr = 0.014
+      glyphs.forEach((g, i) => { const [a, b, c, d] = g.box, cand = [], inside = (x, y) => { let k = 0; for (const L of g.L) if (ssInside(L, x, y)) k++; return k % 2 === 1 }
+        for (let x = a; x <= b; x += 0.006) for (let y = c; y <= d; y += 0.006) { let ok = inside(x, y); for (let k = 0; ok && k < 8; k++) ok = inside(x + rr * Math.cos(k * Math.PI / 4), y + rr * Math.sin(k * Math.PI / 4)); if (ok) cand.push([x, y]) }
+        if (!cand.length) return
+        const want = (b - a) > 0.16 ? 3 : 2, pick = [cand.reduce((p, q) => (q[0] - q[1] < p[0] - p[1] ? q : p))]
+        while (pick.length < want) { let best = null, bd = -1; for (const q of cand) { let md = 1e9; for (const p of pick) md = Math.min(md, Math.hypot(q[0] - p[0], q[1] - p[1])); if (md > bd) { bd = md; best = q } } pick.push(best) }
+        for (const p of pick) studs.push([p[0], p[1], i]) })
+      if (this.studs) { this.sign.remove(this.studs); this.studs.geometry.dispose() }
+      const g = new THREE.CylinderGeometry(0.0055, 0.0055, z0, 14, 1); g.rotateX(Math.PI / 2); g.translate(0, 0, z0 / 2)
+      g.setAttribute('aLi', new THREE.InstancedBufferAttribute(new Float32Array(studs.map(p => p[2])), 1))
+      const im = this.studs = new THREE.InstancedMesh(g, this.studMat, studs.length); const M = new THREE.Matrix4()
+      studs.forEach((p, k) => im.setMatrixAt(k, M.makeTranslation(p[0], p[1], 0))); im.castShadow = true; im.layers.enable(LAYERS.ENTIRE_SCENE); this.sign.add(im) }
+    this.buildMask()
+  }
+  // the halo mask: each glyph's silhouette, blurred at two scales (core ~ the standoff, tail = the soft spill), half float RGBA:
+  // r/g = core of the even/odd glyphs, b/a = their tails
+  buildMask() {
+    const C = CONFIG, tx = 0.004, mg = 0.36, [a, b, c, d] = this.box, X0 = a - mg, Y0 = c - mg, W = Math.ceil((b - a + 2 * mg) / tx), H = Math.ceil((d - c + 2 * mg) / tx)
+    const chan = [0, 1].map(par => { const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d'); x.fillStyle = '#fff'
+      this.glyphs.forEach((g, i) => { if (i % 2 !== par) return; x.beginPath(); for (const L of g.L) { L.forEach((p, k) => { const px = (p[0] - X0) / tx, py = H - (p[1] - Y0) / tx; k ? x.lineTo(px, py) : x.moveTo(px, py) }); x.closePath() } x.fill('evenodd') })
+      const id = x.getImageData(0, 0, W, H).data, f = new Float32Array(W * H); for (let k = 0; k < W * H; k++) f[k] = id[k * 4 + 3] / 255; return f })
+    const blur = (src, sg) => { const r = Math.ceil(sg * 3), K = new Float32Array(2 * r + 1); let ks = 0; for (let k = -r; k <= r; k++) { K[k + r] = Math.exp(-k * k / (2 * sg * sg)); ks += K[k + r] } for (let k = 0; k <= 2 * r; k++) K[k] /= ks
+      const t = new Float32Array(W * H), o = new Float32Array(W * H)
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let acc = 0; for (let k = -r; k <= r; k++) { const xx = x + k; if (xx >= 0 && xx < W) acc += K[k + r] * src[y * W + xx] } t[y * W + x] = acc }
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let acc = 0; for (let k = -r; k <= r; k++) { const yy = y + k; if (yy >= 0 && yy < H) acc += K[k + r] * t[yy * W + x] } o[y * W + x] = acc }
+      return o }
+    const sc = 0.016 * C.haloSpread / tx, st = 0.07 * C.haloSpread / tx
+    const ch = [blur(chan[0], sc), blur(chan[1], sc), blur(chan[0], st), blur(chan[1], st)]
+    const data = new Uint16Array(W * H * 4)
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const src = (H - 1 - y) * W + x, k = (y * W + x) * 4; for (let q = 0; q < 4; q++) data[k + q] = THREE.DataUtils.toHalfFloat(ch[q][src]) }
+    if (this.maskTex) this.maskTex.dispose()
+    const t = this.maskTex = new THREE.DataTexture(data, W, H, THREE.RGBAFormat, THREE.HalfFloatType); t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.generateMipmaps = false; t.needsUpdate = true
+    this.U.uMask.value = t; this.U.uMaskO.value.set(X0, Y0); this.U.uMaskS.value.set(W * tx, H * tx); this.U.uMaskE.value.set(tx, tx)
+  }
+
+  /* ---------- the env: this scene captured by a cube camera at the sign (the letters hidden, the halo off) + an env-only night street ---------- */
+  buildEnvProps() {
+    const E = this.envU = { uLo: { value: new THREE.Color() }, uHz: { value: new THREE.Color() }, uTp: { value: new THREE.Color() } }
+    this.dome = new THREE.Mesh(new THREE.SphereGeometry(30, 48, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: E,
+      vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: `uniform vec3 uLo, uHz, uTp; varying vec3 vD;
+        void main(){ float y = vD.y; vec3 c = y < -0.04 ? uLo * (1.0 + 2.5 * exp(y * 9.0)) : (y < 0.3 ? uHz * (0.8 + 0.4 * smoothstep(-0.04, 0.3, y)) : mix(uHz * 1.2, uTp, smoothstep(0.3, 0.85, y)));
+          gl_FragColor = vec4(c, 1.0); }` }))
+    this.dome.visible = false; this.scene.add(this.dome)
+    // the facade across the street: lit windows (soft rectangles), and the street lamp's head
+    const rect = (c) => new THREE.ShaderMaterial({ side: THREE.DoubleSide, depthWrite: false, uniforms: { uC: { value: c } },
+      vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'uniform vec3 uC; varying vec2 vU; void main(){ vec2 q = abs(vU - 0.5) * 2.0; float e = (1.0 - smoothstep(0.7, 1.0, q.x)) * (1.0 - smoothstep(0.7, 1.0, q.y)); gl_FragColor = vec4(uC * e * (0.55 + 0.45 * vU.x), 1.0); }' })
+    this.wins = []
+    const W = [[0.42, -0.9, 7.5, 2.2, 3], [-0.55, -2.2, 2.2, 1.6, 0], [0.2, -2.6, 2.0, 1.0, 1], [1.05, -1.6, 1.4, 1.1, 0], [-0.15, 0.6, 1.0, 1.3, 2], [0.95, 1.0, 1.1, 1.3, 0], [-0.9, 0.5, 1.2, 1.4, 1]]
+    for (const [az, y, w, h, k] of W) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), rect(new THREE.Color())); m.userData = { az, y, k }; m.visible = false; this.scene.add(m); this.wins.push(m) }
+    this.lampHead = new THREE.Mesh(new THREE.CapsuleGeometry ? new THREE.CapsuleGeometry(0.05, 0.32, 4, 12) : new THREE.CylinderGeometry(0.05, 0.05, 0.4, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }))
+    this.lampHead.visible = false; this.scene.add(this.lampHead)
+  }
+  captureEnv() {
+    const C = CONFIG
+    if (!this.cubeRT) { this.cubeRT = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType }); this.cubeCam = new THREE.CubeCamera(0.01, 40, this.cubeRT); this.cubeCam.layers.enableAll() }
+    this.envU.uLo.value.copy(ckLin(C.envLo)); this.envU.uHz.value.copy(ckLin(C.envHz)); this.envU.uTp.value.copy(ckLin(C.envTop))
+    const wc = [ckLin('#ffb36e'), ckLin(C.rimTint), ckLin(C.brandSecondary), ckLin('#dfe4ee').multiplyScalar(0.8)]
+    for (const m of this.wins) { const { az, y, k } = m.userData, r = 9; m.position.set(Math.sin(az) * r, y, Math.cos(az) * r); m.lookAt(0, y, 0); m.material.uniforms.uC.value.copy(wc[k]).multiplyScalar(0.9 * C.envWin) }
+    this.lampHead.position.copy(this.spot.position); this.lampHead.material.color.copy(ckLin(C.keyTint)).multiplyScalar(8 * C.envLamp)
+    const hid = [...this.letters, this.studs], was = hid.map(o => o.visible), on = this.U.uOn.value.slice()
+    hid.forEach(o => { o.visible = false }); this.U.uOn.value.fill(0); this.dome.visible = true; this.lampHead.visible = true; this.wins.forEach(m => { m.visible = true })
+    this.cubeCam.position.set(0, 0, C.standoff + C.letterDepth + 0.05); this.cubeCam.update(renderer, this.scene)
+    hid.forEach((o, i) => { o.visible = was[i] }); on.forEach((v, i) => { this.U.uOn.value[i] = v }); this.dome.visible = false; this.lampHead.visible = false; this.wins.forEach(m => { m.visible = false })
+    if (this.envC) this.envC.dispose(); this.envC = this.pmrem.fromCubemap(this.cubeRT.texture)
+    for (const m of [this.letterMat, this.studMat]) { m.envMap = this.envC.texture; m.needsUpdate = true }
+  }
+
+  apply() {
+    const C = CONFIG
+    { const sig = [C.brandMark, C.brandWeight, C.capHeight, C.markScale, C.tracking, C.letterDepth, C.standoff, C.bevel].join('|'); if (sig !== this.geoSig) { this.geoSig = sig; this.buildSign(); this.envSig = '' } }
+    { const sig = [C.haloSpread].join('|'); if (sig !== this.maskSig) { if (this.maskSig !== undefined && this.glyphs) this.buildMask(); this.maskSig = sig } }
+    this.applyWall()
+    // the street light: a shadowed spot grazing the wall from above and to the side; a dim cool sky fill; a faint hemisphere
+    const dir = (az, el, o) => o.set(Math.sin(az * SS_D) * Math.cos(el * SS_D), Math.sin(el * SS_D), Math.cos(az * SS_D) * Math.cos(el * SS_D))
+    const s = this.spot; s.target.position.set(C.lampAimX, C.lampAimY, 0); dir(C.keyAz, C.keyElev, s.position).multiplyScalar(C.lampDist).add(s.target.position)
+    s.color.copy(ckLin(C.keyTint)); s.intensity = C.keyPower; s.angle = C.lampCone * SS_D; s.penumbra = C.lampSoft; s.distance = C.lampDist * 2.4; s.decay = 2
+    this.fill.position.set(0.6, 1.2, 2.0); this.fill.target.position.set(0, 0, 0); this.fill.color.copy(ckLin(C.rimTint)); this.fill.intensity = C.rimPower
+    this.amb.color.copy(ckLin(C.rimTint)); this.amb.groundColor.copy(ckLin(C.shadowTint)); this.amb.intensity = C.ambient
+    // the letters
+    const LU = this.LU; LU.uFaceC.value.copy(ckLin(C.brandPrimary)); LU.uRetC.value.copy(ckLin(C.brandInk))
+    LU.uFaceM.value = C.faceFinish > 0.5 ? 0 : 1; LU.uRetM.value = C.returnFinish > 0.5 ? 0 : 1; LU.uFaceR.value = C.faceRough; LU.uRetR.value = C.returnRough; LU.uBrushA.value = C.brush
+    this.letterMat.clearcoat = C.faceFinish > 0.5 || C.returnFinish > 0.5 ? 0.35 : 0
+    // the halo
+    const U = this.U; U.uHaloCol.value.copy(ckLin(C.brandSecondary)).multiplyScalar(C.haloPower); U.uCore.value = 2.6 * C.haloCore; U.uTail.value = 1.9; U.uBounce.value = C.bounce
+    U.uZ0.value = C.standoff; U.uDep.value = C.letterDepth
+    // the env (re-captured when the look changes)
+    { const sig = [C.setKind, C.setC1, C.setC2, C.setC3, C.keyTint, C.keyAz, C.keyElev, C.keyPower, C.lampDist, C.lampCone, C.lampSoft, C.lampAimX, C.lampAimY, C.envLo, C.envHz, C.envTop, C.envWin, C.envLamp, C.rimTint, C.rimPower, C.ambient, C.brandSecondary, this.geoSig].join('|')
+      if (sig !== this.envSig) { this.envSig = sig; s.updateMatrixWorld(); s.target.updateMatrixWorld(); this.captureEnv() } }
+    bkFinish(ssGlow)
+  }
+  resize() { ssAA.sync() }
+
+  heroPts() { const [a, b, c, d] = this.box, z1 = CONFIG.standoff + CONFIG.letterDepth, out = []
+    for (const x of [a, b]) for (const y of [c, d]) for (const z of [0, z1]) out.push(new THREE.Vector3(x, y, z)); return out }
+
+  // the sweep: on (left to right) or off (right to left), each glyph from the level it had at the click
+  startSweep(on) { const t = this.clock; this.lit = on; this.l0.set(this.lv); this.sw = { on, t0: t } }
+  click() { if (this.introOn || this.autoOn) return; this.startSweep(!this.lit) }
+  levelAt(i, t) {
+    const S = this.sw, C = CONFIG; if (!S) return this.lv[i]
+    const ord = S.on ? i : SS_N - 1 - i, ti = S.t0 + ord * C.sweepStep, l0 = this.l0[i]
+    if (S.on) { const u = (t - ti) / C.warmTime; if (u <= 0) return l0; if (u >= 1) return 1
+      const j = this.jit[i], g = (c, w) => Math.exp(-(((u - c) / w) ** 2))
+      const dip = 1 - C.ignFlicker * (0.34 * g(0.3 + 0.12 * j[0], 0.06) + 0.16 * g(0.62 + 0.1 * j[1], 0.05))
+      return l0 + (1 - l0) * ssSmooth(u) * dip }
+    const u = (t - ti) / (C.warmTime * 0.8); if (u <= 0) return l0; if (u >= 1) return 0; return l0 * (1 - ssSmooth(u))
+  }
+
+  render(pointer) {
+    const now = performance.now(); let dt = Math.min(0.05, (now - this.tPrev) / 1000); this.tPrev = now
+    if (this.stepMode) { dt = this.stepPending || 0; this.stepPending = 0 }
+    this.clock += dt; const t = this.clock
+    if (this.autoOn && t >= 1.0) { this.autoOn = false; this.startSweep(true) }
+    if (this.sw) { let done = true; for (let i = 0; i < SS_N; i++) { const v = this.levelAt(i, t); this.lv[i] = v; if (v !== (this.sw.on ? 1 : 0)) done = false }
+      if (done) this.sw = null }
+    for (let i = 0; i < SS_N; i++) this.U.uOn.value[i] = this.lv[i]
+    bkCameraFrame(this, pointer, dt, t)
+    finalPass.uniforms.uFade.value = (CONFIG.intro ? ckSstep(0.0, 0.5, t) : 1); finalPass.uniforms.iTime.value = t
+  }
+}
+
+
+const sceneObj = new ShopSign(scene)
+window.__scene = sceneObj
+// Perf skips (exact): the final-pass source above stays in its ORIGINAL text on purpose - specs hook it with string
+// .replace (the scene's DoF / fog / haze / tonemap, see 'HOOK CONTRACT' in mk.py). The skips are therefore applied here,
+// AFTER the scene has patched the shader: each remaining layer fetch gets a uniform ternary (uSkip* = 1 -> that layer is known
+// all-zero, so the full-screen fetch is skipped), and the grain line gets a uGrain != 0 guard. Result is bit-identical.
+{
+  const m = finalPass.material
+  if (/uSkipBloom/.test(m.fragmentShader)) {
+    m.fragmentShader = m.fragmentShader
+      .replace(/texture2D\(bloomTexture,[^)]*\)\.xyz/g, x => '(uSkipBloom < 0.5 ? ' + x + ' : vec3(0.0))')
+      .replace(/texture2D\(torusTexture,[^)]*\)\.xyz/g, x => '(uSkipTorus < 0.5 ? ' + x + ' : vec3(0.0))')
+      .replace(/texture2D\(haloTexture,[^)]*\)\.xyz/g, x => '(uSkipHalo < 0.5 ? ' + x + ' : vec3(0.0))')
+      .replace(/col \+= \(hash\(/, 'if (uGrain != 0.0) col += (hash(')
+    m.needsUpdate = true
+  }
+}   // for the owner's console + the measurement tools
+
+/* ---------- CONFIG → uniforms ---------- */
+function applyConfig() {
+  const S = sceneObj
+  S.apply()
+  bloomPass.strength = CONFIG.bloomStrength
+  finalPass.uniforms.uGrain.value = CONFIG.grain
+  if (Math.abs(camera.fov - CONFIG.fov) > 0.01) { camera.fov = CONFIG.fov; camera.updateProjectionMatrix() }
+}
+
+/* ---------- RESIZE ---------- */
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight, dpr = Math.min(window.devicePixelRatio, 1.5)
+  renderer.setPixelRatio(dpr); renderer.setSize(w, h, false)
+  camera.aspect = w / h; camera.updateProjectionMatrix()
+  for (const c of [torusComposer, bloomComposer, finalComposer]) { c.setPixelRatio(dpr); c.setSize(w, h) }
+  sceneObj.resize()
+}
+window.addEventListener('resize', resize); resize()
+
+/* ---------- POINTER ---------- */
+const pointer = new THREE.Vector2(0, 0); pointer.active = false; pointer.t = 0
+window.addEventListener('pointermove', e => { pointer.set((e.clientX / window.innerWidth) * 2 - 1, -((e.clientY / window.innerHeight) * 2 - 1)); pointer.active = true; pointer.t = performance.now(); }, { passive: true })
+document.addEventListener('pointerleave', () => { pointer.active = false })
+window.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('#ui-panel')) return; pointer.set((e.clientX / window.innerWidth) * 2 - 1, -((e.clientY / window.innerHeight) * 2 - 1)); sceneObj.click(pointer) })
+
+/* ---------- RENDER LOOP ---------- */
+// Perf (exact-picture): a layer composer's result already sits in renderTarget1 (the finalPass reads it) when an odd number of
+// swapping passes precede the trailing Copy, so that Copy only duplicates it into renderTarget2 - skipped. A bloom pass at
+// strength 0 adds exactly 0 - skipped. The composer buffers are reset each frame so the skip cannot flip the ping-pong parity.
+let everTorus = false, everBloom = false
+function runLayerComposer(c, copy) {
+  let n = 0, lastEn = null
+  for (const p of c.passes) { if (p.enabled) lastEn = p; if (p !== copy && p.enabled && p.needsSwap) n++ }
+  const lastIsCopy = c.passes.length && c.passes[c.passes.length - 1] === copy
+  copy.enabled = !(lastIsCopy && n % 2 === 1)
+  c.writeBuffer = c.renderTarget1; c.readBuffer = c.renderTarget2
+  c.render()
+}
+let layerCheckAt = -1e9, useTorus = false, useBloom = false
+function layerInUse(layer) { const bit = 1 << layer; let used = false; scene.traverse(o => { if (!used && o.visible && (o.isMesh || o.isPoints || o.isLine || o.isSprite) && (o.layers.mask & bit)) used = true }); return used }
+function render() {
+  requestAnimationFrame(render)
+  sceneObj.render(pointer)
+  const now = performance.now()
+  if (now - layerCheckAt > 1000) { layerCheckAt = now; useTorus = layerInUse(LAYERS.TORUS_SCENE); useBloom = layerInUse(LAYERS.BLOOM_SCENE) }
+  if (useTorus) { camera.layers.set(LAYERS.TORUS_SCENE);  runLayerComposer(torusComposer, torusCopy); everTorus = true }
+  if (useBloom) { camera.layers.set(LAYERS.BLOOM_SCENE);  bloomPass.enabled = bloomPass.strength > 0; runLayerComposer(bloomComposer, bloomCopy); everBloom = true }
+  const fu = finalPass.uniforms
+  if (fu.uSkipBloom) fu.uSkipBloom.value = (!everBloom && fu.bloomTexture.value === bloomComposer.renderTarget1.texture) ? 1 : 0
+  if (fu.uSkipTorus) fu.uSkipTorus.value = (!everTorus && fu.torusTexture.value === torusComposer.renderTarget1.texture) ? 1 : 0
+  if (fu.uSkipHalo) fu.uSkipHalo.value = fu.haloTexture.value ? 0 : 1
+  camera.layers.set(LAYERS.ENTIRE_SCENE); finalComposer.render()
+}
+render()
+
+/* ===== UI (remove this block to drop the panel) ===== */
+function setupColorUI(config, apply) {
+  const panel = document.getElementById('ui-panel')
+  const toggle = document.getElementById('ui-toggle')
+  const body = document.getElementById('ui-body')
+  if (!panel) return
+  toggle.addEventListener('click', () => panel.classList.toggle('-open'))
+  // Wrap apply so every change also saves + refreshes the snapshot.
+  const _apply = apply
+  apply = () => { _apply(); saveConfig(); renderSnapshot(config) }
+  // Override slider ranges for non-color numbers here (default range is 0..2×value).
+  const numericRanges = {
+    brandMark: { min: 0, max: 4, step: 1 }, brandWeight: { min: 300, max: 900, step: 100 },
+    startLit: { min: 0, max: 1, step: 1 }, faceFinish: { min: 0, max: 1, step: 1 }, returnFinish: { min: 0, max: 1, step: 1 }, faceRough: { min: 0.05, max: 0.9, step: 0.01 }, returnRough: { min: 0.05, max: 0.9, step: 0.01 }, brush: { min: 0, max: 2, step: 0.01 },
+    capHeight: { min: 0.1, max: 0.5, step: 0.005 }, letterDepth: { min: 0.02, max: 0.12, step: 0.001 }, standoff: { min: 0.015, max: 0.08, step: 0.001 }, bevel: { min: 0, max: 0.008, step: 0.0005 }, tracking: { min: 0, max: 0.4, step: 0.005 }, markScale: { min: 0.8, max: 2, step: 0.01 },
+    haloPower: { min: 0, max: 4, step: 0.01 }, haloCore: { min: 0, max: 3, step: 0.01 }, haloSpread: { min: 0.4, max: 2.5, step: 0.01 }, bounce: { min: 0, max: 3, step: 0.01 }, sweepStep: { min: 0.03, max: 0.5, step: 0.01 }, warmTime: { min: 0.05, max: 0.6, step: 0.01 }, ignFlicker: { min: 0, max: 2, step: 0.01 },
+    setKind: { min: 0, max: 3, step: 1 }, setPores: { min: 0, max: 1, step: 0.01 }, setScale: { min: 0.3, max: 3, step: 0.01 }, setBump: { min: 0, max: 3, step: 0.01 }, setRough: { min: 0.2, max: 1, step: 0.01 },
+    lampDist: { min: 1, max: 6, step: 0.01 }, lampCone: { min: 10, max: 60, step: 0.5 }, lampSoft: { min: 0, max: 1, step: 0.01 }, lampAimX: { min: -2, max: 2, step: 0.01 }, lampAimY: { min: -1.5, max: 2, step: 0.01 },
+    envWin: { min: 0, max: 4, step: 0.01 }, envLamp: { min: 0, max: 4, step: 0.01 },
+    keyAz: { min: -180, max: 180, step: 1 }, keyElev: { min: 5, max: 89, step: 1 }, keyPower: { min: 0, max: 8, step: 0.01 }, shadowDensity: { min: 0, max: 1, step: 0.01 }, floorShadow: { min: 0, max: 1, step: 0.01 }, contact: { min: 0, max: 1, step: 0.01 },
+    rimPower: { min: 0, max: 4, step: 0.01 }, ambient: { min: 0, max: 3, step: 0.01 }, studioStrips: { min: 0, max: 3, step: 0.01 },
+    intro: { min: 0, max: 1, step: 1 }, introTime: { min: 2, max: 10, step: 0.5 },
+    camDist: { min: 0.1, max: 4, step: 0.01 }, camAz: { min: -180, max: 180, step: 1 }, camElev: { min: -30, max: 89, step: 0.5 }, lookY: { min: -0.2, max: 1, step: 0.002 },
+    fov: { min: 10, max: 60, step: 0.5 }, fitHeight: { min: 0.05, max: 2, step: 0.005 }, fitHeightP: { min: 0.05, max: 2, step: 0.005 },
+    ctrX: { min: -0.3, max: 0.3, step: 0.001 }, ctrY: { min: -0.3, max: 0.3, step: 0.001 }, ctrXp: { min: -0.3, max: 0.3, step: 0.001 }, ctrYp: { min: -0.3, max: 0.3, step: 0.001 },
+    turnAz: { min: 0, max: 25, step: 0.5 }, turnEl: { min: 0, max: 15, step: 0.5 }, turnRate: { min: 0.5, max: 6, step: 0.1 }, parallax: { min: 0, max: 3, step: 0.05 },
+    exposure: { min: 0.3, max: 3, step: 0.01 }, vignette: { min: 0, max: 1.5, step: 0.01 }, glow: { min: 0, max: 3, step: 0.01 }, glowRadius: { min: 0, max: 1, step: 0.01 }, glowThreshold: { min: 0.2, max: 8, step: 0.05 },
+    bloomStrength: { min: 0, max: 2, step: 0.01 }, grain: { min: 0, max: 0.2, step: 0.005 }, mainAlpha: { min: 0, max: 2, step: 0.01 }
+  }
+  for (const key of Object.keys(config)) {
+    const v = config[key]
+    const row = document.createElement('label')
+    row.appendChild(Object.assign(document.createElement('span'), { textContent: key }))
+    if (typeof v === 'string' && v[0] === '#') {
+      const inp = document.createElement('input')
+      inp.type = 'color'; inp.value = v
+      inp.addEventListener('input', e => { config[key] = e.target.value; apply() })
+      row.appendChild(inp)
+    } else if (typeof v === 'number') {
+      const r = numericRanges[key] || { min: 0, max: Math.max(1, v * 2), step: 0.01 }
+      const inp = document.createElement('input')
+      inp.type = 'range'; inp.min = String(r.min); inp.max = String(r.max); inp.step = String(r.step); inp.value = String(v)
+      inp.addEventListener('input', e => {
+        let val = parseFloat(e.target.value)
+        if (Number.isInteger(r.step)) val = Math.round(val / r.step) * r.step   // integer-step sliders stay integral
+        config[key] = val
+        apply()
+      })
+      row.appendChild(inp)
+    }
+    body.appendChild(row)
+  }
+  // Reload / Reset buttons
+  const btns = document.createElement('div'); btns.id = 'ui-buttons'
+  const reloadBtn = document.createElement('button'); reloadBtn.type = 'button'; reloadBtn.textContent = '⟳ reload'
+  const resetBtn  = document.createElement('button'); resetBtn.type = 'button'; resetBtn.textContent = '↺ reset'
+  reloadBtn.title = 'Reload the page — re-initialise the scene with the saved settings'
+  resetBtn.title = 'Clear saved settings and reload with defaults'
+  reloadBtn.addEventListener('click', () => location.reload())
+  resetBtn.addEventListener('click', () => { try { localStorage.removeItem(STORAGE_KEY) } catch (e) {} ; location.reload() })
+  btns.appendChild(reloadBtn); btns.appendChild(resetBtn)
+  body.appendChild(btns)
+  panel.classList.add('-open')
+  renderSnapshot(config)
+}
+function renderSnapshot(config) {
+  const snap = document.getElementById('ui-snapshot')
+  if (!snap) return
+  const lines = ['const CONFIG = {']
+  for (const key of Object.keys(config)) {
+    const v = config[key]
+    let formatted
+    if (typeof v === 'string') formatted = "'" + v + "'"
+    else if (Number.isInteger(v)) formatted = String(v)
+    else formatted = String(parseFloat(v.toFixed(4)))
+    lines.push('  ' + key + ': ' + formatted + ',')
+  }
+  lines.push('}')
+  snap.textContent = lines.join('\n')
+}
+applyConfig()
+setupColorUI(CONFIG, applyConfig)
+/* ===== END UI ===== */
+</script>
+<!-- click-hint:start v1 (tools/inject-click-hint.mjs — do not hand-edit; re-run the tool) -->
+<style id="click-hint-css">
+  /* click hint (owner, task 24): a quiet pill that says the scene answers a click.
+     Never takes the pointer, never sits under the panel, leaves the page after the first click. */
+  #click-hint { position: fixed; left: 50%; bottom: max(22px, calc(env(safe-area-inset-bottom, 0px) + 16px));
+    z-index: 999; pointer-events: none; user-select: none; -webkit-user-select: none;
+    opacity: 0; transform: translate(-50%, 8px) scale(.985);
+    transition: opacity 1.4s cubic-bezier(.22,.61,.36,1), transform 1.4s cubic-bezier(.22,.61,.36,1); }
+  #click-hint[hidden] { display: none; }
+  #click-hint.-on { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  #click-hint.-off { opacity: 0; transform: translate(-50%, 4px) scale(.97);
+    transition-duration: .8s, .8s; transition-timing-function: cubic-bezier(.4,0,.2,1), cubic-bezier(.4,0,.2,1); }
+  #click-hint .ch-pill { display: flex; align-items: center; gap: 8px; padding: 7px 14px 7px 10px;
+    border-radius: 999px; white-space: nowrap; max-width: calc(100vw - 32px); box-sizing: border-box;
+    background: rgba(14,16,20,.34); border: 1px solid rgba(255,255,255,.16);
+    box-shadow: 0 6px 24px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.06);
+    backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+    color: rgba(255,255,255,.90);
+    font: 400 12px/1 Inter, -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', sans-serif;
+    letter-spacing: .03em; text-shadow: 0 1px 2px rgba(0,0,0,.25);
+    animation: ch-breathe 5.2s ease-in-out infinite; }
+  #click-hint .ch-ico { width: 19px; height: 19px; flex: none; overflow: visible; }
+  #click-hint .ch-ring { fill: none; stroke: rgba(255,255,255,.85); stroke-width: 1.1;
+    transform-box: fill-box; transform-origin: center; animation: ch-ripple 2.6s cubic-bezier(.2,.6,.3,1) infinite; }
+  #click-hint .ch-halo { fill: none; stroke: rgba(255,255,255,.28); stroke-width: 1; }
+  #click-hint .ch-dot { fill: rgba(255,255,255,.9); }
+  #click-hint .ch-arrow { fill: rgba(255,255,255,.94); stroke: rgba(10,12,16,.35); stroke-width: .6; stroke-linejoin: round;
+    transform-box: fill-box; transform-origin: 0 0; animation: ch-press 2.6s ease-in-out infinite; }
+  #click-hint.-touch .ch-arrow { display: none; }
+  #click-hint.-touch .ch-ico { width: 14px; height: 14px; }
+  /* data-tone="light": a frosted white pill with dark ink, for bright scenes */
+  #click-hint[data-tone=light] .ch-pill { background: rgba(255,255,255,.46); border-color: rgba(255,255,255,.62);
+    color: rgba(20,22,28,.86); text-shadow: none; box-shadow: 0 6px 24px rgba(40,40,60,.12), inset 0 1px 0 rgba(255,255,255,.5); }
+  #click-hint[data-tone=light] .ch-ring { stroke: rgba(20,22,28,.75); }
+  #click-hint[data-tone=light] .ch-halo { stroke: rgba(20,22,28,.22); }
+  #click-hint[data-tone=light] .ch-dot { fill: rgba(20,22,28,.85); }
+  #click-hint[data-tone=light] .ch-arrow { fill: rgba(20,22,28,.88); stroke: rgba(255,255,255,.6); }
+  @keyframes ch-breathe { 0%, 100% { opacity: .80 } 50% { opacity: 1 } }
+  @keyframes ch-ripple { 0% { transform: scale(.35); opacity: 0 } 10% { opacity: .95 } 70%, 100% { transform: scale(1.55); opacity: 0 } }
+  @keyframes ch-press { 0%, 100% { transform: translate(0, 0) scale(1) } 4% { transform: translate(.5px, .5px) scale(.9) } 14% { transform: translate(0, 0) scale(1) } }
+  @media (max-width: 480px) { #click-hint .ch-pill { font-size: 12px; padding: 7px 13px 7px 9px; } }
+  @media (prefers-reduced-motion: reduce) {
+    #click-hint, #click-hint.-off { transition-duration: .6s, 0s; transform: translate(-50%, 0); }
+    #click-hint .ch-pill, #click-hint .ch-ring, #click-hint .ch-arrow { animation: none; }
+    #click-hint .ch-ring { transform: scale(1); opacity: .55; }
+  }
+  @media print { #click-hint { display: none; } }
+</style>
+<div id="click-hint" data-label="Click the sign" data-delay="auto" data-tone="dark" aria-hidden="true" hidden>
+  <div class="ch-pill">
+    <svg class="ch-ico" viewBox="0 0 18 18" aria-hidden="true">
+      <circle class="ch-halo" cx="6" cy="6" r="4.6"/>
+      <circle class="ch-ring" cx="6" cy="6" r="4.6"/>
+      <circle class="ch-dot" cx="6" cy="6" r="1.5"/>
+      <path class="ch-arrow" d="M7.2 7.2 L7.2 16 L9.4 13.9 L11 17.3 L12.6 16.6 L11.1 13.3 L14.2 13.1 Z"/>
+    </svg>
+    <span class="ch-label">Click the sign</span>
+  </div>
+</div>
+<script id="click-hint-js">
+/* click hint — appears after data-delay seconds ("auto": the intro row of the panel + 0.8 s,
+   else 1.5 s), fades out on the first pointerdown on the scene (not the panel) and stays gone.
+   ?hint=0 removes it; automated browsers (navigator.webdriver: stills, screencasts) get none
+   unless ?hint=1. Touch devices read "Tap" for "Click" and lose the arrow. */
+(function () {
+  var el = document.getElementById('click-hint'); if (!el) return
+  var q = location.search
+  if (/[?&]hint=0(&|$)/.test(q) || (navigator.webdriver && !/[?&]hint=1(&|$)/.test(q))) { el.remove(); return }
+  var touch = false
+  try { touch = matchMedia('(hover: none) and (pointer: coarse)').matches } catch (e) {}
+  var label = el.getAttribute('data-label') || 'Click'
+  if (touch) { label = label.replace(/^Click\b/, 'Tap'); el.classList.add('-touch'); el.querySelector('.ch-ico').setAttribute('viewBox', '0 0 12 12') }
+  el.querySelector('.ch-label').textContent = label
+  var done = false, timer = 0
+  function row(k) {
+    var s = document.querySelectorAll('#ui-body label > span')
+    for (var i = 0; i < s.length; i++) if (s[i].textContent.trim() === k) {
+      var inp = s[i].parentNode.querySelector('input'); if (!inp) return null
+      return inp.type === 'checkbox' ? (inp.checked ? 1 : 0) : parseFloat(inp.value)
+    }
+    return null
+  }
+  function delay() {
+    var d = parseFloat(el.getAttribute('data-delay')); if (isFinite(d)) return Math.max(0, d)
+    var intro = row('intro'), t = row('introTime')
+    return intro && t > 0 ? t + 0.8 : 1.5
+  }
+  function show() {
+    if (done) return; el.hidden = false
+    requestAnimationFrame(function () { requestAnimationFrame(function () { if (!done) el.classList.add('-on') }) })
+  }
+  function hide(e) {
+    if (done || (e && e.target && e.target.closest && e.target.closest('#ui-panel'))) return
+    done = true; clearTimeout(timer)
+    for (var i = 0; i < EV.length; i++) window.removeEventListener(EV[i], hide, true)
+    el.classList.remove('-on'); el.classList.add('-off')
+    setTimeout(function () { el.hidden = true }, 900)
+  }
+  var EV = ['pointerdown', 'mousedown', 'touchstart']
+  for (var i = 0; i < EV.length; i++) window.addEventListener(EV[i], hide, { capture: true, passive: true })
+  function arm() { timer = setTimeout(show, delay() * 1000) }
+  if (document.readyState === 'complete') setTimeout(arm, 0); else window.addEventListener('load', function () { setTimeout(arm, 0) })
+})()
+</script>
+<!-- click-hint:end -->
+</body>
+</html>
+<!-- getlayers.ai build 3vv9bvjwvb1qj7uvezdwtcozq -->
+
