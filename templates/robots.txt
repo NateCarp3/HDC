@@ -2,3 +2,4 @@ User-agent: *
 Disallow: /mockups/
 Disallow: /previous/
 Disallow: /light/
+Disallow: /techy/
