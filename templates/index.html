@@ -818,7 +818,7 @@ const VERTEX_SHADER = /* glsl */ `
 
 const FRAGMENT_SHADER = /* glsl */ `
   uniform float iTime, iAlpha;
-  uniform vec2  iResolution, uMouse;
+  uniform vec2  iResolution, uMouse; uniform float uShiftX;
   uniform vec3  uCore, uWarm, uCool, uDust, uBg, uBgTint;
   uniform float uSpeed, uTwist, uBend, uWaist, uWidth, uDisperse, uBright, uDustAmt, uDustRadius, uExposure, uLean;
 
@@ -871,7 +871,7 @@ const FRAGMENT_SHADER = /* glsl */ `
   }
 
   void main(){
-    vec2 uv = (2.0 * gl_FragCoord.xy - iResolution.xy) / iResolution.y;
+    vec2 uv = (2.0 * gl_FragCoord.xy - iResolution.xy) / iResolution.y; uv.x -= uShiftX;
     float t = iTime;
     vec2 p = uv * (1.0 + 0.02 * sin(t * 0.2));                  // gentle breathing
 
@@ -914,6 +914,7 @@ const uniforms = {
   iTime: { value: 0 },
   iAlpha: { value: 0 },
   iResolution: { value: new THREE.Vector2(1, 1) },
+  uShiftX: { value: 0 },
   uMouse: { value: new THREE.Vector2(0, 0) },
   uCore: { value: hexToVec3("#0033ff") },
   uWarm: { value: hexToVec3("#ff5900") },
@@ -965,6 +966,8 @@ const resize = () => {
 };
 window.addEventListener("resize", resize);
 resize();
+window.addEventListener("message", (e) => { if (e.data && typeof e.data.c2gap === "number") uniforms.uShiftX.value = e.data.c2gap * window.innerWidth / window.innerHeight; });
+const c2f = document.querySelector(".sign-panel iframe"); const c2ask = () => { try { c2f && c2f.contentWindow.postMessage({ c2ask: 1 }, "*"); } catch (e) {} }; c2ask(); if (c2f) c2f.addEventListener("load", c2ask);
 
 // Desktop draws at most 60 fps; phones draw every tick.
 let minFrameMs = 0;
