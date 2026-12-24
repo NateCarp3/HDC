@@ -263,6 +263,17 @@ body { overflow-x: hidden; overflow-y: auto; }
   .c2 summary { font-size: 19px; }
   .c2 .about .creds { grid-template-columns: 1fr; }
 }
+/* ── one background for the whole page: the hero's light scene stays fixed behind every section ── */
+.c2 { background: transparent; border-top: 0; }
+.c2 section { background: linear-gradient(to bottom, rgba(0,4,24,.55), rgba(0,4,24,.55)); }
+.c2 .cell, .c2 .about .creds div { background: rgba(0,0,0,.62); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.c2 .grid, .c2 .about .creds { background: rgba(255,255,255,.14); }
+.c2 .plan { background: rgba(0,0,0,.62); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.c2 .plan.hi { background: linear-gradient(160deg, rgba(0,57,255,.92) 0%, rgba(0,26,140,.92) 100%); }
+.c2 .shot { background: rgba(10,10,10,.7); }
+.c2 .contact { background: radial-gradient(80% 60% at 50% 110%, #0039ff66, transparent 70%), linear-gradient(to bottom, rgba(0,4,24,.55), rgba(0,4,24,.55)); }
+.c2 footer { background: rgba(0,4,24,.75); }
+.overlay, .wordmark { transition: opacity .25s linear; }
 
 </style>
 </head>
@@ -981,6 +992,8 @@ render();
 <script>
 (function () {
   ["d-cta", "m-cta"].forEach(function (id) { var b = document.getElementById(id); if (b) b.addEventListener("click", function () { document.getElementById("contact").scrollIntoView({ behavior: "smooth" }); }); });
+  var fade = function () { var k = Math.max(0, 1 - window.scrollY / (window.innerHeight * 0.55)); document.querySelectorAll(".overlay, .wordmark").forEach(function (el) { el.style.opacity = k; el.style.visibility = k < 0.02 ? "hidden" : ""; }); };
+  window.addEventListener("scroll", fade, { passive: true }); fade();
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.15 });
   document.querySelectorAll(".c2 .up").forEach(function (el) { io.observe(el); });
   document.querySelectorAll(".c2 video").forEach(function (v) { var vo = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? v.play().catch(function(){}) : v.pause(); }); }); vo.observe(v); });
