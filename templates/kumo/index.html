@@ -1,0 +1,2242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4ece0">
+<meta name="description" content="C2 Digital Studio designs and builds websites and Google listings for local businesses that don't have one yet. Hudson County, NJ.">
+<title>C2 Digital Studio — Web design and development for local businesses</title>
+<!--
+  Kumo — Layers, a hand-painted 2D animation studio. GetLayers portable port.
+
+  One plain HTML file. No build step, no framework. Lenis (smooth scroll) is the
+  only external code, through the import map below; the spring engine, the shared
+  ticker, the scroll triggers, the pinned scenes, the image-sequence painter, the
+  cloud curtains, the text reveals, the 3D film ring, the preloader and the CRT
+  overlay are written here by hand.
+
+  Every image, frame and mask is fetched from the public bucket
+  (img/kumo/…) — nothing is inlined.
+  A failed asset load raises a visible red banner naming the URL.
+
+  Deliberate deviations from the Next.js project (stated, per D-026):
+  - Fonts come from Google Fonts (the same families and cuts: Onest variable,
+    Reggae One, IBM Plex Mono 400/600, Noto Serif JP 700 subset by `text=`)
+    instead of the project's self-hosted Latin subsets.
+  - The robot form (bot UA → a static page), the cookie banner, the contact API
+    route and the idle-hydration plumbing are framework concerns and are gone.
+  - next/image served the cloud cut-outs and the ring stills resized through its
+    optimiser; here they are the bucket's own files at full size.
+-->
+<link rel="stylesheet" href="../fonts/kumo-fonts.css">
+<!-- Noto Serif JP 700, only the glyphs the copy uses -->
+
+<script type="importmap">
+{ "imports": { "lenis": "../vendor/lenis/lenis.mjs" } }
+</script>
+<style>
+/* =========================================================================
+   TOKENS
+   ========================================================================= */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  --paper: #f4ece0;
+  --ink: #14110f;
+  --ink-over-image: #ffffff;
+  --accent: #9a7536;
+  --ascii: #3d66b8;
+  --ascii-deep: #1f3b6e;
+  --bezel: #0a0908;
+  --cloud: #e9eef4;
+  --ember: #e4602a;
+  --glass: rgb(255 255 255 / 0.28);
+  --glass-edge: color-mix(in srgb, #ffffff 60%, transparent);
+  --bezel-edge: color-mix(in srgb, #0a0908 25%, transparent);
+
+  --shadow-legible: 0 1px 0.75rem rgb(20 17 15 / 0.45);
+  --shadow-mark: 0 0 1px rgb(20 17 15 / 0.85), 0 1px 0.1875rem rgb(20 17 15 / 0.7), 0 0 0.75rem rgb(20 17 15 / 0.5);
+  --shadow-card: 0 0.5rem 1.5rem rgb(20 18 15 / 0.12);
+  --shadow-sheet: 0 0.5rem 2rem rgb(20 17 15 / 0.08);
+  --blur-cloud-far: 0.1875rem;
+  --blur-cloud-near: 0.125rem;
+  --blur-cloud-soft: 0.09375rem;
+  --tracking-slate: 0.0625rem;
+  --tracking-tight: -0.0625rem;
+  --ease-entrance: cubic-bezier(0.2, 0, 0, 1);
+
+  --layer-header: 80;
+  --layer-intro: 90;
+  --layer-overlay: 100;
+
+  --font-sans: "Onest", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Reggae One", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-kanji: "Noto Serif JP", serif;
+
+  /* type scale at 1440 */
+  --type-display: 4.5rem;   --type-display-leading: 5rem;
+  --type-running: 8rem;     --type-running-leading: 8.5rem;
+  --type-title: 3rem;       --type-title-leading: 3rem;
+  --type-subtitle: 2.5rem;  --type-subtitle-leading: 3rem;
+  --type-link: 2rem;        --type-link-leading: 2.25rem;
+  --type-body: 1.25rem;     --type-body-leading: 1.75rem;
+  --type-nav: 1rem;         --type-nav-leading: 1.5rem;
+  --type-label: 0.875rem;   --type-label-leading: 1.25rem;
+  --type-meta: 0.75rem;     --type-meta-leading: 1rem;
+  --type-micro: 0.625rem;   --type-micro-leading: 0.875rem;
+  --type-kanji: 1.375rem;   --type-kanji-leading: 1.625rem;
+  --type-counter: 2rem;     --type-counter-leading: 2.5rem;
+  --type-menu: 2.75rem;     --type-menu-leading: 3.25rem;
+  --type-tag: 1rem;         --type-tag-leading: 1.5rem;
+  --type-mark: 2rem;        --type-mark-leading: 2.5rem;
+
+  --ring-zoom: 1;
+
+  --tv-width: 72rem;
+  --tv-height: 33.0625rem;
+  --open-width: 84rem;
+  --open-height: 36.0625rem;
+}
+@media (max-width: 1024px) {
+  :root {
+    --type-display: 4rem;     --type-display-leading: 4.5rem;
+    --type-running: 6rem;     --type-running-leading: 6.5rem;
+    --type-title: 2.25rem;    --type-title-leading: 2.75rem;
+    --type-subtitle: 2.25rem; --type-subtitle-leading: 2.75rem;
+    --type-link: 1.75rem;     --type-link-leading: 2rem;
+    --type-body: 1.125rem;    --type-body-leading: 1.75rem;
+    --ring-zoom: 0.7111;
+    --tv-width: 60rem; --tv-height: 31.1875rem; --open-width: 60rem; --open-height: 34.0625rem;
+  }
+}
+@media (width < 64.0625rem) and (orientation: portrait), (width < 48.0625rem) and (height > 31.25rem) {
+  :root {
+    --type-display: 4rem;     --type-display-leading: 4.5rem;
+    --type-body: 1.5rem;      --type-body-leading: 2.125rem;
+    --type-title: 3rem;       --type-title-leading: 3.25rem;
+    --type-subtitle: 3rem;    --type-subtitle-leading: 3.5rem;
+    --type-running: 6rem;     --type-running-leading: 6.5rem;
+    --type-link: 2rem;        --type-link-leading: 2.5rem;
+    --type-nav: 1.25rem;      --type-nav-leading: 1.75rem;
+    --type-label: 1rem;       --type-label-leading: 1.5rem;
+    --type-meta: 0.875rem;    --type-meta-leading: 1.25rem;
+    --type-micro: 0.75rem;    --type-micro-leading: 1rem;
+    --type-kanji: 1.75rem;    --type-kanji-leading: 2.125rem;
+    --type-counter: 2.5rem;   --type-counter-leading: 3rem;
+    --type-tag: 1rem;         --type-tag-leading: 1.5rem;
+    --type-mark: 2rem;        --type-mark-leading: 2.5rem;
+    --ring-zoom-x: 0.6; --ring-zoom-y: 0.815;
+    --tv-width: 44rem; --tv-height: 40.0625rem; --open-width: 44rem; --open-height: 49.625rem;
+  }
+}
+@media (width < 40.0625rem) and (orientation: portrait), (width < 40.0625rem) and (height > 31.25rem) {
+  :root {
+    --type-menu: 2rem;        --type-menu-leading: 2.5rem;
+    --type-display: 2.75rem;  --type-display-leading: 3rem;
+    --type-body: 1.125rem;    --type-body-leading: 1.625rem;
+    --type-title: 2rem;       --type-title-leading: 2.25rem;
+    --type-subtitle: 2rem;    --type-subtitle-leading: 2.25rem;
+    --type-running: 4rem;     --type-running-leading: 4.5rem;
+    --type-link: 1.5rem;      --type-link-leading: 2rem;
+    --type-nav: 1rem;         --type-nav-leading: 1.5rem;
+    --type-label: 0.875rem;   --type-label-leading: 1.25rem;
+    --type-meta: 0.75rem;     --type-meta-leading: 1rem;
+    --type-micro: 0.625rem;   --type-micro-leading: 0.875rem;
+    --type-kanji: 1.375rem;   --type-kanji-leading: 1.625rem;
+    --type-counter: 2rem;     --type-counter-leading: 2.5rem;
+    --type-tag: 0.9375rem;    --type-tag-leading: 1.5rem;
+    --type-mark: 1.75rem;     --type-mark-leading: 2.5rem;
+    --ring-zoom-x: 0.56; --ring-zoom-y: 0.73;
+    --tv-width: 21.875rem; --tv-height: 32.25rem; --open-width: 21.875rem; --open-height: 38.75rem;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root { --background: #0a0a0a; --foreground: #ededed; }
+}
+
+/* =========================================================================
+   RESET (Tailwind preflight equivalent) + ROOT GRID
+   ========================================================================= */
+*, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
+html { line-height: 1.5; -webkit-text-size-adjust: 100%; tab-size: 4; font-family: var(--font-sans); -webkit-tap-highlight-color: transparent; }
+h1, h2, h3 { font-size: inherit; font-weight: inherit; }
+ol, ul { list-style: none; }
+a { color: inherit; text-decoration: inherit; }
+img, canvas { display: block; vertical-align: middle; max-width: 100%; }
+img { height: auto; }
+button { background: none; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; border-radius: 0; }
+pre { font-size: 1em; }
+body { background: var(--background); color: var(--foreground); min-height: 100svh; width: 100%; }
+
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+
+html { font-size: 16px; }
+@media (max-width: 1440px) { html { font-size: min(1.111111vw, 2svh); } }
+@media (max-width: 1024px) { html { font-size: min(1.5625vw, 2.5svh); } }
+@media (width < 64.0625rem) and (orientation: portrait), (width < 48.0625rem) and (height > 31.25rem) {
+  html { font-size: min(2.083333vw, 1.777778svh); }
+}
+@media (width < 40.0625rem) and (orientation: portrait), (width < 40.0625rem) and (height > 31.25rem) {
+  html { font-size: min(4.102564vw, 2.285714svh, 1.25rem); }
+}
+
+/* =========================================================================
+   UTILITIES (type scale, faces, a11y)
+   ========================================================================= */
+.t-display { font-size: var(--type-display); line-height: var(--type-display-leading); }
+.t-running { font-size: var(--type-running); line-height: var(--type-running-leading); }
+.t-title { font-size: var(--type-title); line-height: var(--type-title-leading); }
+.t-subtitle { font-size: var(--type-subtitle); line-height: var(--type-subtitle-leading); }
+.t-link { font-size: var(--type-link); line-height: var(--type-link-leading); }
+.t-body { font-size: var(--type-body); line-height: var(--type-body-leading); }
+.t-nav { font-size: var(--type-nav); line-height: var(--type-nav-leading); }
+.t-label { font-size: var(--type-label); line-height: var(--type-label-leading); }
+.t-meta { font-size: var(--type-meta); line-height: var(--type-meta-leading); }
+.t-micro { font-size: var(--type-micro); line-height: var(--type-micro-leading); }
+.t-kanji { font-size: var(--type-kanji); line-height: var(--type-kanji-leading); }
+.t-counter { font-size: var(--type-counter); line-height: var(--type-counter-leading); }
+.t-menu { font-size: var(--type-menu); line-height: var(--type-menu-leading); }
+.t-tag { font-size: var(--type-tag); line-height: var(--type-tag-leading); }
+.t-mark { font-size: var(--type-mark); line-height: var(--type-mark-leading); }
+.t-glyph { font-size: 1rem; line-height: 1rem; }
+.f-sans { font-family: var(--font-sans); }
+.f-display { font-family: var(--font-display); }
+.f-mono { font-family: var(--font-mono); }
+.f-kanji { font-family: var(--font-kanji); }
+.upper { text-transform: uppercase; }
+.slate { letter-spacing: var(--tracking-slate); }
+.bold { font-weight: 700; }
+.ib { display: inline-block; }
+.blk { display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border-width: 0; }
+.abs { position: absolute; }
+.fill { position: absolute; inset: 0; }
+
+/* line classes used by the text reveals */
+.wl-bm { display: block; }
+.ml-bt { display: block; }
+@media (width < 64.0625rem) { .ml-bt { display: inline; } }
+@media (width < 40.0625rem) and (orientation: portrait), (width < 40.0625rem) and (height > 31.25rem) { .wl-bm { display: inline; } }
+@media (width < 64.0625rem) and (orientation: portrait), (width < 48.0625rem) and (height > 31.25rem) { .br-np { display: none; } }
+
+/* =========================================================================
+   CHROME PIECES — logo, kanji flip, live dot, chapter mark, ticker
+   ========================================================================= */
+.logo { display: flex; align-items: center; gap: 0.875rem; }
+.logo-mark { position: relative; display: flex; width: 3.5rem; height: 3.5rem; flex-shrink: 0; align-items: center; justify-content: center; }
+.logo-glyph { font-family: var(--font-kanji); font-size: 2.125rem; line-height: 1; font-weight: 700; }
+.logo-arm { position: absolute; background: currentColor; }
+.logo-arm.h { height: 1px; width: 0.5625rem; }
+.logo-arm.v { height: 0.5625rem; width: 1px; }
+.logo-arm.t { top: 0; } .logo-arm.b { bottom: 0; } .logo-arm.l { left: 0; } .logo-arm.r { right: 0; }
+.logo-word { font-family: var(--font-sans); font-size: 2rem; font-weight: 500; letter-spacing: var(--tracking-tight); }
+
+.kflip { position: relative; display: inline-block; overflow: hidden; vertical-align: top; }
+.kflip-a, .kflip-b { display: block; transition: translate 350ms cubic-bezier(0.2, 0, 0, 1); }
+.kflip-b { position: absolute; top: 0; left: 0; translate: 0 100%; font-family: var(--font-kanji); white-space: nowrap; }
+.flip:hover .kflip-a, .flip:focus-visible .kflip-a { translate: 0 -100%; }
+.flip:hover .kflip-b, .flip:focus-visible .kflip-b { translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { .kflip-a, .kflip-b { transition: none; } }
+
+.live-dot { position: relative; display: inline-block; width: 0.75rem; height: 0.75rem; }
+.live-dot > span { position: absolute; inset: 0; border-radius: 9999px; background: var(--accent); }
+
+.mark { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; text-align: center; }
+.mark-glyphs { display: flex; flex-direction: column; font-family: var(--font-kanji); font-size: var(--type-kanji); line-height: var(--type-kanji-leading); font-weight: 700; }
+.mark-en { display: flex; flex-direction: column; font-family: var(--font-mono); font-size: var(--type-micro); line-height: var(--type-micro-leading); letter-spacing: var(--tracking-slate); text-transform: uppercase; opacity: 0; }
+
+.ticker { overflow: hidden; height: 2.5rem; background: var(--glass); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); position: absolute; left: 0; right: 0; bottom: 1.5rem; }
+.ticker-track { display: flex; width: max-content; height: 100%; align-items: center; gap: 1rem; padding-right: 1rem; font-family: var(--font-mono); font-size: var(--type-meta); line-height: var(--type-meta-leading); letter-spacing: var(--tracking-slate); color: color-mix(in oklab, var(--ink) 85%, transparent); text-transform: uppercase; }
+.mq-item { flex-shrink: 0; }
+.mq-sep { display: flex; flex-shrink: 0; align-items: center; }
+.ticker-dot { width: 0.375rem; height: 0.375rem; }
+@media (width < 64.0625rem) and (orientation: portrait), (width < 48.0625rem) and (height > 31.25rem) { .ticker { height: 3rem; } }
+@media (width < 40.0625rem) and (orientation: portrait), (width < 40.0625rem) and (height > 31.25rem) { .ticker { height: 2.5rem; bottom: 1.25rem; } }
+
+/* =========================================================================
+   CRT OVERLAY
+   ========================================================================= */
+.crt { position: fixed; inset: 0; z-index: var(--layer-overlay); pointer-events: none; }
+.crt > div { position: absolute; }
+.crt-scanlines {
+  left: 0; right: 0; top: 0;
+  height: calc(100% + 4px);
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 2px, #9a7536 2px, #9a7536 4px);
+  opacity: 0.12; mix-blend-mode: multiply;
+  transform: translate3d(0, calc(4px * var(--overlay-scanline-drift, 0) * -1), 0);
+  will-change: transform;
+}
+.crt-vignette { inset: 0; box-shadow: inset 0 0 26.667vmin -2.222vmin #000; opacity: 0.28; }
+.crt-grain {
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+  background-size: 180px 180px; background-repeat: repeat; opacity: 0.05;
+}
+.crt-bezel { inset: 0; border-radius: 2rem; box-shadow: 0 0 0 4rem #0a0908, inset 0 0 0.1875rem 0.0625rem var(--bezel-edge); }
+
+/* =========================================================================
+   PRELOADER — an ASCII TV that opens into a window
+   ========================================================================= */
+.intro-screen {
+  position: fixed; inset: 0; z-index: var(--layer-intro); overflow: hidden; color: var(--ink);
+  --screen-w: calc(var(--tv-width) + (var(--open-width) - var(--tv-width)) * var(--screen-open, 0) + (100vw - var(--open-width)) * var(--screen-reveal, 0));
+  --screen-h: calc(var(--tv-height) + (var(--open-height) - var(--tv-height)) * var(--screen-open, 0) + (106svh - var(--open-height)) * var(--screen-reveal, 0));
+}
+.intro-paper { position: absolute; inset: 0; background: var(--paper); }
+.intro-screen-mask {
+  position: absolute; inset: 0;
+  -webkit-mask-image: url("../img/kumo/home/screen-mask.svg");
+  mask-image: url("../img/kumo/home/screen-mask.svg");
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-size: var(--screen-w) var(--screen-h); mask-size: var(--screen-w) var(--screen-h);
+}
+.intro-surround {
+  -webkit-mask-image: linear-gradient(black, black), url("../img/kumo/home/screen-mask.svg");
+  mask-image: linear-gradient(black, black), url("../img/kumo/home/screen-mask.svg");
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-size: 100% 100%, var(--screen-w) var(--screen-h); mask-size: 100% 100%, var(--screen-w) var(--screen-h);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.noise-pre { position: absolute; inset: 0; overflow: hidden; font-family: var(--font-mono); font-size: 1rem; line-height: 1rem; font-weight: 600; opacity: 0; }
+.ascii-noise {
+  background-image: linear-gradient(color-mix(in srgb, #1f3b6e 50%, transparent), color-mix(in srgb, #1f3b6e 50%, transparent)),
+                    url("../img/kumo/sequence-1/frame-00000.webp?css"); /* own cache key: the JS sequence fetches this URL in CORS mode, and a shared no-cors copy would CORS-block it */
+  background-size: auto, cover; background-position: center;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ascii-art { position: absolute; top: 50%; left: 50%; translate: -50% -50%; font-family: var(--font-mono); font-size: 1rem; line-height: 1rem; font-weight: 600; color: var(--ascii); }
+.ascii-art > span { display: block; }
+.intro-chrome { position: absolute; inset: 0; }
+.intro-logo { position: absolute; top: 1.5rem; left: 3rem; }
+.intro-studio { position: absolute; top: 2.625rem; right: 3rem; }
+.intro-status { position: absolute; bottom: 2.625rem; left: 3rem; }
+.intro-counter { position: absolute; right: 3rem; bottom: 2.5rem; letter-spacing: var(--tracking-tight); }
+@media (width < 64.0625rem) {
+  .intro-logo { left: 2rem; }
+  .intro-studio { right: 2rem; }
+  .intro-status { bottom: 2rem; left: 2rem; }
+  .intro-counter { right: 2rem; bottom: 2rem; }
+}
+@media (width < 40.0625rem) and (orientation: portrait), (width < 40.0625rem) and (height > 31.25rem) {
+  .intro-logo { top: 1rem; left: 1.25rem; }
+  .intro-studio { display: none; }
+  .intro-status { bottom: 1.25rem; left: 1.25rem; }
+  .intro-counter { right: 1.25rem; bottom: 1.25rem; }
+}
+
+/* =========================================================================
+   HEADER (fixed, over every block)
+   ========================================================================= */
+.header-ink { color: color-mix(in oklab, var(--paper) calc(var(--light, 0) * 100%), var(--ink)); }
+@media (width < 64.0625rem) and (orientation: portrait), (width < 48.0625rem) and (height > 31.25rem) {
+  .header-ink { text-shadow: 0 1px 0.75rem color-mix(in srgb, var(--ink) calc(var(--light, 0) * 55%), transparent); }
+}
+.hdr { position: fixed; left: 0; right: 0; top: 0; z-index: var(--layer-header); height: 10rem; opacity: 0; pointer-events: none; }
+.hdr-scrim { pointer-events: none; position: absolute; left: 0; right: 0; top: 0; height: 18.75rem; }
+.hdr-scrim.paper { background-image: linear-gradient(to bottom in oklab, color-mix(in oklab, var(--paper) 90%, transparent) 0%, color-mix(in oklab, var(--paper) 50%, transparent) 50%, color-mix(in oklab, var(--paper) 0%, transparent) 100%); opacity: calc(1 - var(--light, 0)); }
+.hdr-scrim.ink { background-image: linear-gradient(to bottom in oklab, color-mix(in oklab, var(--ink) 85%, transparent) 0%, color-mix(in oklab, var(--ink) 47%, transparent) 50%, color-mix(in oklab, var(--ink) 0%, transparent) 100%); opacity: var(--light, 0); }
+.hdr.menu-open .hdr-scrim.paper { visibility: hidden; }
+.hdr-logo { position: absolute; top: 1.5rem; left: 3rem; }
+.hdr-plogo { position: absolute; top: 1.5rem; left: 2rem; display: none; align-items: center; gap: 1.5rem; }
+.hdr-nav { position: absolute; top: 1.5rem; left: 24.375rem; }
+.hdr-cols { display: flex; align-items: flex-start; gap: 4rem; }
+.hdr-col { width: 5.625rem; }
+.hdr-links { display: flex; flex-direction: column; gap: 0.25rem; }
+.hdr-scene { position: absolute; top: 1.5rem; left: 60rem; display: flex; width: 8.1875rem; flex-direction: column; gap: 0.5rem; }
+.hdr-clock { display: flex; height: 1.625rem; width: fit-content; align-items: center; border: 1px solid currentColor; border-radius: 0.25rem; padding: 0 0.625rem; font-variant-numeric: tabular-nums; }
+.hdr-place { display: flex; flex-direction: column; gap: 0.125rem; text-transform: uppercase; }
+.hdr-cta { position: absolute; top: 1.5rem; right: 3rem; display: flex; align-items: center; gap: 0.75rem; }
+.hdr-menu-btn { position: absolute; top: 2rem; right: 2rem; display: none; }
+.hdr-hair { position: absolute; left: 2rem; right: 2rem; top: 5rem; height: 1px; background: currentColor; opacity: 0.4; display: none; }
+@media (width < 64.0625rem) {
+  .hdr-scrim { height: 18rem; }
+  .hdr-logo { left: 2rem; }
+  .hdr-nav { left: 17.375rem; }
+  .hdr-cols { gap: 1.5rem; }
+  .hdr-col { width: 8.75rem; }
+  .hdr-scene { display: none; }
+  .hdr-cta { right: 2rem; }
+}
+@media (width < 64.0625rem) and (orientation: portrait), (width < 48.0625rem) and (height > 31.25rem) {
+  .hdr { height: 6.5rem; }
+  .hdr-scrim { height: 24rem; }
+  .hdr-scrim.ink { display: none; }
+  .hdr-logo, .hdr-nav, .hdr-cta { display: none; }
+  .hdr-plogo { display: flex; }
+  .hdr-menu-btn { display: block; }
+  .hdr-hair { display: block; }
+}
+@media (width < 40.0625rem) and (orientation: portrait), (width < 40.0625rem) and (height > 31.25rem) {
+  .hdr-scrim { height: 19.8125rem; }
+  .hdr-plogo { left: 1.25rem; gap: 1rem; }
+  .hdr-menu-btn { right: 1.25rem; }
+  .hdr-hair { left: 1.25rem; right: 1.25rem; }
+}
+
+/* =========================================================================
+   MENU (portrait tablets and phones)
+   ========================================================================= */
+.menu-overlay { position: fixed; inset: 0; z-index: var(--layer-header); display: none; visibility: hidden; }
+@media (width < 64.0625rem) and (orientation: portrait), (width < 48.0625rem) and (height > 31.25rem) { .menu-overlay { display: block; } }
+.menu-sheet {
+  position: absolute; inset: 2rem; display: flex; flex-direction: column;
+  border-radius: 2rem; border: 1px solid var(--glass-edge);
+  background: color-mix(in oklab, var(--paper) 72%, transparent);
+  padding: 1.75rem 2rem 2rem; color: var(--ink); box-shadow: var(--shadow-sheet);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); opacity: 0;
+}
+.menu-top { display: flex; height: 2.25rem; align-items: center; justify-content: space-between; }
+.menu-home { display: flex; align-items: center; gap: 1rem; }
+.hov { transition: color 150ms var(--ease-entrance); }
+.hov:hover, .hov:focus-visible { color: var(--ember); }
+.menu-nav { margin-top: 2rem; border-top: 1px solid color-mix(in oklab, var(--ink) 20%, transparent); }
+.menu-group { display: grid; grid-template-columns: 11.25rem 1fr auto; align-items: start; border-bottom: 1px solid color-mix(in oklab, var(--ink) 12%, transparent); padding: 2rem 0; }
+.menu-group:last-child { border-bottom-width: 0; }
+.menu-label { margin-top: 1rem; font-family: var(--font-mono); font-size: var(--type-meta); line-height: var(--type-meta-leading); letter-spacing: var(--tracking-slate); color: var(--accent); text-transform: uppercase; }
+.menu-links { font-family: var(--font-display); font-size: var(--type-menu); line-height: var(--type-menu-leading); }
+.menu-count { margin-top: 1rem; font-family: var(--font-mono); font-size: var(--type-meta); line-height: var(--type-meta-leading); color: var(--accent); }
+.menu-foot { margin-top: auto; display: flex; flex-direction: column; }
+.menu-mail { font-family: var(--font-sans); font-size: var(--type-nav); line-height: var(--type-nav-leading); }
+.menu-socials { margin-top: 1rem; font-family: var(--font-mono); font-size: var(--type-meta); line-height: var(--type-meta-leading); color: color-mix(in oklab, var(--ink) 60%, transparent); }
+.menu-cta { margin-top: 1.5rem; display: flex; height: 4rem; align-items: center; justify-content: center; border-radius: 9999px; background: var(--ember); font-family: var(--font-sans); font-size: var(--type-nav); line-height: var(--type-nav-leading); font-weight: 500; color: var(--paper); }
+@media (width < 40.0625rem) and (orientation: portrait), (width < 40.0625rem) and (height > 31.25rem) {
+  .menu-sheet { inset: 1.25rem; border-radius: 1.5rem; padding: 1.25rem 1.5rem 1.5rem; }
+  .menu-top { height: 2rem; }
+  .menu-home { gap: 0.875rem; }
+  .menu-nav { margin-top: 1.75rem; }
+  .menu-group { grid-template-columns: 1fr auto; row-gap: 0.5rem; padding: 1.5rem 0; }
+  .menu-label { margin-top: 0; }
+  .menu-links { grid-column: span 2 / span 2; grid-row-start: 2; }
+  .menu-count { grid-column-start: 2; grid-row-start: 1; margin-top: 0; }
+  .menu-mail { display: none; }
+  .menu-socials { margin-top: 0; }
+  .menu-cta { height: 3.5rem; font-size: var(--type-body); line-height: var(--type-body-leading); }
+}
+
+/* =========================================================================
+   SCENES — pinned stages
+   ========================================================================= */
+main { isolation: isolate; }
+.scene { position: relative; }
+.scene.lead { margin-top: -100svh; }
+.stage { position: sticky; top: 0; height: 100svh; width: 100%; overflow: hidden; }
+.scene.lead > .stage { visibility: hidden; }
+.seq-canvas { display: block; width: 100%; height: 100%; }
+.lead-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+
+/* chapter-mark placements */
+.mk-hero { position: absolute; right: 3rem; bottom: 7.8125rem; color: var(--ink); }
+.mk-cap { position: absolute; right: 3rem; bottom: 2.8125rem; text-shadow: var(--shadow-mark); }
+.mk-wipe, .mk-out, .mk-in { position: absolute; right: 3rem; bottom: 2.8125rem; color: var(--paper); text-shadow: var(--shadow-mark); }
+.mk-works { position: absolute; right: 3rem; bottom: 6.8125rem; }
+@media (width < 64.0625rem) {
+  .mk-hero { right: 2rem; bottom: 6.3125rem; }
+  .mk-cap { right: 2rem; bottom: 2.3125rem; }
+  .mk-wipe { right: 2rem; bottom: 1.6875rem; }
+  .mk-out { right: 2rem; bottom: 2.3125rem; }
+  .mk-in { right: 2rem; bottom: 2.5rem; }
+  .mk-works { right: 2rem; bottom: 5.3125rem; }
+}
+@media (width < 64.0625rem) and (orientation: portrait), (width < 48.0625rem) and (height > 31.25rem) {
+  .mk-hero, .mk-cap, .mk-wipe, .mk-out, .mk-in { top: 8rem; bottom: auto; }
+  .mk-works { top: 3rem; bottom: auto; }
+}
+@media (width < 40.0625rem) and (orientation: portrait), (width < 40.0625rem) and (height > 31.25rem) {
+  .mk-hero, .mk-cap, .mk-wipe, .mk-out, .mk-in { top: 7rem; right: 1.25rem; }
+  .mk-works { top: 2.5rem; right: 1.25rem; }
+}
+
+/* ---- Hero (block 1) ---- */
+.hero { position: absolute; inset: 0; color: var(--ink); }
+.hero-fade { position: absolute; inset: 0; opacity: 0; }
+.hero-intro { position: absolute; top: 13rem; left: 60rem; width: 27rem; font-family: var(--font-sans); }
+.hero-h1 { position: absolute; bottom: 7rem; left: 3rem; font-family: var(--font-display); }
+@media (width < 64.0625rem) {
+  .hero-intro { left: 37.875rem; width: 19rem; }
+  .hero-h1 { bottom: 6rem; left: 2rem; }
+}
+@media (width < 64.0625rem) and (orientation: portrait), (width < 48.0625rem) and (height > 31.25rem) {
+  .hero-intro { top: auto; bottom: 6.5rem; left: 2rem; width: 32.75rem; }
+  .hero-h1 { bottom: 12.75rem; }
+}
+@media (width < 40.0625rem) and (orientation: portrait), (width < 40.0625rem) and (height > 31.25rem) {
+  .hero-intro { bottom: 5rem; right: 1.25rem; left: 1.25rem; width: auto; }
+  .hero-h1 { bottom: 9.75rem; right: 1.25rem; left: 1.25rem; width: auto; }
+}
+
+/* ---- Captions (blocks 2, 4, 7) ---- */
+.cap { position: absolute; inset: 0; color: var(--paper); text-shadow: var(--shadow-legible); }
+.cap-scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 27.5rem; opacity: 0;
+  background-image: linear-gradient(to top in oklab, color-mix(in oklab, var(--ink) 72%, transparent) 0%, color-mix(in oklab, var(--ink) 0%, transparent) 100%); }
+.cap-h { position: absolute; bottom: 2.5rem; left: 3rem; font-family: var(--font-display); }
+.cap-body { position: absolute; bottom: 2.5rem; left: 60rem; width: 19.875rem; font-family: var(--font-sans); opacity: 0; }
+.cap-markwrap { opacity: 0; }
+@media (width < 64.0625rem) {
+  .cap-scrim { height: 26.375rem; }
+  .cap-h { bottom: 2rem; left: 2rem; }
+  .cap-h.narrow { width: 24.9375rem; }
+  .cap-body { bottom: 2rem; left: 37.875rem; width: 19rem; }
+}
+@media (width < 64.0625rem) and (orientation: portrait), (width < 48.0625rem) and (height > 31.25rem) {
+  .cap-scrim { height: 35.1875rem; }
+  .cap-copy { position: absolute; left: 2rem; right: 2rem; bottom: 2rem; display: flex; flex-direction: column; gap: 2rem; }
+  .cap-h { position: static; }
+  .cap-h.narrow { width: auto; }
+  .cap-body { position: static; width: 32.75rem; }
+}
+@media (width < 40.0625rem) and (orientation: portrait), (width < 40.0625rem) and (height > 31.25rem) {
+  .cap-scrim { height: 29rem; }
+  .cap-copy { left: 1.25rem; right: 1.25rem; bottom: 1.25rem; gap: 1.5rem; }
+  .cap-body { width: auto; }
+}
+
+/* ---- Cloud curtain ---- */
+.clouds { position: absolute; inset: 0; overflow: hidden; }
+.clouds-fill { position: absolute; inset: 0; background: var(--cloud); opacity: 0; }
+.cloud-band { position: absolute; will-change: transform; }
+.cloud-band > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; color: transparent; }
+
+/* ---- Cloud pass (blocks 5-6) ---- */
+.cp-question, .cp-sub { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; padding-left: 3rem; padding-right: 3rem; text-align: center; font-family: var(--font-display); text-shadow: var(--shadow-legible); }
+.cp-question { color: var(--ink-over-image); }
+.cp-sub { color: var(--paper); }
+.cp-scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 20rem; opacity: 0;
+  background-image: linear-gradient(to top in oklab, color-mix(in oklab, var(--ink) 80%, transparent) 0%, color-mix(in oklab, var(--ink) 40%, transparent) 50%, color-mix(in oklab, var(--ink) 0%, transparent) 100%); }
+.cp-markwrap { opacity: 0; }
+@media (width < 64.0625rem) {
+  .cp-question, .cp-sub { padding-left: 2rem; padding-right: 2rem; }
+  .cp-scrim { height: 19.1875rem; }
+}
+@media (width < 64.0625rem) and (orientation: portrait), (width < 48.0625rem) and (height > 31.25rem) { .cp-scrim { height: 25.625rem; } }
+@media (width < 40.0625rem) and (orientation: portrait), (width < 40.0625rem) and (height > 31.25rem) {
+  .cp-question, .cp-sub { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .cp-scrim { height: 21.125rem; }
+}
+
+/* ---- Works intro (block 8's page) ---- */
+.wi-sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 50rem; will-change: transform; opacity: 0; transform: translate3d(0, 60svh, 0); }
+.wi-cloud { position: absolute; top: 15.5rem; left: -4rem; height: 17.625rem; width: 35rem; opacity: 0.95; filter: blur(var(--blur-cloud-soft)); }
+.wi-cloud > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; color: transparent; }
+.wi-bank { position: absolute; max-width: none; color: transparent;
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%); mask-image: linear-gradient(to bottom, black 55%, transparent 100%); }
+.wi-bank.a { top: 12rem; left: -25rem; height: 30.3125rem; width: 135rem; opacity: 0.9; filter: blur(var(--blur-cloud-far)); }
+.wi-bank.b { top: 16.5rem; left: -35rem; height: 33.6875rem; width: 150rem; filter: blur(var(--blur-cloud-near)); }
+.wi-edge { position: absolute; left: -7.5rem; right: -7.5rem; top: 25rem; height: 13.75rem; background: var(--paper); filter: blur(var(--blur-cloud-near)); }
+.cloud-edge {
+  -webkit-mask-image: url("../img/kumo/home/cloud-bank.png"), url("../img/kumo/home/cloud-bank.png"), linear-gradient(transparent 62%, black 84%);
+  mask-image: url("../img/kumo/home/cloud-bank.png"), url("../img/kumo/home/cloud-bank.png"), linear-gradient(transparent 62%, black 84%);
+  -webkit-mask-size: auto 100%, auto 72%, 100% 100%; mask-size: auto 100%, auto 72%, 100% 100%;
+  -webkit-mask-position: -4rem 100%, 41% 100%, 0 0; mask-position: -4rem 100%, 41% 100%, 0 0;
+  -webkit-mask-repeat: repeat-x, repeat-x, no-repeat; mask-repeat: repeat-x, repeat-x, no-repeat;
+  -webkit-mask-composite: source-over; mask-composite: add;
+}
+.wi-solid { position: absolute; left: 0; right: 0; top: 37.5rem; bottom: -100svh; background: var(--paper); }
+@media (width < 64.0625rem) {
+  .wi-sheet { height: 48rem; }
+  .wi-cloud { top: 16.5625rem; left: -3.8125rem; height: 13.5625rem; width: 26.875rem; }
+  .wi-bank.a { top: 14.4375rem; left: -21.625rem; height: 23.25rem; width: 103.6875rem; }
+  .wi-bank.b { top: 19.0625rem; left: -29.125rem; height: 25.875rem; width: 115.1875rem; }
+  .wi-edge { top: 23.75rem; height: 15rem; }
+}
+@media (width < 64.0625rem) and (orientation: portrait), (width < 48.0625rem) and (height > 31.25rem) {
+  .wi-sheet { height: 64rem; }
+  .wi-cloud { top: 22.0625rem; left: -10.6875rem; height: 18.0625rem; width: 35.8125rem; }
+  .wi-bank.a { top: 19.25rem; left: -46.4375rem; height: 31.0625rem; width: 138.25rem; }
+  .wi-bank.b { top: 25.4375rem; left: -55.5rem; height: 34.5rem; width: 153.625rem; }
+  .wi-edge { top: 23rem; height: 17.5rem; }
+}
+@media (width < 40.0625rem) and (orientation: portrait), (width < 40.0625rem) and (height > 31.25rem) {
+  .wi-sheet { height: 52.75rem; }
+  .wi-cloud { top: 18.1875rem; left: -11.125rem; height: 14.875rem; width: 29.5625rem; }
+  .wi-bank.a { top: 15.875rem; left: -45.4375rem; height: 25.5625rem; width: 113.9375rem; }
+  .wi-bank.b { top: 20.9375rem; left: -52.5rem; height: 28.4375rem; width: 126.625rem; }
+  .wi-edge { top: 20rem; height: 17.5rem; }
+  .wi-solid { top: 35rem; }
+}
+
+/* ---- Works sheet (block 8's copy + block 9) ---- */
+.works-sheet { position: relative; z-index: 60; margin-top: -115svh; background: var(--paper); }
+.wl { position: relative; padding: 3.5rem 3rem 6.5rem; color: var(--ink); }
+.wl-h { font-family: var(--font-display); }
+.wl-list { position: absolute; bottom: 6.6875rem; left: 60rem; display: flex; width: 19.875rem; flex-direction: column; gap: 0.5rem; font-family: var(--font-mono); }
+.wl-link { display: flex; gap: 1.5rem; }
+.wl-title { flex: 1 1 0%; text-transform: uppercase; }
+@media (width < 64.0625rem) {
+  .wl { padding: 3rem 2rem 5rem; }
+  .wl-list { bottom: 5.1875rem; left: 37.875rem; width: 19rem; }
+}
+@media (width < 64.0625rem) and (orientation: portrait), (width < 48.0625rem) and (height > 31.25rem) {
+  .wl-h { padding-right: 6rem; }
+  .wl-list { position: static; margin-top: 2rem; width: auto; gap: 0; }
+  .wl-link { gap: 2rem; border-top: 1px solid color-mix(in oklab, var(--ink) 15%, transparent); padding: 0.75rem 0; }
+}
+@media (width < 40.0625rem) and (orientation: portrait), (width < 40.0625rem) and (height > 31.25rem) {
+  .wl { padding: 2.5rem 1.25rem 3rem; }
+  .wl-list { margin-top: 1.5rem; }
+  .wl-link { gap: 1rem; padding: 0.625rem 0; }
+}
+
+/* ---- Works ring (block 9) ---- */
+.ring-stage { background: var(--paper); color: var(--ink); }
+.zoom-ring {
+  position: absolute; top: 0; left: 0; perspective: 200rem;
+  --zx: var(--ring-zoom-x, var(--ring-zoom)); --zy: var(--ring-zoom-y, var(--ring-zoom));
+  width: calc(100% / var(--zx)); height: calc(100% / var(--zy)); transform: scale(var(--zx), var(--zy)); transform-origin: 0 0;
+}
+.orbit { position: absolute; height: 7rem; border-radius: 9999px; border: 1px solid color-mix(in oklab, var(--ink) 14%, transparent); }
+.orbit.up { top: 3.5rem; left: 7.5rem; width: 75rem; }
+.orbit.lo { bottom: 4.75rem; left: 2.5rem; width: 85rem; }
+.ring { position: absolute; left: 50%; transform-style: preserve-3d; }
+.ring.far { top: 7.625rem; }
+.ring.near { bottom: 9.0625rem; }
+.card { position: absolute; top: 0; left: 0; transform-style: preserve-3d; }
+.ring.far .card { margin-top: -5.75rem; margin-left: -4.375rem; height: 11.5rem; width: 8.75rem; }
+.ring.near .card { margin-top: -7.6875rem; margin-left: -5.75rem; height: 15.375rem; width: 11.5rem; }
+.face { position: absolute; inset: 0; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.face.front { box-shadow: var(--shadow-card); }
+.face.back { transform: rotateY(180deg); opacity: 0.55; }
+.face > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; color: transparent; }
+.face.back > img { scale: -1 1; }
+.ring-fade { position: absolute; left: 0; right: 0; }
+.ring-fade.top { top: 0; height: 12.5rem; background-image: linear-gradient(to bottom in oklab, color-mix(in oklab, var(--paper) 96%, transparent) 0%, color-mix(in oklab, var(--paper) 0%, transparent) 100%); }
+.ring-fade.bot { bottom: 0; height: 13rem; background-image: linear-gradient(to top in oklab, color-mix(in oklab, var(--paper) 96%, transparent) 0%, color-mix(in oklab, var(--paper) 0%, transparent) 100%); }
+.ring-glow { position: absolute; top: 50%; left: 50%; height: 20rem; width: 45rem; translate: -50% -50%; border-radius: 9999px; background: color-mix(in oklab, var(--paper) 90%, transparent); filter: blur(40px); }
+.ring-title { position: absolute; top: 50%; left: 50%; display: flex; translate: -50% -50%; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; }
+.ring-name { font-family: var(--font-display); white-space: nowrap; }
+.ring-meta { font-family: var(--font-sans); color: color-mix(in oklab, var(--ink) 64%, transparent); }
+.ring-hint { position: absolute; bottom: 2.6875rem; left: 3rem; }
+.ring-count { position: absolute; right: 3rem; bottom: 2.6875rem; display: flex; gap: 0.75rem; }
+.ring-num { color: var(--accent); }
+.ring-watch { text-transform: uppercase; text-decoration-line: underline; }
+@media (width < 64.0625rem) {
+  .ring-fade.top { height: 12rem; }
+  .ring-fade.bot { height: 12.5rem; }
+  .ring-glow { height: 19.1875rem; width: 38.375rem; }
+  .ring-hint { bottom: 2rem; left: 2rem; }
+  .ring-count { right: 2rem; bottom: 2rem; }
+}
+@media (width < 64.0625rem) and (orientation: portrait), (width < 48.0625rem) and (height > 31.25rem) {
+  .orbit.up { top: calc(50% - 14.514rem); left: 2.5rem; }
+  .orbit.lo { bottom: calc(50% - 18.514rem); left: -2.5rem; }
+  .ring.far { top: calc(50% - 13.951rem); }
+  .ring.near { bottom: calc(50% - 16.139rem); }
+  .ring.far .card { margin-top: -7.1875rem; margin-left: -5.5rem; height: 14.375rem; width: 11rem; }
+  .ring.near .card { margin-top: -9.625rem; margin-left: -7.1875rem; height: 19.25rem; width: 14.375rem; }
+  .ring-fade.top { height: 14.125rem; }
+  .ring-fade.bot { height: 10.3125rem; }
+  .ring-glow { height: 22.375rem; width: 43.1875rem; }
+}
+@media (width < 40.0625rem) and (orientation: portrait), (width < 40.0625rem) and (height > 31.25rem) {
+  .orbit.up { top: calc(50% - 18.13rem); left: -15.75rem; }
+  .orbit.lo { bottom: calc(50% - 18.9425rem); left: -20.75rem; }
+  .ring.far { top: calc(50% - 16.38rem); }
+  .ring.near { bottom: calc(50% - 17.63rem); }
+  .ring-fade.top { height: 11.25rem; }
+  .ring-fade.bot { height: 7.8125rem; }
+  .ring-glow { display: none; }
+  .ring-hint { display: none; }
+  .ring-count { right: auto; bottom: 1.25rem; left: 50%; translate: -50% 0; white-space: nowrap; }
+}
+
+/* ---- Contact (block 10) ---- */
+.contact { position: relative; height: 100svh; overflow: hidden; color: var(--ink); }
+.contact-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; color: transparent; }
+.ct-fade { position: absolute; left: 0; right: 0; }
+.ct-fade.top { top: 0; height: 20rem; background-image: linear-gradient(to bottom in oklab, var(--paper) 0%, color-mix(in oklab, var(--paper) 85%, transparent) 35%, color-mix(in oklab, var(--paper) 0%, transparent) 100%); }
+.ct-fade.bot { bottom: 0; height: 23.75rem; background-image: linear-gradient(to top in oklab, color-mix(in oklab, var(--paper) 92%, transparent) 0%, color-mix(in oklab, var(--paper) 60%, transparent) 55%, color-mix(in oklab, var(--paper) 0%, transparent) 100%); }
+.ct-band { position: absolute; left: 0; right: 0; top: 13.5rem; height: 14rem; }
+.ct-rule { position: absolute; left: 4rem; height: 1px; width: 82rem; background: color-mix(in oklab, var(--ink) 30%, transparent); }
+.ct-rule.top { top: 0; }
+.ct-rule.bot { bottom: 0; }
+.ct-mq { overflow: hidden; position: absolute; left: 0; right: 0; top: 1.5rem; }
+.ct-track { display: flex; height: 100%; width: max-content; align-items: center; gap: 3rem; padding-right: 3rem; font-family: var(--font-display); color: color-mix(in oklab, var(--ink) 88%, transparent); }
+.ct-item { white-space: nowrap; }
+.ct-dot { display: block; width: 3rem; height: 3rem; border-radius: 9999px; background: color-mix(in oklab, var(--ink) 88%, transparent); }
+.ct-mail { position: absolute; top: 29.5rem; left: 3rem; font-family: var(--font-sans); font-weight: 500; letter-spacing: var(--tracking-tight); text-decoration-line: underline; }
+.ct-cols { position: absolute; bottom: 5.5625rem; left: 3rem; display: flex; gap: 1.5rem; }
+.ct-col { display: flex; width: 19.875rem; flex-direction: column; gap: 0.75rem; }
+.ct-col h3 { font-family: var(--font-mono); font-size: var(--type-label); line-height: var(--type-label-leading); color: var(--accent); text-transform: uppercase; }
+.ct-col p { font-family: var(--font-sans); font-size: var(--type-nav); line-height: var(--type-nav-leading); }
+.ct-prule { position: absolute; left: 2rem; right: 2rem; top: 41.5rem; display: none; height: 1px; background: color-mix(in oklab, var(--ink) 30%, transparent); }
+.only-short-m, .only-short-t { display: none; }
+@media (width < 64.0625rem) {
+  .ct-fade.top { height: 19.1875rem; }
+  .ct-fade.bot { height: 26rem; }
+  .ct-band { top: 17.1875rem; height: 9.625rem; }
+  .ct-rule { left: 2rem; width: 60rem; }
+  .ct-mq { top: 1.5625rem; }
+  .ct-dot { width: 2.25rem; height: 2.25rem; }
+  .ct-mail { top: 28.8125rem; left: 2rem; }
+  .ct-cols { bottom: 5.5rem; left: 2rem; }
+  .ct-col { width: 13.875rem; }
+  .only-long-t { display: none; }
+  .only-short-t { display: inline; }
+}
+@media (width < 64.0625rem) and (orientation: portrait), (width < 48.0625rem) and (height > 31.25rem) {
+  .ct-fade.top { height: 25.625rem; }
+  .ct-fade.bot { height: 30.375rem; }
+  .ct-band { top: 16rem; height: 9.5rem; }
+  .ct-rule { right: 2rem; width: auto; }
+  .ct-mq { top: 1.125rem; }
+  .ct-track { gap: 2.5rem; padding-right: 2.5rem; }
+  .ct-dot { width: 2.5rem; height: 2.5rem; }
+  .ct-mail { top: 27rem; }
+  .ct-cols { bottom: 6.5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; row-gap: 2rem; }
+  .ct-col { width: 21.5rem; }
+  .ct-prule { display: block; }
+}
+@media (width < 40.0625rem) and (orientation: portrait), (width < 40.0625rem) and (height > 31.25rem) {
+  .ct-fade.top { height: 21.125rem; }
+  .ct-fade.bot { height: 25.0625rem; }
+  .ct-band { top: 13.75rem; height: 7.5rem; }
+  .ct-rule.top { right: 1.25rem; left: 1.25rem; }
+  .ct-mq { top: 1.25rem; }
+  .ct-track { gap: 1.75rem; padding-right: 1.75rem; }
+  .ct-dot { width: 1.75rem; height: 1.75rem; }
+  .ct-mail { top: 22.5rem; left: 1.25rem; }
+  .ct-cols { bottom: 5rem; left: 1.25rem; column-gap: 0.625rem; row-gap: 1.5rem; }
+  .ct-col { width: 10.625rem; }
+  .ct-prule { left: 1.25rem; right: 1.25rem; top: 34.25rem; }
+  .only-long-m { display: none; }
+  .only-short-m { display: inline; }
+}
+</style>
+<link rel="icon" type="image/png" href="../img/favicon.png">
+</head>
+<body>
+
+<!-- =====================================================================
+     MENU — portrait tablets and phones (built by script: groups + foot)
+     ===================================================================== -->
+<div class="menu-overlay" id="menu-overlay">
+  <div id="site-menu" class="menu-sheet" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+    <div class="menu-top">
+      <a href="#top" tabindex="-1" aria-label="C2 Digital Studio — home" class="menu-home" data-menu-close>
+        <span aria-hidden="true" class="f-kanji t-mark bold">創</span>
+        <span class="f-mono t-tag slate upper">C2 Digital Studio</span>
+      </a>
+      <button type="button" id="menu-close" tabindex="-1" class="f-mono t-tag slate upper hov">Close ×</button>
+    </div>
+    <nav aria-label="Menu" class="menu-nav" id="menu-nav"></nav>
+    <div class="menu-foot">
+      <a href="mailto:hudsondigitalagency@gmail.com" tabindex="-1" class="menu-mail hov" id="menu-mail"></a>
+      <p class="menu-socials" id="menu-socials"></p>
+      <a href="#contact" tabindex="-1" class="menu-cta" id="menu-cta" data-menu-close></a>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     HEADER — fixed over every block
+     ===================================================================== -->
+<header class="hdr header-ink" id="hdr">
+  <div aria-hidden="true" class="hdr-scrim paper"></div>
+  <div aria-hidden="true" class="hdr-scrim ink"></div>
+  <a href="#top" aria-label="C2 Digital Studio — home" class="hdr-logo" data-logo></a>
+  <a href="#top" aria-label="C2 Digital Studio — home" class="hdr-plogo">
+    <span aria-hidden="true" class="f-kanji t-mark bold">創</span>
+    <span class="f-mono t-tag slate upper">C2 Digital Studio</span>
+  </a>
+  <nav aria-label="Primary" class="hdr-nav">
+    <ul class="hdr-cols f-sans t-nav" id="hdr-cols"></ul>
+  </nav>
+  <div class="hdr-scene f-mono t-meta slate">
+    <time class="hdr-clock" id="clock">15:40:12</time>
+    <p class="hdr-place"><span>New Jersey</span><span>C2</span></p>
+  </div>
+  <a href="#contact" class="hdr-cta flip f-sans t-nav" id="hdr-cta"></a>
+  <button type="button" id="menu-btn" aria-expanded="false" aria-controls="site-menu" class="hdr-menu-btn f-mono t-tag slate upper">Menu +</button>
+  <div aria-hidden="true" class="hdr-hair"></div>
+</header>
+
+<main id="top">
+
+  <!-- ===================================================================
+       0. PRELOADER — an ASCII TV that draws the city, then opens onto the page
+       =================================================================== -->
+  <div role="status" aria-busy="true" aria-label="Building your site — loading" class="intro-screen" id="intro">
+    <div aria-hidden="true" class="intro-surround intro-paper"></div>
+    <div aria-hidden="true" class="intro-paper" id="intro-inner-paper"></div>
+    <div class="intro-screen-mask"><pre aria-hidden="true" class="noise-pre" id="intro-noise"></pre></div>
+    <pre aria-hidden="true" class="ascii-art" id="intro-ascii"></pre>
+    <div class="intro-chrome" id="intro-chrome">
+      <span class="intro-logo" data-logo="C2 Digital Studio"></span>
+      <p class="intro-studio f-mono t-label upper">Web design &amp; development studio</p>
+      <p class="intro-status f-mono t-label upper">Building your site</p>
+      <p aria-hidden="true" class="intro-counter f-display t-counter" id="intro-counter">000%</p>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       A. SKYLINE SEQUENCE — block 1 (hero) and block 2 (studio caption)
+       =================================================================== -->
+  <section class="scene" id="sc-skyline" style="height:400svh;z-index:10" aria-label="Flythrough along a sunlit city street lined with autumn trees, buildings rising on both sides">
+    <div class="stage">
+      <canvas class="seq-canvas" role="img" aria-label="Flythrough along a sunlit city street lined with autumn trees, buildings rising on both sides"></canvas>
+
+      <!-- block 1: hero -->
+      <div class="hero">
+        <div class="hero-fade" id="hero-fade">
+          <p class="hero-intro t-body" id="hero-intro"></p>
+          <div id="hero-mark"></div>
+          <div class="ticker" id="hero-ticker"></div>
+        </div>
+        <h1 class="hero-h1 t-display" id="hero-h1"></h1>
+      </div>
+
+      <!-- block 2: studio caption -->
+      <div class="cap" id="cap-studio"></div>
+
+      <!-- clouds roll in over the street (first half of the pass) -->
+      <div aria-hidden="true" class="clouds" id="clouds-skyline"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       B. SKY WIPE — block 3 (lead-in)
+       =================================================================== -->
+  <section class="scene lead" id="sc-wipe" style="height:200svh;z-index:20" aria-label="The autumn street is brushed away as clouds drift in, onto a student looking up at the towers">
+    <div class="stage">
+      <canvas class="lead-canvas" role="img" aria-label="The autumn street is brushed away as clouds drift in, onto a student looking up at the towers"></canvas>
+      <div aria-hidden="true" class="clouds" id="clouds-wipe"></div>
+      <div id="wipe-mark"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       C. STUDENT SEQUENCE — block 4 (lead-in)
+       =================================================================== -->
+  <section class="scene lead" id="sc-student" style="height:400svh;z-index:30" aria-label="A student in school uniform looks up at high-rise buildings while autumn leaves fall around her">
+    <div class="stage">
+      <canvas class="seq-canvas" role="img" aria-label="A student in school uniform looks up at high-rise buildings while autumn leaves fall around her"></canvas>
+      <div class="cap" id="cap-make"></div>
+      <div aria-hidden="true" class="clouds" id="clouds-student"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       D. CLOUD PASS — blocks 5 and 6 (lead-in)
+       =================================================================== -->
+  <section class="scene lead" id="sc-pass" style="height:300svh;z-index:40" aria-label="Clouds rise over the student looking up, then lift away from an autumn street in front of the studio">
+    <div class="stage">
+      <canvas class="lead-canvas" role="img" aria-label="Clouds rise over the student looking up, then lift away from an autumn street in front of the studio"></canvas>
+      <div aria-hidden="true" class="clouds" id="clouds-pass"></div>
+      <h2 class="cp-question t-title" id="cp-question"></h2>
+      <div class="fill">
+        <div aria-hidden="true" class="cp-scrim" id="cp-scrim"></div>
+        <p class="cp-sub t-subtitle" id="cp-sub"></p>
+      </div>
+      <div class="cp-markwrap" id="cp-out"></div>
+      <div class="cp-markwrap" id="cp-in"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       E. WINDOW SEQUENCE — block 7 (process) and block 8's page (lead-in)
+       =================================================================== -->
+  <section class="scene lead" id="sc-window" style="height:650svh;z-index:50" aria-label="A camera move from an autumn street, through a sunlit studio where someone works at a desk, out an open window to a city skyline above the treetops">
+    <div class="stage">
+      <canvas class="seq-canvas" role="img" aria-label="A camera move from an autumn street, through a sunlit studio where someone works at a desk, out an open window to a city skyline above the treetops"></canvas>
+      <div class="cap" id="cap-process"></div>
+      <!-- block 8's page: the city sinks into cloud, then paper -->
+      <div class="fill">
+        <div aria-hidden="true" class="wi-sheet" id="wi-sheet">
+          <div class="wi-cloud" id="wi-cloud"></div>
+          <div class="wi-edge" id="wi-edge"></div>
+          <div class="wi-solid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       F. WORKS SHEET — block 8's copy + block 9 (the ring), in document flow
+       =================================================================== -->
+  <div class="works-sheet">
+    <!-- block 8: "What we build" and the service index -->
+    <div class="wl">
+      <h2 class="wl-h t-display" id="wl-h"></h2>
+      <ol class="wl-list t-label" id="wl-list"></ol>
+      <div id="wl-mark"></div>
+    </div>
+
+    <!-- block 9: the works ring -->
+    <section class="scene-ring" id="sc-ring" style="height:500svh" aria-label="What we build">
+      <div class="stage ring-stage">
+        <div class="zoom-ring">
+          <div aria-hidden="true" class="orbit up"></div>
+          <div aria-hidden="true" class="orbit lo"></div>
+          <div aria-hidden="true" class="ring far" id="ring-far"></div>
+          <div aria-hidden="true" class="ring near" id="ring-near"></div>
+        </div>
+        <div aria-hidden="true" class="ring-fade top"></div>
+        <div aria-hidden="true" class="ring-fade bot"></div>
+        <div aria-hidden="true" class="ring-glow"></div>
+        <div class="fill">
+          <div class="ring-title">
+            <h2 class="ring-name t-display" id="ring-name"></h2>
+            <p class="ring-meta t-body" id="ring-meta"></p>
+          </div>
+          <p class="ring-hint f-mono t-label upper">Scroll to turn the ring</p>
+          <p class="ring-count f-mono t-label">
+            <span class="ring-num" id="ring-num">01 / 06</span>
+            <a href="#contact" class="ring-watch" id="ring-watch">Website — get started</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================================================================
+       10. CONTACT — back to the sky
+       =================================================================== -->
+  <section id="contact" aria-label="Contact" class="contact">
+    <img class="contact-bg" id="contact-bg" alt="" crossorigin="anonymous" decoding="async">
+    <div aria-hidden="true" class="ct-fade top"></div>
+    <div aria-hidden="true" class="ct-fade bot"></div>
+    <h2 class="sr-only">Contact</h2>
+    <div class="ct-band">
+      <div aria-hidden="true" class="ct-rule top"></div>
+      <div aria-hidden="true" class="ct-rule bot"></div>
+      <div class="ct-mq" id="ct-mq"></div>
+    </div>
+    <a href="mailto:hudsondigitalagency@gmail.com" class="ct-mail t-link" id="ct-mail"></a>
+    <div class="ct-cols" id="ct-cols"></div>
+    <div aria-hidden="true" class="ct-prule"></div>
+    <div class="ticker" id="ct-ticker"></div>
+  </section>
+</main>
+
+<!-- =====================================================================
+     CRT OVERLAY — over everything
+     ===================================================================== -->
+<div aria-hidden="true" class="crt">
+  <div class="crt-scanlines" id="crt-scan"></div>
+  <div class="crt-vignette"></div>
+  <div class="crt-grain"></div>
+  <div class="crt-bezel"></div>
+</div>
+
+<script type="module">
+import Lenis from "lenis";
+
+const ASSET_BASE_URL = "../img/kumo";
+const $ = (id) => document.getElementById(id);
+const h = (tag, cls, text) => {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text != null) el.textContent = text;
+  return el;
+};
+
+/* =======================================================================
+   ASSET FAILURE BANNER — a missing asset must be VISIBLE, never a blank stage
+   ======================================================================= */
+const failedAssets = [];
+let banner = null, firstReason = "";
+function assetFailed(url, reason) {
+  if (failedAssets.includes(url)) return;
+  if (!failedAssets.length) firstReason = reason;
+  failedAssets.push(url);
+  if (window.console) console.error("[kumo] asset failed to load:", url, reason);
+  if (!banner) {
+    banner = document.createElement("div");
+    banner.setAttribute("role", "alert");
+    banner.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:2147483000;padding:.75rem 1rem;" +
+      "font:500 13px/1.4 ui-monospace,monospace;background:#b3261e;color:#fff;text-align:center";
+    document.body.appendChild(banner);
+  }
+  const more = failedAssets.length > 1 ? ` (+${failedAssets.length - 1} more)` : "";
+  banner.textContent = "Some images failed to load — " + failedAssets[0] + more + " (" + firstReason + "). " +
+    "";
+}
+const watchImg = (img) => {
+  img.addEventListener("error", () => assetFailed(img.currentSrc || img.src, "image failed to load"));
+  return img;
+};
+// The CSS masks (screen window, cloud edge) cannot report a failure — probe them.
+for (const path of ["home/screen-mask.svg", "home/cloud-bank.png"]) {
+  const url = `${ASSET_BASE_URL}/${path}`;
+  fetch(url, { mode: "cors" })
+    .then((r) => { if (!r.ok) assetFailed(url, "HTTP " + r.status); })
+    .catch((err) => assetFailed(url, err.message || "network error"));
+}
+
+/* =======================================================================
+   MATH
+   ======================================================================= */
+const transformRange = (value, min, max, newMin, newMax) =>
+  newMin + ((Math.min(Math.max(value, min), max) - min) / (max - min)) * (newMax - newMin);
+/** 0 before the window, 1 after it, linear across it. */
+const ramp = (value, [from, to]) => transformRange(value, from, to, 0, 1);
+const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* =======================================================================
+   REDUCED MOTION
+   ======================================================================= */
+const rmQuery = matchMedia("(prefers-reduced-motion: reduce)");
+let reduced = rmQuery.matches;
+const reducedListeners = [];
+rmQuery.addEventListener("change", (e) => { reduced = e.matches; reducedListeners.forEach((f) => f(reduced)); });
+
+/* =======================================================================
+   SPRING ENGINE — react-spring semantics (physics in 1 ms sub-steps, timed
+   tweens, delays where the latest call wins, loops)
+   ======================================================================= */
+const easings = {
+  linear: (t) => t,
+  easeOutCubic: (t) => 1 - Math.pow(1 - t, 3),
+  easeInCubic: (t) => t * t * t,
+  easeOutQuint: (t) => 1 - Math.pow(1 - t, 5),
+};
+const DEFAULT_CFG = { tension: 170, friction: 26 };
+const running = new Set();
+let springRaf = 0, prevTs = 0;
+function springFrame(ts) {
+  const dt = prevTs ? Math.min(64, ts - prevTs) : 16.667;
+  prevTs = ts;
+  for (const s of [...running]) s._advance(dt);
+  if (running.size) springRaf = requestAnimationFrame(springFrame);
+  else { springRaf = 0; prevTs = 0; }
+}
+const kick = () => { if (!springRaf) springRaf = requestAnimationFrame(springFrame); };
+
+class Spring {
+  constructor(value = 0) {
+    this.v = value; this.to = value; this.vel = 0;
+    this.subs = []; this.callId = 0; this.lastToId = 0; this.resolve = null;
+  }
+  get() { return this.v; }
+  onChange(fn) { this.subs.push(fn); return this; }
+  _emit() { for (const fn of this.subs) fn(this.v); }
+  _finish(ok) { running.delete(this); const r = this.resolve; this.resolve = null; if (r) r(ok); }
+  /** Jump and stop: for values that ARE the scroll position. */
+  set(v) {
+    this.to = v; this.vel = 0; this._finish(false);
+    if (v !== this.v) { this.v = v; this._emit(); }
+  }
+  start(to, cfg = DEFAULT_CFG, delay = 0) {
+    const id = ++this.callId;
+    return new Promise((resolve) => {
+      const go = () => {
+        if (id <= this.lastToId) { resolve(false); return; }
+        this.lastToId = id;
+        this._begin(to, cfg, resolve);
+      };
+      if (delay > 0 && !reduced && !cfg.immediate) setTimeout(go, delay);
+      else go();
+    });
+  }
+  _begin(to, cfg, resolve) {
+    if (this.resolve) { const r = this.resolve; this.resolve = null; r(false); }
+    if (reduced || cfg.immediate) {
+      this.to = to; this.vel = 0; running.delete(this);
+      if (to !== this.v) { this.v = to; this._emit(); }
+      resolve(true); return;
+    }
+    const tween = cfg.duration != null;
+    if (to === this.v && (tween || this.vel === 0)) { this.to = to; running.delete(this); resolve(true); return; }
+    this.from = this.v; this.to = to; this.cfg = cfg; this.elapsed = 0; this.tween = tween;
+    if (tween) this.vel = 0;
+    this.resolve = resolve;
+    running.add(this); kick();
+  }
+  _advance(dt) {
+    const { from, to, cfg } = this;
+    let pos = this.v, done = false;
+    if (this.tween) {
+      this.elapsed += dt;
+      const p = cfg.duration > 0 ? Math.min(1, this.elapsed / cfg.duration) : 1;
+      pos = from + (cfg.easing || easings.linear)(p) * (to - from);
+      done = p >= 1;
+    } else {
+      const precision = from === to ? 0.005
+        : Math.max(Math.max(Math.abs(to), Math.abs(from), 1) * Number.EPSILON, Math.min(1, Math.abs(to - from) * 0.001));
+      const restVelocity = precision / 10;
+      let vel = this.vel;
+      const steps = Math.ceil(dt);
+      for (let n = 0; n < steps; n += 1) {
+        if (Math.abs(vel) <= restVelocity && Math.abs(to - pos) <= precision) { done = true; break; }
+        const a = -cfg.tension * 1e-6 * (pos - to) - cfg.friction * 0.001 * vel;
+        vel += a; pos += vel;
+      }
+      this.vel = vel;
+    }
+    if (done) { pos = to; this.vel = 0; }
+    if (pos !== this.v) { this.v = pos; this._emit(); }
+    if (done) this._finish(true);
+  }
+}
+
+/** A loop: tweens 0 → 1 over `duration`, then restarts from 0, forever. */
+class Loop {
+  constructor(duration, easing, fn) {
+    this.duration = duration; this.easing = easing; this.fn = fn; this.elapsed = 0; this.on = false;
+    fn(0);
+    if (!reduced) this.play();
+    reducedListeners.push((r) => (r ? this.pause() : this.play()));
+  }
+  play() { if (this.on) return; this.on = true; running.add(this); kick(); }
+  pause() { this.on = false; running.delete(this); }
+  _advance(dt) {
+    this.elapsed += dt;
+    if (this.elapsed >= this.duration) this.elapsed -= this.duration * Math.floor(this.elapsed / this.duration);
+    this.fn(this.easing(this.elapsed / this.duration));
+  }
+}
+
+/* =======================================================================
+   SHARED TICKER — one rAF loop, each subscriber at its own minimum interval
+   ======================================================================= */
+const tickerSubs = new Set();
+let tickerRaf = null;
+function tickerFrame(time) {
+  for (const sub of [...tickerSubs]) {
+    if (!tickerSubs.has(sub)) continue;
+    if (time - sub.last <= sub.interval) continue;
+    sub.last = time;
+    try { sub.cb(time); } catch (err) { console.error("[ticker] subscriber threw:", err); }
+  }
+  tickerRaf = requestAnimationFrame(tickerFrame);
+}
+function subscribe(cb, interval) {
+  const sub = { cb, interval, last: performance.now() };
+  tickerSubs.add(sub);
+  if (tickerRaf === null) tickerRaf = requestAnimationFrame(tickerFrame);
+  return () => {
+    tickerSubs.delete(sub);
+    if (tickerSubs.size === 0 && tickerRaf !== null) { cancelAnimationFrame(tickerRaf); tickerRaf = null; }
+  };
+}
+
+/* =======================================================================
+   WINDOW SIZE — one debounced (300 ms) resize listener
+   ======================================================================= */
+let winSize = { w: innerWidth, h: innerHeight };
+const sizeListeners = [];
+let sizeTimer = 0;
+addEventListener("resize", () => {
+  clearTimeout(sizeTimer);
+  sizeTimer = setTimeout(() => {
+    if (innerWidth === winSize.w && innerHeight === winSize.h) return;
+    winSize = { w: innerWidth, h: innerHeight };
+    sizeListeners.forEach((f) => f());
+  }, 300);
+}, { passive: true });
+
+/* =======================================================================
+   ADAPTIVE GRID — above 1440 the root font size scales with the viewport
+   ======================================================================= */
+function applyGrid() {
+  const root = document.documentElement;
+  if (innerWidth > 1440) {
+    const size = 16 - 16 * (((1440 - innerWidth) / 1440) * 100 * 1) / 100;
+    const fit = (16 * innerHeight) / 800;
+    root.style.setProperty("font-size", `${Math.min(size, fit)}px`);
+  } else root.style.removeProperty("font-size");
+}
+applyGrid();
+addEventListener("resize", applyGrid);
+
+/* =======================================================================
+   SMOOTH SCROLL (Lenis) + stop/start
+   ======================================================================= */
+window.scrollTo(0, 0);
+const lenis = new Lenis({ smoothWheel: true });
+window.lenis = lenis;
+requestAnimationFrame(function raf(t) { lenis.raf(t); requestAnimationFrame(raf); });
+const htmlEl = document.documentElement;
+function stopScroll() {
+  lenis.stop();
+  htmlEl.style.position = "relative"; htmlEl.style.overflow = "hidden"; htmlEl.style.height = "100%";
+}
+function startScroll() {
+  lenis.start();
+  htmlEl.style.removeProperty("position"); htmlEl.style.removeProperty("overflow"); htmlEl.style.removeProperty("height");
+}
+document.addEventListener("click", (event) => {
+  const a = event.target.closest && event.target.closest('a[href^="#"]');
+  if (!a) return;
+  const id = a.getAttribute("href").slice(1);
+  const target = id && document.getElementById(id);
+  if (!target) return;
+  event.preventDefault();
+  lenis.scrollTo(target);
+});
+
+/* =======================================================================
+   SCROLL PROGRESS TRIGGER — 0-1 for an element, on the ticker at 10 ms,
+   gated by an IntersectionObserver (plus 10 frames after it leaves)
+   ======================================================================= */
+function progressTrigger(el, start, end, onChange) {
+  let inView = false, extra = true, count = 0, saved = -1;
+  new IntersectionObserver(([entry]) => {
+    if (inView !== entry.isIntersecting && !entry.isIntersecting) { count = 0; extra = true; }
+    inView = entry.isIntersecting;
+  }, { threshold: 0 }).observe(el);
+  const s = start.replace(" ", "_"), e = end.replace(" ", "_");
+  subscribe(() => {
+    if (!(inView || extra)) return;
+    const bb = el.getBoundingClientRect(), vh = innerHeight;
+    const poses = {
+      top_top: bb.top, bottom_top: bb.bottom,
+      top_bottom: bb.top - vh, bottom_bottom: bb.bottom - vh,
+      top_center: bb.top - vh / 2, bottom_center: bb.bottom - vh / 2,
+    };
+    const ps = poses[s], pe = poses[e], length = Math.abs(ps - pe);
+    const progress = Math.min(Math.max(0, 1 - (ps + length) / length), 1);
+    if (progress !== saved) { saved = progress; onChange(progress); }
+    if (!inView && ++count >= 10) extra = false;
+  }, 10);
+}
+
+/** A lead-in scene's stage stays hidden until its section reaches the top: it
+    cuts in at the exact scroll position the previous scene lets go. */
+function leadIn(section) {
+  const stage = section.querySelector(".stage");
+  let top = 0;
+  const measure = () => { top = section.getBoundingClientRect().top + window.scrollY; };
+  const update = (y = window.scrollY) => { stage.style.visibility = y >= top ? "visible" : "hidden"; };
+  const onResize = () => { measure(); update(); };
+  measure(); update();
+  lenis.on("scroll", ({ scroll }) => update(scroll));
+  addEventListener("scroll", () => update(), { passive: true });
+  addEventListener("resize", onResize);
+  new ResizeObserver(onResize).observe(document.body);
+}
+
+/* =======================================================================
+   "SHOWN" — on screen, visible, and ≥ 0.6 opaque through every ancestor
+   ======================================================================= */
+const renderedOpacity = (el) => {
+  let o = 1;
+  for (let n = el; n && o > 0; n = n.parentElement) o *= parseFloat(getComputedStyle(n).opacity);
+  return o;
+};
+function watchShown(el, cb) {
+  let shown = false, near = false;
+  new IntersectionObserver(([entry]) => {
+    near = entry.isIntersecting;
+    if (!entry.isIntersecting && shown) { shown = false; cb(false); }
+  }).observe(el);
+  subscribe(() => {
+    if (!near) return;
+    const rect = el.getBoundingClientRect();
+    const onScreen = rect.bottom > 0 && rect.top < innerHeight * (1 - 0.04);
+    const visible = onScreen && (el.checkVisibility ? el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) : true);
+    const next = shown ? visible : visible && renderedOpacity(el) >= 0.6;
+    if (next === shown) return;
+    shown = next;
+    cb(next);
+  }, 50);
+}
+
+/* =======================================================================
+   WRITTEN LINES — display headings, letter by letter out of blur
+   modes: "own" (own visibility), "show" (caller flag), "scrub" (scroll is the pen)
+   ======================================================================= */
+const LETTER_MS = 560, SCATTER_MS = 460, SCATTER_SHARE = 0.45, BLUR_PX = 12;
+const scatter = (line, index) => { const x = Math.sin(line * 127.1 + index * 311.7) * 43758.5453; return x - Math.floor(x); };
+const letterStyle = (el) => (v) => {
+  el.style.opacity = v;
+  el.style.filter = v >= 1 ? "none" : `blur(${(1 - v) * BLUR_PX}px)`;
+};
+
+function writtenLines(host, lines, { lineClass = "", delay = 0, mode = "own" } = {}) {
+  let springs = [], offsets = [], anchor = null, progress = 0, showState = false;
+  const build = (ls) => {
+    host.textContent = "";
+    springs = []; offsets = [];
+    ls.forEach((line, lineIndex) => {
+      const lineEl = h("span", lineClass || null);
+      if (lineIndex === 0) anchor = lineEl;
+      lineEl.appendChild(h("span", "sr-only", line));
+      let letterIndex = 0;
+      line.split(" ").forEach((word) => {
+        const wordEl = h("span");
+        const inner = h("span", "ib");
+        inner.setAttribute("aria-hidden", "true");
+        for (const ch of Array.from(word)) {
+          const letter = h("span", "ib", ch);
+          letter.style.opacity = "0";
+          letter.style.filter = `blur(${BLUR_PX}px)`;
+          springs.push(new Spring(0).onChange(letterStyle(letter)));
+          offsets.push(scatter(lineIndex, letterIndex));
+          letterIndex += 1;
+          inner.appendChild(letter);
+        }
+        wordEl.appendChild(inner);
+        wordEl.appendChild(document.createTextNode(" "));
+        lineEl.appendChild(wordEl);
+      });
+      host.appendChild(lineEl);
+    });
+  };
+  build(lines);
+
+  const run = (shown) => {
+    springs.forEach((s, i) => {
+      if (shown) s.start(1, { duration: LETTER_MS, easing: easings.easeOutCubic }, delay + offsets[i] * SCATTER_MS);
+      else s.start(0, { duration: LETTER_MS, easing: easings.easeInCubic }, offsets[i] * SCATTER_MS);
+    });
+  };
+  const setScrollProgress = (p) => {
+    progress = p;
+    springs.forEach((s, i) => {
+      s.start(reduced ? Number(p > 0) : clamp01((p - offsets[i] * SCATTER_SHARE) / (1 - SCATTER_SHARE)), { immediate: true });
+    });
+  };
+  const setShow = (next) => {
+    if (next === showState) return;
+    showState = next;
+    run(next);
+  };
+  if (mode === "own") watchShown(anchor, (shown) => run(shown));
+  return {
+    setShow, setScrollProgress,
+    /** Swap the words (the ring's film name): new letters, then the current scrub. */
+    rebuild(ls) { build(ls); setScrollProgress(progress); },
+  };
+}
+
+/* =======================================================================
+   MISTED LINES — small copy, row by row out of a light mist
+   lines: [{ content: string | Node, className?, before?: Node }]
+   ======================================================================= */
+const LINE_MS = 950, STAGGER_MS = 140, MIST_PX = 4, ROW_TOLERANCE_PX = 2;
+function mistedLines(host, lines, { as = "span", delay = 0 } = {}) {
+  const pieces = []; // { line, el, spring }
+  lines.forEach((line, lineIndex) => {
+    if (typeof line.content !== "string") {
+      const el = h(as, line.className || null);
+      if (line.before) el.appendChild(line.before);
+      el.appendChild(line.content);
+      el.style.opacity = "0"; el.style.filter = `blur(${MIST_PX}px)`;
+      pieces.push({ line: lineIndex, el });
+      host.appendChild(el);
+      return;
+    }
+    const lineEl = h(as, line.className || null);
+    if (line.before) lineEl.appendChild(line.before);
+    line.content.split(" ").filter(Boolean).forEach((word) => {
+      const wrap = h("span");
+      const el = h("span", "ib", word);
+      el.style.opacity = "0"; el.style.filter = `blur(${MIST_PX}px)`;
+      wrap.appendChild(el);
+      wrap.appendChild(document.createTextNode(" "));
+      lineEl.appendChild(wrap);
+      pieces.push({ line: lineIndex, el });
+    });
+    host.appendChild(lineEl);
+  });
+  pieces.forEach((p) => {
+    p.spring = new Spring(0).onChange((m) => {
+      p.el.style.opacity = m;
+      p.el.style.filter = m >= 1 ? "none" : `blur(${(1 - m) * MIST_PX}px)`;
+    });
+  });
+  const rowsOf = () => {
+    const rows = []; let row = -1, lastLine = -1, lastTop = NaN;
+    pieces.forEach((p) => {
+      const top = p.el.offsetTop;
+      if (p.line !== lastLine || Math.abs(top - lastTop) > ROW_TOLERANCE_PX) row += 1;
+      rows.push(row); lastLine = p.line; lastTop = top;
+    });
+    return rows;
+  };
+  watchShown(host, (shown) => {
+    const rows = shown ? rowsOf() : [];
+    pieces.forEach((p, i) => {
+      if (shown) p.spring.start(1, { duration: LINE_MS, easing: easings.easeOutCubic }, delay + rows[i] * STAGGER_MS);
+      else p.spring.start(0, { immediate: true });
+    });
+  });
+  return pieces;
+}
+
+/* =======================================================================
+   CHAPTER MARK — kanji drawn stroke by stroke
+   ======================================================================= */
+const STROKE_MS = 400, STROKE_STAGGER_MS = 280;
+const strokeClip = (index, draw) => {
+  if (draw >= 1) return "none";
+  const rest = `${(1 - draw) * 100}%`;
+  return index % 2 === 0 ? `inset(0 0 ${rest} 0)` : `inset(0 ${rest} 0 0)`;
+};
+function chapterMark(chapter, className) {
+  const p = h("p", `mark ${className}`);
+  p.setAttribute("lang", "ja");
+  const glyphBox = h("span", "mark-glyphs");
+  const glyphs = Array.from(chapter.kanji);
+  const springs = [];
+  glyphs.forEach((g, i) => {
+    const s = h("span", null, g);
+    s.style.clipPath = strokeClip(i, 0);
+    glyphBox.appendChild(s);
+    springs.push(new Spring(0).onChange((d) => { s.style.clipPath = strokeClip(i, d); }));
+  });
+  const en = h("span", "mark-en");
+  en.setAttribute("lang", "en");
+  chapter.translation.forEach((w) => en.appendChild(h("span", null, w)));
+  springs.push(new Spring(0).onChange((d) => { en.style.opacity = d * 0.75; }));
+  p.append(glyphBox, en);
+  watchShown(p, (shown) => {
+    springs.forEach((s, i) => {
+      if (shown) s.start(1, { duration: STROKE_MS, easing: easings.linear }, i * STROKE_STAGGER_MS);
+      else s.start(0, { immediate: true });
+    });
+  });
+  return p;
+}
+const AUTUMN_CITY = { kanji: "秋の街", translation: ["Autumn", "City"] };
+const LOOK_UP = { kanji: "見つける", translation: ["Get", "Found"] };
+const TO_DRAW = { kanji: "描く", translation: ["To", "Design"] };
+const THE_WORKS = { kanji: "仕事", translation: ["The", "Work"] };
+
+/* =======================================================================
+   SMALL CHROME — logo, kanji flip, live dot, marquee
+   ======================================================================= */
+function logo(name) {
+  const root = h("span", "logo");
+  const mark = h("span", "logo-mark");
+  const glyph = h("span", "logo-glyph", "創");
+  glyph.setAttribute("aria-hidden", "true");
+  mark.appendChild(glyph);
+  for (const arm of ["h t l", "v t l", "h t r", "v t r", "h b l", "v b l", "h b r", "v b r"]) {
+    const a = h("span", `logo-arm ${arm}`);
+    a.setAttribute("aria-hidden", "true");
+    mark.appendChild(a);
+  }
+  root.appendChild(mark);
+  root.appendChild(name ? h("span", "logo-word", name) : h("span", "sr-only", "C2 Digital Studio"));
+  return root;
+}
+document.querySelectorAll("[data-logo]").forEach((el) => {
+  const name = el.getAttribute("data-logo");
+  if (el.tagName === "A") el.appendChild(logo(name));
+  else { const l = logo(name); l.className += " " + el.className; el.replaceWith(l); }
+});
+
+function kanjiFlip(label, jp) {
+  const box = h("span", "kflip");
+  box.appendChild(h("span", "kflip-a", label));
+  const twin = h("span", "kflip-b", jp);
+  twin.setAttribute("aria-hidden", "true");
+  twin.setAttribute("lang", "ja");
+  box.appendChild(twin);
+  return box;
+}
+
+function liveDot() {
+  const dot = h("span", "live-dot");
+  dot.setAttribute("aria-hidden", "true");
+  const ring = h("span");
+  dot.append(ring, h("span"));
+  new Loop(1600, easings.easeOutCubic, (p) => {
+    ring.style.opacity = reduced ? 0 : 0.55 * (1 - p);
+    ring.style.transform = `scale(${1 + 1.6 * p})`;
+  });
+  return dot;
+}
+
+const COPIES = ["a", "b", "c", "d"];
+/** Four copies of the items, looped left by exactly two (−50%), linear. */
+function marquee(container, { items, label, duration, trackClass, itemClass, separator, writeIn = false }) {
+  const ul = h("ul", trackClass);
+  ul.setAttribute("aria-label", label);
+  COPIES.forEach((copy) => {
+    items.forEach((item) => {
+      const li = h("li", itemClass);
+      if (copy !== "a") li.setAttribute("aria-hidden", "true");
+      if (writeIn) writtenLines(li, [item]); else li.textContent = item;
+      const sep = h("li", "mq-sep");
+      sep.setAttribute("aria-hidden", "true");
+      sep.appendChild(separator());
+      ul.append(li, sep);
+    });
+  });
+  container.appendChild(ul);
+  new Loop(duration, easings.linear, (v) => { ul.style.transform = `translate3d(${-50 * v}%, 0, 0)`; });
+}
+const tickerDot = () => {
+  const img = watchImg(new Image(6, 6));
+  img.alt = ""; img.className = "ticker-dot"; img.decoding = "async"; img.loading = "lazy";
+  img.src = `${ASSET_BASE_URL}/home/ticker-dot.svg`;
+  return img;
+};
+function filmTicker(container, items) {
+  marquee(container, { items, label: "Scene details", duration: 80000, trackClass: "ticker-track", itemClass: "mq-item", separator: tickerDot });
+}
+
+/* =======================================================================
+   CRT OVERLAY — scanline drift loop (2600 ms, linear)
+   ======================================================================= */
+const scan = $("crt-scan");
+new Loop(2600, easings.linear, (v) => scan.style.setProperty("--overlay-scanline-drift", v));
+
+/* =======================================================================
+   IMAGE-SEQUENCE PAINTER — one per canvas
+   ======================================================================= */
+const FRAME_COUNT = 150;
+const frames = (folder) => Array.from({ length: FRAME_COUNT }, (_, i) => `${ASSET_BASE_URL}/${folder}/frame-${String(i).padStart(5, "0")}.webp`);
+const SEQ = {
+  skyline: { frames: frames("sequence-1"), portrait: frames("sequence-1-portrait") },
+  student: { frames: frames("sequence-2"), portrait: frames("sequence-2-portrait") },
+  window: { frames: frames("sequence-3"), portrait: frames("sequence-3-portrait") },
+};
+const PORTRAIT_FRAME_ASPECT = 608 / 1080;
+const fitsPortraitFrames = (w, h) => w > 0 && h > 0 && w / h <= PORTRAIT_FRAME_ASPECT;
+const MAX_PIXEL_RATIO = 2, PRELOAD_MARGIN = "100%";
+const BITMAPS_AHEAD = 16, BITMAPS_BEHIND = 5, BITMAPS_KEEP = 22, REQUESTS_PER_TASK = 6;
+
+function issueNearestFirst(count, from, issue, cancelled) {
+  const order = Array.from({ length: count }, (_, i) => i).sort((a, b) => Math.abs(a - from) - Math.abs(b - from) || a - b);
+  let next = 0;
+  const batch = () => {
+    if (cancelled()) return;
+    for (let n = 0; n < REQUESTS_PER_TASK && next < order.length; n += 1) { issue(order[next]); next += 1; }
+    if (next < order.length) setTimeout(batch, 0);
+  };
+  batch();
+}
+
+class Painter {
+  constructor(canvas, fullFrames, portraitFrames) {
+    this.canvas = canvas; this.full = fullFrames; this.portraitFrames = portraitFrames;
+    this.index = 0; this.images = []; this.blobs = []; this.bitmaps = new Map(); this.decoding = new Set();
+    this.dir = 1; this.near = true; this.bitmapPath = false; this.portrait = null; this.shouldLoad = false;
+    this.cancel = () => {};
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect(); this.shouldLoad = true; this.choose();
+    }, { rootMargin: PRELOAD_MARGIN });
+    io.observe(canvas);
+    new IntersectionObserver(([e]) => {
+      this.near = e.isIntersecting;
+      if (e.isIntersecting) this.hold(this.index); else this.release();
+    }, { rootMargin: PRELOAD_MARGIN }).observe(canvas);
+    sizeListeners.push(() => { if (this.shouldLoad) this.choose(); this.paint(); });
+  }
+  choose() {
+    const fits = fitsPortraitFrames(this.canvas.clientWidth, this.canvas.clientHeight);
+    const next = this.portrait === null ? fits : this.portrait && fits;
+    if (next === this.portrait) return;
+    this.portrait = next;
+    this.load();
+  }
+  source(i) {
+    if (this.bitmapPath) return this.bitmaps.get(i);
+    const im = this.images[i];
+    return im && im.complete && im.naturalWidth > 0 ? im : undefined;
+  }
+  paint() {
+    const canvas = this.canvas, src = this.source(this.index);
+    if (!src) return;
+    const srcW = src.naturalWidth || src.width, srcH = src.naturalHeight || src.height;
+    if (!srcW || !srcH) return;
+    const ctx = canvas.getContext("2d");
+    const cssW = canvas.clientWidth, cssH = canvas.clientHeight;
+    if (!ctx || !cssW || !cssH) return;
+    const sourcePerCss = 1 / Math.max(cssW / srcW, cssH / srcH);
+    const ratio = Math.max(1, Math.min(devicePixelRatio || 1, MAX_PIXEL_RATIO, sourcePerCss));
+    const tw = Math.round(cssW * ratio), th = Math.round(cssH * ratio);
+    if (canvas.width !== tw || canvas.height !== th) { canvas.width = tw; canvas.height = th; }
+    const scale = Math.max(tw / srcW, th / srcH), dw = srcW * scale, dh = srcH * scale;
+    ctx.drawImage(src, (tw - dw) / 2, (th - dh) / 2, dw, dh);
+  }
+  decode(i) {
+    const blob = this.blobs[i];
+    if (!blob || this.bitmaps.has(i) || this.decoding.has(i)) return;
+    this.decoding.add(i);
+    const blobs = this.blobs;
+    createImageBitmap(blob).then((bmp) => {
+      this.decoding.delete(i);
+      if (this.blobs !== blobs || !this.near || Math.abs(i - this.index) > BITMAPS_KEEP) { bmp.close(); return; }
+      this.bitmaps.set(i, bmp);
+      if (i === this.index) this.paint();
+    }).catch(() => { this.decoding.delete(i); });
+  }
+  hold(center) {
+    if (!this.bitmapPath || !this.near) return;
+    const count = this.blobs.length, d = this.dir;
+    for (let step = 0; step <= BITMAPS_AHEAD; step += 1) {
+      const ahead = center + d * step;
+      if (ahead >= 0 && ahead < count) this.decode(ahead);
+      if (step > 0 && step <= BITMAPS_BEHIND) {
+        const behind = center - d * step;
+        if (behind >= 0 && behind < count) this.decode(behind);
+      }
+    }
+    for (const [i, bmp] of this.bitmaps) if (Math.abs(i - center) > BITMAPS_KEEP) { bmp.close(); this.bitmaps.delete(i); }
+  }
+  release() { for (const bmp of this.bitmaps.values()) bmp.close(); this.bitmaps.clear(); }
+  showFrame(i) {
+    if (i === this.index) return;
+    this.dir = i > this.index ? 1 : -1;
+    this.index = i;
+    this.hold(i);
+    this.paint();
+  }
+  load() {
+    this.cancel();
+    let cancelled = false;
+    const isCancelled = () => cancelled;
+    if (this.portrait && this.portraitFrames) {
+      const list = this.portraitFrames;
+      this.bitmapPath = true;
+      const blobs = new Array(list.length);
+      this.blobs = blobs;
+      issueNearestFirst(list.length, this.index, (i) => {
+        fetch(list[i], { mode: "cors" })
+          .then((r) => { if (!r.ok) { assetFailed(list[i], "HTTP " + r.status); return undefined; } return r.blob(); })
+          .then((blob) => {
+            if (cancelled || !blob) return;
+            blobs[i] = blob;
+            const offset = (i - this.index) * this.dir;
+            if (offset >= -BITMAPS_BEHIND && offset <= BITMAPS_AHEAD) this.decode(i);
+          })
+          .catch((err) => assetFailed(list[i], err.message || "network error"));
+      }, isCancelled);
+      this.cancel = () => { cancelled = true; this.blobs = []; this.bitmapPath = false; this.release(); };
+      return;
+    }
+    const list = this.full;
+    const images = new Array(list.length);
+    this.images = images;
+    issueNearestFirst(list.length, this.index, (i) => {
+      const im = new Image();
+      im.crossOrigin = "anonymous";
+      im.decoding = "async";
+      im.onerror = () => assetFailed(list[i], "image failed to load");
+      im.src = list[i];
+      images[i] = im;
+      im.decode().then(() => { if (!cancelled) this.paint(); }).catch(() => {});
+    }, isCancelled);
+    this.cancel = () => { cancelled = true; this.images = []; };
+  }
+}
+
+/* =======================================================================
+   PHASE + HEADER INK
+   ======================================================================= */
+let phase = "loading";
+const phaseListeners = [];
+const setPhase = (p) => { phase = p; phaseListeners.forEach((f) => f(p)); };
+const hdr = $("hdr");
+let light = 0, menuOpen = false;
+const writeLight = () => hdr.style.setProperty("--light", String(menuOpen ? 0 : light));
+const setLight = (v) => { if (v === light) return; light = v; writeLight(); };
+const lightWhilePinned = (p, l) => { if (p > 0 && p < 1) setLight(l); };
+writeLight();
+
+/* =======================================================================
+   SCENE PLUMBING — pinned scene, scroll sequence, cloud curtain, caption
+   ======================================================================= */
+/** A scroll sequence: canvas painter + frame index straight off the scroll. */
+function scrollSequence(section, seq, { frameStart = 0, frameEnd = 0.985, zoomToEnd = 1, onProgress }) {
+  const canvas = section.querySelector("canvas");
+  const painter = new Painter(canvas, seq.frames, seq.portrait);
+  const zooms = zoomToEnd > 1 && frameEnd < 1;
+  if (zooms) {
+    canvas.style.willChange = "transform";
+    canvas.style.transform = "scale(1)";
+    var zoom = new Spring(0).onChange((v) => { canvas.style.transform = `scale(${1 + v * (zoomToEnd - 1)})`; });
+  }
+  progressTrigger(section, "top top", "bottom bottom", (progress) => {
+    const scrubbed = Math.min(progress / frameEnd, 1);
+    painter.showFrame(Math.round((frameStart + (1 - frameStart) * scrubbed) * (FRAME_COUNT - 1)));
+    if (zooms) zoom.start(Math.max(0, (progress - frameEnd) / (1 - frameEnd)));
+    onProgress(progress);
+  });
+}
+
+const COVER_AT = 0.5, FILL_IN = [0.28, 0.44], FILL_OUT = [0.56, 0.72];
+const approach = (from) => (p) => Math.min(Math.max((p - from) / (1 - from), 0), 1) * COVER_AT;
+const depart = (p, over = 1) => COVER_AT + Math.min(p / over, 1) * COVER_AT;
+const COMPOSITIONS = {
+  /** Low and wide — the bank rolls across the street. */
+  drift: [
+    { side: 1, width: 175, travel: 138, top: -20, aspect: 709 / 405, depth: "soft", opacity: 0.96 },
+    { side: -1, width: 198, travel: 158, top: 8, aspect: 1158 / 509, depth: "deep", opacity: 0.92 },
+    { side: 1, width: 186, travel: 144, top: 30, aspect: 1116 / 526, depth: "soft", opacity: 1 },
+    { side: -1, width: 208, travel: 164, top: 50, aspect: 1158 / 768, depth: "deep", opacity: 1 },
+  ],
+  /** Taller and heavier, entering from the opposite sides — the sky closes in. */
+  swell: [
+    { side: -1, width: 162, travel: 132, top: -26, aspect: 751 / 447, depth: "deep", opacity: 1 },
+    { side: 1, width: 216, travel: 168, top: 16, aspect: 1116 / 467, depth: "soft", opacity: 0.95 },
+    { side: -1, width: 182, travel: 146, top: 42, aspect: 1158 / 568, depth: "soft", opacity: 0.98 },
+    { side: 1, width: 202, travel: 156, top: -6, aspect: 1116 / 726, depth: "deep", opacity: 1 },
+  ],
+};
+/** After window.load + one idle callback (timeout 1500): media that is not on the first screen. */
+const afterLoadJobs = [];
+let afterLoadDone = false;
+const afterLoad = (fn) => { if (afterLoadDone) fn(); else afterLoadJobs.push(fn); };
+const settleAfterLoad = () => {
+  const done = () => { afterLoadDone = true; afterLoadJobs.splice(0).forEach((f) => f()); };
+  if (typeof requestIdleCallback === "function") requestIdleCallback(done, { timeout: 1500 }); else setTimeout(done, 0);
+};
+if (document.readyState === "complete") settleAfterLoad(); else addEventListener("load", settleAfterLoad, { once: true });
+
+function cloudCurtain(container, composition) {
+  const fill = h("div", "clouds-fill");
+  container.appendChild(fill);
+  const bands = COMPOSITIONS[composition].map((band, index) => {
+    const el = h("div", "cloud-band");
+    el.style.left = "50%";
+    el.style.marginLeft = `${-band.width / 2}vw`;
+    el.style.width = `${band.width}vw`;
+    el.style.aspectRatio = String(band.aspect);
+    el.style.top = `${band.top}%`;
+    el.style.opacity = String(band.opacity);
+    container.appendChild(el);
+    afterLoad(() => {
+      const img = watchImg(new Image());
+      img.alt = ""; img.loading = "eager"; img.decoding = "async";
+      img.src = `${ASSET_BASE_URL}/home/cloud-${index + 1}-${band.depth}.webp`;
+      el.appendChild(img);
+    });
+    return { el, reach: (band.travel / band.width) * 100, side: band.side };
+  });
+  const set = (p) => {
+    fill.style.opacity = ramp(p, FILL_IN) * (1 - ramp(p, FILL_OUT));
+    for (const b of bands) b.el.style.transform = `translate3d(${(b.side * (1 - 2 * p) * b.reach).toFixed(3)}%, 0, 0)`;
+  };
+  set(0);
+  return set;
+}
+
+/** Captions (blocks 2, 4, 7): heading written by a flag, the rest faded by one spring. */
+function caption(root, { heading, body, chapter, fadeIn, fadeOut, narrow = false }) {
+  const scrim = h("div", "cap-scrim");
+  scrim.setAttribute("aria-hidden", "true");
+  const copy = h("div", "cap-copy");
+  const hEl = h("h2", "cap-h t-display" + (narrow ? " narrow" : ""));
+  const pEl = h("p", "cap-body t-body");
+  copy.append(hEl, pEl);
+  const markWrap = h("div", "cap-markwrap");
+  root.append(scrim, copy, markWrap);
+  const letters = writtenLines(hEl, heading, { lineClass: "blk", mode: "show" });
+  mistedLines(pEl, body.map((line, i) => {
+    const entry = { content: line };
+    if (i > 0) entry.before = h("br", "br-np");
+    return entry;
+  }));
+  markWrap.appendChild(chapterMark(chapter, "mk-cap"));
+  const visible = new Spring(0).onChange((v) => { scrim.style.opacity = v; pEl.style.opacity = v; markWrap.style.opacity = v; });
+  return {
+    setScrollProgress(p) {
+      visible.start(ramp(p, fadeIn) * (1 - ramp(p, fadeOut)));
+      letters.setShow(p >= fadeIn[0] && p < fadeOut[0]);
+    },
+  };
+}
+
+/* =======================================================================
+   A. SKYLINE SEQUENCE — hero (block 1), studio caption (block 2)
+   ======================================================================= */
+const LEAVE_SPAN = 0.1, ENTER_RISE_REM = 1.5;
+const heroFade = $("hero-fade"), heroIntro = $("hero-intro"), heroH1 = $("hero-h1");
+mistedLines(heroIntro, [
+  { content: "We build websites the careful way:", className: "ml-bt" },
+  { content: "design first, code second, launch last.", className: "ml-bt" },
+]);
+$("hero-mark").replaceWith(chapterMark(AUTUMN_CITY, "mk-hero"));
+filmTicker($("hero-ticker"), ["Scene 01 — Websites for local businesses", "Hudson County, NJ", "Built for phones", "Free mockup first", "(609) 864-0156"]);
+const heroLetters = writtenLines(heroH1, ["We put your business", "on the map."], { lineClass: "wl-bm", mode: "show" });
+const heroShown = new Spring(0), heroScrolled = new Spring(0);
+const paintHero = () => {
+  const e = heroShown.v, l = heroScrolled.v;
+  heroFade.style.opacity = e * (1 - l);
+  heroIntro.style.transform = `translate3d(0, ${(1 - e) * ENTER_RISE_REM - l * ENTER_RISE_REM}rem, 0)`;
+  heroH1.style.transform = `translate3d(0, ${(1 - e) * ENTER_RISE_REM}rem, 0)`;
+};
+heroShown.onChange(paintHero); heroScrolled.onChange(paintHero); paintHero();
+let heroOpened = false;
+phaseListeners.push((p) => {
+  if (p !== "revealing") return;
+  heroShown.start(1, { tension: 60, friction: 22 });
+  heroOpened = true;
+  heroLetters.setShow(true);
+});
+
+const studio = caption($("cap-studio"), {
+  heading: ["One studio.", "Clean code.", "Real calls."],
+  body: ["C2 Digital Studio designs and builds websites for local businesses that don't have one yet. Every site is coded, launched and looked after by founder Nathan Carpenter."],
+  chapter: AUTUMN_CITY, fadeIn: [0.16, 0.26], fadeOut: [0.82, 0.92],
+});
+const cloudsSkyline = cloudCurtain($("clouds-skyline"), "drift");
+const SKY_TO_STREET = [0.015, 0.07], GIRL_TO_SKY = [0.9, 0.99], STREET_TO_ROOM = [0.009, 0.073], ROOM_TO_PAPER = [0.76, 0.81];
+const CLOUDS_FROM = 0.7;
+
+scrollSequence($("sc-skyline"), SEQ.skyline, {
+  onProgress(p) {
+    heroScrolled.start(Math.min(p / LEAVE_SPAN, 1));
+    heroLetters.setShow(heroOpened && p < LEAVE_SPAN * 0.2);
+    studio.setScrollProgress(p);
+    cloudsSkyline(approach(CLOUDS_FROM)(p));
+    if (p < 1) setLight(ramp(p, SKY_TO_STREET));
+  },
+});
+
+/* =======================================================================
+   B. SKY WIPE — block 3
+   ======================================================================= */
+const LEAD_FRAMES = 51;
+const leadShare = (LEAD_FRAMES - 1) / (FRAME_COUNT - 1);
+{
+  const section = $("sc-wipe");
+  leadIn(section);
+  const painter = new Painter(section.querySelector("canvas"), SEQ.student.frames.slice(0, LEAD_FRAMES), SEQ.student.portrait.slice(0, LEAD_FRAMES));
+  const clouds = cloudCurtain($("clouds-wipe"), "drift");
+  $("wipe-mark").replaceWith(chapterMark(LOOK_UP, "mk-wipe"));
+  clouds(depart(0));
+  progressTrigger(section, "top top", "bottom bottom", (p) => {
+    painter.showFrame(Math.round(clamp01(p) * (LEAD_FRAMES - 1)));
+    clouds(depart(p));
+    lightWhilePinned(p, 1);
+  });
+}
+
+/* =======================================================================
+   C. STUDENT SEQUENCE — block 4
+   ======================================================================= */
+{
+  const section = $("sc-student");
+  leadIn(section);
+  const make = caption($("cap-make"), {
+    heading: ["Websites, listings", "and Google Ads"],
+    body: ["From a one-page site to", "a full Google presence, for shops, trades and local services."],
+    chapter: LOOK_UP, fadeIn: [0.16, 0.26], fadeOut: [0.8, 0.9], narrow: true,
+  });
+  const clouds = cloudCurtain($("clouds-student"), "swell");
+  scrollSequence(section, SEQ.student, {
+    frameStart: leadShare,
+    onProgress(p) {
+      make.setScrollProgress(p);
+      clouds(approach(CLOUDS_FROM)(p));
+      lightWhilePinned(p, 1 - ramp(p, GIRL_TO_SKY));
+    },
+  });
+}
+
+/* =======================================================================
+   D. CLOUD PASS — blocks 5 and 6
+   ======================================================================= */
+{
+  const DEPART_OVER = 0.45;
+  const QUESTION = [[0.05, 0.17], [0.38, 0.52]];
+  const OUTGOING_CHAPTER = [[0.03, 0.11], [0.45, 0.55]];
+  const INCOMING_CHAPTER = [[0.53, 0.63], [0.94, 1]];
+  const SUBTITLE = [[0.56, 0.68], [0.86, 1]];
+  const within = (v, [fadeIn, fadeOut]) => ramp(v, fadeIn) * (1 - ramp(v, fadeOut));
+
+  const section = $("sc-pass");
+  leadIn(section);
+  const painter = new Painter(section.querySelector("canvas"), SEQ.window.frames.slice(0, LEAD_FRAMES), SEQ.window.portrait.slice(0, LEAD_FRAMES));
+  const clouds = cloudCurtain($("clouds-pass"), "swell");
+  clouds(depart(0, DEPART_OVER));
+  const question = writtenLines($("cp-question"), ["Can customers", "find you online?"], { lineClass: "wl-bm", mode: "scrub" });
+  const subtitle = writtenLines($("cp-sub"), ["It all starts with one search."], { mode: "scrub" });
+  const scrim = $("cp-scrim"), outWrap = $("cp-out"), inWrap = $("cp-in");
+  outWrap.appendChild(chapterMark(LOOK_UP, "mk-out"));
+  inWrap.appendChild(chapterMark(TO_DRAW, "mk-in"));
+  progressTrigger(section, "top top", "bottom bottom", (p) => {
+    painter.showFrame(Math.round(clamp01(p) * (LEAD_FRAMES - 1)));
+    clouds(depart(p, DEPART_OVER));
+    question.setScrollProgress(within(p, QUESTION));
+    subtitle.setScrollProgress(within(p, SUBTITLE));
+    scrim.style.opacity = within(p, SUBTITLE);
+    outWrap.style.opacity = within(p, OUTGOING_CHAPTER);
+    inWrap.style.opacity = within(p, INCOMING_CHAPTER);
+    lightWhilePinned(p, 0);
+  });
+}
+
+/* =======================================================================
+   E. WINDOW SEQUENCE — block 7 (process) and block 8's page (works intro)
+   ======================================================================= */
+{
+  const WINDOW_FRAME_END = 0.709, WINDOW_ZOOM = 1.15;
+  const RISE = [0.709, 0.818], COVER = [0.818, 1];
+  const section = $("sc-window");
+  leadIn(section);
+  const proc = caption($("cap-process"), {
+    heading: ["Call, mockup,", "build, launch."],
+    body: ["We start with a quick call.", "You see a free mockup first,", "then we code it and launch it."],
+    chapter: TO_DRAW, fadeIn: [0.2, 0.273], fadeOut: [0.472, 0.545],
+  });
+  const sheet = $("wi-sheet");
+  afterLoad(() => {
+    const cloud = watchImg(new Image());
+    cloud.alt = ""; cloud.loading = "eager"; cloud.decoding = "async";
+    cloud.src = `${ASSET_BASE_URL}/home/cloud.png`;
+    $("wi-cloud").appendChild(cloud);
+    const edge = $("wi-edge");
+    for (const which of ["a", "b"]) {
+      const bank = watchImg(new Image(900, 202));
+      bank.alt = ""; bank.loading = "eager"; bank.decoding = "async";
+      bank.className = `wi-bank ${which}`;
+      bank.src = `${ASSET_BASE_URL}/home/cloud-bank.png`;
+      sheet.insertBefore(bank, edge);
+    }
+    edge.classList.add("cloud-edge");
+  });
+  const worksP = new Spring(0).onChange((v) => {
+    sheet.style.transform = `translate3d(0, ${(1 - ramp(v, RISE)) * 60 - ramp(v, COVER) * 100}svh, 0)`;
+    sheet.style.opacity = v < RISE[0] ? 0 : 1;
+  });
+  scrollSequence(section, SEQ.window, {
+    frameStart: leadShare, frameEnd: WINDOW_FRAME_END, zoomToEnd: WINDOW_ZOOM,
+    onProgress(p) {
+      proc.setScrollProgress(p);
+      worksP.set(p);
+      lightWhilePinned(p, ramp(p, STREET_TO_ROOM) * (1 - ramp(p, ROOM_TO_PAPER)));
+    },
+  });
+}
+
+/* =======================================================================
+   F. WORKS SHEET — "Selected works" + film index, then the ring (block 9)
+   ======================================================================= */
+const S = (seq, i) => SEQ[seq].frames[i];
+const FILMS = [
+  { title: "Website", meta: "Starter · $500 setup · $25/mo", year: "Starter", stills: [S("skyline", 75), S("window", 75)] },
+  { title: "Google profile", meta: "Starter · Maps · Search ready", year: "Starter", stills: [S("window", 149), S("skyline", 0)] },
+  { title: "Tap to call", meta: "Starter · call · and text", year: "Starter", stills: [S("student", 0), S("skyline", 149)] },
+  { title: "Domain & hosting", meta: "Starter · always · kept online", year: "Starter", stills: [S("student", 149), S("student", 75)] },
+  { title: "Google Ads", meta: "Growth · $250/mo · 3-mo minimum", year: "Growth", stills: [S("window", 0), S("skyline", 75)] },
+  { title: "Free mockup", meta: "Free · before · you pay", year: "Free", stills: [S("window", 75), S("student", 0)] },
+];
+writtenLines($("wl-h"), ["What we", "build"], { lineClass: "blk" });
+mistedLines($("wl-list"), FILMS.map((film, i) => {
+  const a = h("a", "wl-link");
+  a.href = "#contact";
+  a.append(h("span", null, String(i + 1).padStart(2, "0")), h("span", "wl-title", film.title), h("span", null, film.year));
+  return { content: a };
+}), { as: "li" });
+$("wl-mark").replaceWith(chapterMark(THE_WORKS, "mk-works"));
+
+{
+  const CARDS_PER_RING = 12, STEP_DEG = 360 / CARDS_PER_RING, TURN = [0, 1], NAME_HOLD = 0.18, NAME_FADE = 0.45;
+  const nearStills = [...FILMS.map((f) => f.stills[0]), ...FILMS.map((f) => f.stills[1])];
+  const farStills = [...FILMS.map((f) => f.stills[1]), ...FILMS.map((f) => f.stills[0])];
+  const buildRing = (el, stills, offset, place) => stills.forEach((still, i) => {
+    const card = h("div", "card");
+    card.style.transform = place(offset + i * STEP_DEG);
+    for (const side of ["front", "back"]) {
+      const face = h("div", `face ${side}`);
+      const img = watchImg(new Image());
+      img.alt = ""; img.loading = "lazy"; img.decoding = "async"; img.crossOrigin = "anonymous";
+      img.src = still;
+      face.appendChild(img);
+      card.appendChild(face);
+    }
+    el.appendChild(card);
+  });
+  const far = $("ring-far"), near = $("ring-near");
+  buildRing(far, farStills, STEP_DEG / 2, (a) => `rotateY(${a}deg) translateZ(37.5rem) translateY(2.5625rem)`);
+  buildRing(near, nearStills, 0, (a) => `rotateY(${a}deg) translateZ(42.5rem) translateY(-2.75rem)`);
+  const turn = new Spring(0).onChange((t) => {
+    far.style.transform = `rotateY(${t * STEP_DEG}deg)`;
+    near.style.transform = `rotateY(${-t * STEP_DEG}deg)`;
+  });
+  far.style.transform = "rotateY(0deg)"; near.style.transform = "rotateY(0deg)";
+
+  const name = writtenLines($("ring-name"), [FILMS[0].title], { mode: "scrub" });
+  const metaP = $("ring-meta");
+  const metaPieces = mistedLines(metaP, [{ content: FILMS[0].meta }]);
+  const meta = new Spring(1).onChange((o) => { metaP.style.opacity = o; });
+  const num = $("ring-num"), watch = $("ring-watch");
+  let current = 0;
+  const swap = (i) => {
+    current = i;
+    const film = FILMS[i];
+    name.rebuild([film.title]);
+    // the meta line's words swap in place, under the opacity
+    film.meta.split(" ").filter(Boolean).forEach((w, k) => { if (metaPieces[k]) metaPieces[k].el.textContent = w; });
+    num.textContent = `${String(i + 1).padStart(2, "0")} / ${String(FILMS.length).padStart(2, "0")}`;
+    watch.textContent = `${film.title} — get started`;
+  };
+  progressTrigger($("sc-ring"), "top bottom", "bottom top", (p) => {
+    const position = ramp(p, TURN) * (FILMS.length - 1);
+    turn.start(position);
+    const nearest = Math.round(position);
+    const written = 1 - ramp(Math.abs(position - nearest), [NAME_HOLD, NAME_FADE]);
+    name.setScrollProgress(written);
+    meta.set(written);
+    if (nearest !== current) swap(nearest);
+    lightWhilePinned(p, 0);
+  });
+}
+
+/* =======================================================================
+   10. CONTACT — back to the sky
+   ======================================================================= */
+{
+  const bg = watchImg($("contact-bg"));
+  bg.src = SEQ.skyline.frames[0];
+  marquee($("ct-mq"), {
+    items: ["Need a website that brings in calls?", "Write to us"],
+    label: "Need a website? Write to us",
+    duration: 60000,
+    trackClass: "ct-track t-running",
+    itemClass: "mq-item ct-item",
+    separator: () => h("span", "ct-dot"),
+    writeIn: true,
+  });
+  mistedLines($("ct-mail"), [{ content: "hudsondigitalagency@gmail.com →" }]);
+  const COLUMNS = [
+    { label: "Studio", lines: [{ text: "Hudson County, New Jersey", short: "Hudson County, NJ" }, { text: "Websites for local businesses", short: "Local businesses" }] },
+    { label: "Say hello", lines: [{ text: "hudsondigitalagency@gmail.com", short: "Email us", href: "mailto:hudsondigitalagency@gmail.com" }, { text: "(609) 864-0156", href: "tel:+16098640156" }] },
+    { label: "Founder", lines: [{ text: "Nathan Carpenter" }, { text: "Stevens · Coding Dojo" }] },
+    { label: "C2", lines: [{ text: "© 2026 C2 Digital Studio", short: "© 2026 C2", shortFrom: "tablet" }, { text: "Back to top ↑", href: "#top" }] },
+  ];
+  const cols = $("ct-cols");
+  COLUMNS.forEach((column, c) => {
+    const col = h("div", "ct-col");
+    const h3 = h("h3");
+    const p = h("p");
+    col.append(h3, p);
+    cols.appendChild(col);
+    mistedLines(h3, [{ content: column.label }], { delay: c * 120 });
+    mistedLines(p, column.lines.map((line) => {
+      let content = line.text;
+      if (line.href) { content = h("a", null, line.text); content.href = line.href; }
+      else if (line.short) {
+        const sfx = line.shortFrom === "tablet" ? "t" : "m";
+        content = document.createDocumentFragment();
+        content.append(h("span", `only-long-${sfx}`, line.text), h("span", `only-short-${sfx}`, line.short));
+      }
+      return { content, className: "blk" };
+    }), { delay: c * 120 + 90 });
+  });
+  filmTicker($("ct-ticker"), ["Scene 05 — Back to the sky", "Thanks for scrolling", "Free mockup, no commitment", "hudsondigitalagency@gmail.com"]);
+}
+
+/* =======================================================================
+   HEADER — nav, scene clock, CTA, entrance spring
+   ======================================================================= */
+const NAV = [
+  [{ label: "Services", href: "#sc-ring", jp: "仕事" }, { label: "Process", href: "#sc-window", jp: "工程" }, { label: "Mockup", href: "#contact", jp: "試作" }],
+  [{ label: "About", href: "#sc-skyline", jp: "私たち" }, { label: "Plans", href: "#sc-ring", jp: "料金" }],
+  [{ label: "Say hello", href: "#contact", jp: "こんにちは" }, { label: "Call us", href: "tel:+16098640156", jp: "電話" }],
+];
+{
+  const colsEl = $("hdr-cols");
+  NAV.forEach((column) => {
+    const li = h("li", "hdr-col");
+    const ul = h("ul", "hdr-links");
+    li.appendChild(ul);
+    colsEl.appendChild(li);
+    mistedLines(ul, column.map((link) => {
+      const a = h("a", "flip");
+      a.href = link.href;
+      a.appendChild(kanjiFlip(link.label, link.jp));
+      return { content: a };
+    }), { as: "li" });
+  });
+  const cta = $("hdr-cta");
+  mistedLines(cta, [{ content: kanjiFlip("Start a project", "始めましょう") }]);
+  cta.appendChild(liveDot());
+
+  const clock = $("clock");
+  const pad = (v) => String(v).padStart(2, "0");
+  const tick = () => {
+    const d = new Date();
+    clock.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    clock.setAttribute("datetime", d.toISOString());
+    setTimeout(tick, 1000 - d.getMilliseconds());
+  };
+  setTimeout(tick, 0);
+
+  const shown = new Spring(0).onChange(() => paintHeader());
+  var paintHeader = () => {
+    hdr.style.opacity = menuOpen ? 0 : shown.v;
+    hdr.style.pointerEvents = phase === "done" && !menuOpen ? "auto" : "none";
+    hdr.classList.toggle("menu-open", menuOpen);
+  };
+  phaseListeners.push((p) => { if (p !== "loading") shown.start(1, { tension: 60, friction: 22 }); paintHeader(); });
+  paintHeader();
+  window.__paintHeader = paintHeader;
+}
+
+/* =======================================================================
+   MENU — portrait tablets and phones
+   ======================================================================= */
+{
+  const overlay = $("menu-overlay"), sheet = $("site-menu"), btn = $("menu-btn"), closeBtn = $("menu-close");
+  const GROUPS = ["Work", "Studio", "Contact"];
+  const navEl = $("menu-nav");
+  NAV.forEach((column, index) => {
+    const group = h("div", "menu-group");
+    const label = h("p", "menu-label");
+    const list = h("ul", "menu-links");
+    const count = h("p", "menu-count");
+    count.setAttribute("aria-hidden", "true");
+    group.append(label, list, count);
+    navEl.appendChild(group);
+    mistedLines(label, [{ content: GROUPS[index] }], { delay: index * 260 });
+    column.forEach((link, linkIndex) => {
+      const li = h("li");
+      const a = h("a", "hov");
+      a.href = link.href; a.tabIndex = -1; a.setAttribute("data-menu-close", "");
+      li.appendChild(a); list.appendChild(li);
+      writtenLines(a, [link.label], { delay: index * 260 + linkIndex * 120 });
+    });
+    mistedLines(count, [{ content: String(column.length).padStart(2, "0") }], { delay: index * 260 });
+  });
+  mistedLines($("menu-mail"), [{ content: "hudsondigitalagency@gmail.com" }], { delay: 700 });
+  mistedLines($("menu-socials"), [{ content: "(609) 864-0156 · Call or text" }], { delay: 700 });
+  mistedLines($("menu-cta"), [{ content: "Start a project →" }], { delay: 700 });
+
+  const reveal = new Spring(0).onChange((r) => {
+    overlay.style.visibility = r > 0.01 ? "visible" : "hidden";
+    sheet.style.opacity = r;
+    sheet.style.transform = `translate3d(0, ${(1 - r) * -1.5}rem, 0) scale(${0.98 + r * 0.02})`;
+  });
+  const tabbables = () => sheet.querySelectorAll("a, button");
+  const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
+  function setOpen(open) {
+    if (open === menuOpen) return;
+    menuOpen = open;
+    btn.setAttribute("aria-expanded", String(open));
+    sheet.setAttribute("aria-hidden", String(!open));
+    tabbables().forEach((el) => { el.tabIndex = open ? 0 : -1; });
+    reveal.start(open ? 1 : 0, { tension: 260, friction: 30 });
+    writeLight();
+    window.__paintHeader();
+    if (open) { stopScroll(); closeBtn.focus(); addEventListener("keydown", onKey); }
+    else { removeEventListener("keydown", onKey); startScroll(); btn.focus(); }
+  }
+  btn.addEventListener("click", () => setOpen(!menuOpen));
+  closeBtn.addEventListener("click", () => setOpen(false));
+  overlay.addEventListener("click", () => setOpen(false));
+  sheet.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (e.target.closest("[data-menu-close]")) setOpen(false);
+  });
+}
+
+/* =======================================================================
+   0. PRELOADER — ASCII TV → window onto the live page
+   ======================================================================= */
+{
+  const LOAD_CEILING = 0.96, MIN_LOADING_MS = 2400, HOLD_MS = 120, EXIT_MS = 1300;
+  const SCREEN_CLEAR = [0, 0.3], ASCII_OUT = [0, 0.2], NOISE_IN = [0, 0.08], NOISE_OUT = [0.08, 0.6], CHROME_OUT = [0, 0.45];
+  const NOISE_OPACITY = 0.45, PRELOAD_FRAME_COUNT = 30;
+  const hash = (row, col) => { const x = Math.sin(row * 127.1 + col * 311.7) * 43758.5453; return x - Math.floor(x); };
+  const ASCII_ART = [
+    "=+===--------:::---++*#%%%%%%@%%%###***********+=--=+++*####***++====+*%@@@@@@@@%%%%%###*++==+++++++#%@@%%%%%@%%%%%#**+=",
+    "=+===------::::::::::-=+++**##%@%%#***##***++++++===+*****++===#%%%%@@@@@@@@@@%%@@@@@%%###**+===+*#%%%@@@@@@@@@%%##**+=-",
+    "===----::::::::...:-:...:::--=+*########*+++++++++*******++==+@@@@@@@@@@@@@@%#*+++*%@@@@@@@@%*=-=+*##%@@@@@@@@@%%#***+=-",
+    "++==---+*++*%%##*#@@@%#+:.:::::-+++*##***++++=====+++++++**+*@@@@@@@@@@@@%%#*+++====*#%%%#%%@@#=-=*#%@@@@@@@@@%####***+=",
+    "===--+%@@@@@@@@@@@@@@@@@#-.....::--=+*+++++======-------#@@@@@@@@@@@@@@%%##*++====--===+==--=+++**#%@@@@@@@@%%%###%%#*+=",
+    "-=-=*%@@@@@@@@@@@%%%##*#%%%##+-----==++++++**====*+===*#@@@@@@@@@@@@@@@@@%#*++==---------::::::=+#%@@@@@@@@@%%%####*++=-",
+    "=+++*%@@@@@@@@@@@@#**++++*#@@@@@@#++=+++++===--=#%#*#@@@@@@@@@@@@@@@@@@%%##+++===----::::::::::...:-+%%@@@@%%%%#**+===-:",
+    "----+%@@@@@@@@@%%#+++++++==+*%@@@@@%*++++++++++##%%%%%%####%@@@@@@@@@%##**++====-------:::::::.......-*%%##****++==----:",
+    ":=+*%@@@@@%####*++*%@@@@@%#+=++*####%#+=+++++*###**##%@@@@@@@@@@@@@@%#**++=====---------::::::......:-***#*%%###*+=----:",
+    "*@@@@@@@%##****+**%@@@%####+=====++++++==++++++=+*%@@@@@@@@@@@@@@@@@%#*++==--------:::::::..........:=+*#%%#%%%%%#*=-::.",
+    "%@@@@%%##***+***#%@@%#*++============+##+====+*#%@@@@@@@@@@@@@@@@@@@@@@@@%*=------:::::::..........:----===--==--===-:..",
+    "%@@%%##**++++*###%@%*++====---------==+##**++%@@@@@@@@@@@@@%%%@@@@@@@@@@@@@%*=---::::::::.........::::::.........::::...",
+    "%@%##**##%%%%##****++====--------------=+*%@@@@@@@@@@@@@%%%##########%@%##%@@@*+---::..............:::..................",
+    "%@%#**#@@@@@@@%%*+=====------:::::::-=---=*@@@@@@@@@@@@%####*****+++++++++++**#@@@@%**=.................................",
+    "#%%###########%%#*==-------:::::=***%@@#+++#@@@@@@@@@%%###***+++++++========-=+%@@@@@@@*:............................-+*",
+    "*#####*++===========----:::::.-%@@@@@@@@@@@%@@@@@@@@%%###***+++++++======----=*%%%@@@@@%#*+-::.......................#@%",
+    "+****++==-----------:::::...-*%@@@@@@@@@@@@@@@@@@@@%%###*****+++++=======----=+****######%%#+-:...::.................#@%",
+    "=++++==---::::::::::::......-#%%@@@@@@@@@@@@@@@@@@@%@@@@#***+++===-----=-------====+++++%@@@@@#**%@@#+-:............-#@%",
+    "-=====--::::::::............:*##%@%%##%%%%%@@@%@@@@@@@@@@#**+===-----------------+#%@@@@@@@@@@@@@@@@@@@@+............*@%",
+    ":-----::::...................-*##*********####%@@@@@@@%#**++==-----------------=%@@@@@@@@@@@@@@@@@@@@@@%%*=+*++==----*@%",
+    "::::::::.......................=+++++++++++**#%@@@@@@@@%+====-----------:::::-#@@@@@@@@@@@@@@@@@@%%%######%%%%#%%%@%@%%#",
+    ".:.............................:=========+++*###%%#%%%%%%%%*+=-------:::::::::#@@@@@@@@@@@@@@@@@%%#****++++**#%%%%%%@@%#",
+    "......................:--:--==----------=====+++**++++**@@%#*=-----::=*#@%*+=--#@@@@@@%@@@@%%####***+++====++*#%%%@@@@@#",
+    "...................+#%@@@@@@@@@%+-----------============+++==-------+@@@@@@@@%#%@@@@@%@@@@@@@@%*++++++=======+#%@@@@@@@%",
+    "...............-*#@@@@@@@@@@@@@@@+.:::::::-------------------------=*@@@@@@@@@@@@@@@%@@@@@@@%%%*+++++=======+*%@@@@@@@@%",
+    "=*+=---.......=%@@@@@@@@@@@@@@@@%*-=++-:::::::::::::::::::::::::---=+#@%%####%@@@@@%%#***##*+++====----===+*#%%%%%%%%%%%",
+    "%@@@%@%+:....-@@@@@@@@@%%%%%%%%%%@@@@@@#-::::::::::.:::.:::::::::----=+**+++*#%@@%%%@@%*+++====----------=+***++++*###%#",
+    "%@@@@@@%=-::=%@@@@@@@@%%########%%%@@@@@%-::::::::-=-:...........::----===+==++***%@@%%*+=====-------------===--==+***#*",
+    "@@@@@@@@%@@@@@@@@@@@%%##***********##%%%*:..:=***#@@@%+............::---------====+##**++=---------::::::::::::--==+++++",
+    "%@@@@@@@@@@@@@@@@@@%###%%%*++++++++***##+==+%@@@@@@@@@@=............:::-----------====+*+---:::::::::-::::::::::-======-",
+    "%@%@@@@@@@@@@@@@@%%%@@@@@@@*+=++++++++*#%@@@@@@@@@@@@%%#-............:::---------=+=------::=++-::-*%@%%#+-::::::::----:",
+    "#%%%%%@@@@@@@@@%%%@@@@@@@@@@#+=======++*#%@@@@@@@@@@%##*#%+--==--::.::-::----------:::::::=#@@@@#*%@@@@@@%#=:.......:::.",
+    "*###%@@@@@@@@%%%#%@@@@@@@%%%%*=---=====++*#%@@@@@@@%#***%%%#*+-:......:::::::::---:::::--+@@@@@@@@@@@@@%%###+-..........",
+    "+**##%%%%%%%##**#%@@%###*****+=---------==+**######***++*####=............::::::::::::-*%@@@@@@@@@@@@@%%#*++=-..........",
+  ];
+  const intro = $("intro"), innerPaper = $("intro-inner-paper"), noise = $("intro-noise");
+  const asciiEl = $("intro-ascii"), chrome = $("intro-chrome"), counter = $("intro-counter");
+  const rows = ASCII_ART.map((line) => {
+    const span = h("span", null, " ".repeat(line.length));
+    asciiEl.appendChild(span);
+    return span;
+  });
+  const thresholds = ASCII_ART.map((line, row) => Array.from(line, (_, col) => (row / ASCII_ART.length) * 0.7 + hash(row, col) * 0.3));
+
+  // ASCII noise, cut out of the hero frame — generated after mount, sized to the viewport.
+  {
+    const GLYPHS = "%+@*#=";
+    const fontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const cols = Math.ceil(innerWidth / (fontSize * 0.6));
+    const rowsN = Math.ceil(innerHeight / fontSize);
+    noise.textContent = Array.from({ length: rowsN }, () =>
+      Array.from({ length: cols }, () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)]).join("")).join("\n");
+    noise.classList.add("ascii-noise");
+  }
+
+  const p = new Spring(0).onChange((v) => {
+    ASCII_ART.forEach((line, row) => {
+      let drawn = "";
+      for (let col = 0; col < line.length; col += 1) drawn += thresholds[row][col] <= v ? line[col] : " ";
+      rows[row].textContent = drawn;
+    });
+    counter.textContent = `${String(Math.round(v * 100)).padStart(3, "0")}%`;
+  });
+  const e = new Spring(0).onChange((v) => {
+    intro.style.setProperty("--screen-open", v);
+    intro.style.setProperty("--screen-reveal", v);
+    innerPaper.style.opacity = 1 - ramp(v, SCREEN_CLEAR);
+    noise.style.opacity = NOISE_OPACITY * ramp(v, NOISE_IN) * (1 - ramp(v, NOISE_OUT));
+    asciiEl.style.opacity = 1 - ramp(v, ASCII_OUT);
+    chrome.style.opacity = 1 - ramp(v, CHROME_OUT);
+  });
+
+  const run = async () => {
+    stopScroll();
+    window.scrollTo(0, 0);
+    // Warm what the scrub will paint: the portrait cut on a portrait phone.
+    const set = fitsPortraitFrames(innerWidth, innerHeight) ? SEQ.skyline.portrait : SEQ.skyline.frames;
+    const urls = [SEQ.skyline.frames[0], ...set.slice(0, PRELOAD_FRAME_COUNT)];
+    let loaded = 0;
+    const assets = urls.map((src) => {
+      const im = new Image();
+      im.crossOrigin = "anonymous";
+      im.onerror = () => assetFailed(src, "image failed to load");
+      im.src = src;
+      return im.decode().catch(() => {}).then(() => {
+        loaded += 1;
+        p.start((loaded / urls.length) * LOAD_CEILING, { tension: 40, friction: 26 });
+      });
+    });
+    await Promise.all([...assets, document.fonts.ready, wait(MIN_LOADING_MS)]);
+    await p.start(1, { duration: 450, easing: easings.easeOutCubic });
+    await wait(HOLD_MS);
+    setPhase("revealing");       // the hero and the header enter inside the opening window
+    await e.start(1, { duration: EXIT_MS, easing: easings.easeOutQuint });
+    startScroll();
+    setPhase("done");
+    intro.remove();
+  };
+  run();
+}
+</script>
+</body>
+</html>
+<!-- getlayers.ai build 3vv9bvjwvb1qj7uvezdwtcozq -->
+

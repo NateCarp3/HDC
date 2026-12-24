@@ -3,3 +3,4 @@ Disallow: /mockups/
 Disallow: /previous/
 Disallow: /light/
 Disallow: /techy/
+Disallow: /kumo/
