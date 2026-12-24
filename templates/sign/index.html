@@ -6,7 +6,8 @@
 <title>C2 Studio sign</title>
 <meta name="robots" content="noindex">
 <style>
-  html, body { margin: 0; padding: 0; height: 100%; background: #000418; overflow: hidden; }
+  html, body { margin: 0; padding: 0; height: 100%; background: #000; overflow: hidden; }
+  #click-hint { display: none !important; }
   canvas { display: block; width: 100%; height: 100%; }
 
   /* UI PANEL — remove this block to drop the controls */
@@ -77,9 +78,9 @@ import { CopyShader } from 'three/addons/shaders/CopyShader.js'
 ============================================================ */
 const CONFIG = {
   // the brand (every variant = a fictional identity)
-  brandPrimary:  '#151618',
+  brandPrimary:  '#dfe7ff',
   brandSecondary:'#8fb0ff',
-  brandInk:      '#151618',
+  brandInk:      '#3a4a7a',
   brandMark:     3,           // 0 bitten disc, 1 linked squares, 2 ringed triangle, 3 stepped bars, 4 asterisk
   brandWeight:   600,
   // the sign: channel letters (the brand's mark + BRAND) on standoffs. brandPrimary = the faces, brandInk = the returns,
@@ -129,39 +130,39 @@ const CONFIG = {
   rimTint:       '#7a7064',
   keyAz:         -52,
   keyElev:       46,
-  keyPower:      2.0,
+  keyPower:      3.2,
   shadowDensity: 1,
   floorShadow:   0.9,
   contact:       0.5,
   shadowTint:    '#070504',
   rimPower:      0.12,
-  ambient:       0.05,
+  ambient:       0.9,
   studioStrips:  1.0,
   // the studio
-  bgColor:       '#000418',
-  bgEdge:        '#000830',
+  bgColor:       '#000000',
+  bgEdge:        '#000000',
   // opening
   intro:         0,
   introTime:     3.0,
   // camera
   camDist:       0.5,
-  camAz:         -24,
-  camElev:       6,
+  camAz:         0,
+  camElev:       2,
   lookY:         0.0,
   fov:           30,
-  fitHeight:     1.3,
-  fitHeightP:    4.4,
-  ctrX:          -0.037,
-  ctrY:          -0.024,
-  ctrXp:         -0.009,
-  ctrYp:         -0.004,
-  turnAz:        5,
+  fitHeight:     2.9,
+  fitHeightP:    8.2,
+  ctrX:          0,
+  ctrY:          0.21,
+  ctrXp:         0,
+  ctrYp:         0.3,
+  turnAz:        3,
   turnEl:        2.5,
   turnRate:      2.6,
   parallax:      1.0,
-  exposure:      1.0,
-  vignette:      0.2,
-  glow:          0.45,
+  exposure:      1.7,
+  vignette:      0,
+  glow:          0.9,
   glowRadius:    0.5,
   glowThreshold: 1.1,
   bloomStrength: 0.0,
@@ -1004,7 +1005,7 @@ class ShopSign {
               totalEmissiveRadiance += uHaloCol * I * sh * diffuseColor.rgb; } }`)
       if (sh.fragmentShader.indexOf('diffuseColor.rgb *= ssAlb') < 0 || sh.fragmentShader.indexOf('ssNw = normalize') < 0 || sh.fragmentShader.indexOf('ssHalo(vSsW.xy, lev)') < 0) console.warn('shop-sign: wall not patched') }
     wm.customProgramCacheKey = () => 'ssWall1'
-    this.wall = new THREE.Mesh(new THREE.PlaneGeometry(14, 9), wm); this.wall.position.set(0, 0.6, 0); this.wall.receiveShadow = true; this.scene.add(this.wall)
+    this.wall = new THREE.Mesh(new THREE.PlaneGeometry(14, 9), wm); this.wall.position.set(0, 0.6, 0); this.wall.receiveShadow = true; this.wall.visible = false; this.scene.add(this.wall)
   }
   applyWall() {
     const C = CONFIG, B = this.bake, kind = Math.max(0, Math.min(3, Math.round(C.setKind)))
@@ -1067,7 +1068,7 @@ class ShopSign {
   /* ---------- the lockup: trace the glyphs, build the letters, the standoffs and the halo mask ---------- */
   buildSign() {
     const C = CONFIG, F = 400, pad = 40, wt = Math.round(C.brandWeight), font = `${wt} ${F}px "Helvetica Neue", Helvetica, Arial, sans-serif`
-    const word = BK_WORDS[0], glyphs = []
+    const word = BK_WORDS[0], glyphs = []; let gapMid = 0; const GAP_K = 3.6
     const mk = (w, h, draw) => { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); const x = c.getContext('2d'); x.fillStyle = '#fff'; draw(x); return c }
     const base = pad + F * 0.8, H = F + 2 * pad
     // measure the cap height from the traced B
@@ -1076,13 +1077,13 @@ class ShopSign {
     const s = C.capHeight / capPx, cy = base - capPx / 2
     let xc = 0
     { const mw = meas.measureText('C2').width, c = mk(mw + 2 * pad, H, x => { x.font = font; x.textBaseline = 'alphabetic'; x.fillText('C2', pad, base) })
-      glyphs.push({ loops: ssTrace(c).map(L => L.map(p => [p[0] - pad, p[1]])), x0: 0 }); xc = mw + capPx * 0.62 }
+      glyphs.push({ loops: ssTrace(c).map(L => L.map(p => [p[0] - pad, p[1]])), x0: 0 }); xc = mw + capPx * GAP_K; gapMid = mw + capPx * GAP_K / 2 }
     for (const ch of word) { const adv = meas.measureText(ch).width, c = mk(adv + 2 * pad, H, x => { x.font = font; x.textBaseline = 'alphabetic'; x.fillText(ch, pad, base) })
       glyphs.push({ loops: ssTrace(c).map(L => L.map(p => [p[0] - pad + xc, p[1]])) }); xc += adv + F * C.tracking }
     // to metres (y up), centred on the lockup's ink box
     let X0 = 1e9, X1 = -1e9, Y0 = 1e9, Y1 = -1e9
     for (const g of glyphs) for (const L of g.loops) for (const p of L) { X0 = Math.min(X0, p[0]); X1 = Math.max(X1, p[0]); Y0 = Math.min(Y0, p[1]); Y1 = Math.max(Y1, p[1]) }
-    const ox = (X0 + X1) / 2, oy = (Y0 + Y1) / 2
+    const ox = gapMid, oy = (Y0 + Y1) / 2
     for (const g of glyphs) { g.L = g.loops.map(L => L.map(p => [(p[0] - ox) * s, -(p[1] - oy) * s])); g.shapes = ssShapes(g.L)
       let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (const L of g.L) for (const p of L) { a = Math.min(a, p[0]); b = Math.max(b, p[0]); c = Math.min(c, p[1]); d = Math.max(d, p[1]) } g.box = [a, b, c, d] }
     this.box = [(X0 - ox) * s, (X1 - ox) * s, -(Y1 - oy) * s, -(Y0 - oy) * s]

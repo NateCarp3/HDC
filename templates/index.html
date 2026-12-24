@@ -175,12 +175,10 @@ html { font-size: 16px; }
   .navlink:hover, #mobile-menu li a:hover { color: rgba(255, 255, 255, 0.75); }
   .cta-touch:hover { background: rgba(255, 255, 255, 0.88); }
 }
-.sign-panel { position: fixed; left: 32px; right: 32px; top: 36.1vw; bottom: 24px; z-index: 5; border-radius: 14px; overflow: hidden;
-  border: 1px solid var(--hero-divider); box-shadow: 0 30px 90px rgba(0, 0, 30, .55); opacity: 0; animation: signIn 1.4s cubic-bezier(.16,1,.3,1) 1.1s forwards; }
-.sign-panel iframe { display: block; width: 100%; height: 100%; border: 0; }
-@keyframes signIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@media (max-width: 1023px) { .sign-panel { left: 16px; right: 16px; top: auto; bottom: 20px; height: calc(34vh - 36px); } }
-@media (prefers-reduced-motion: reduce) { .sign-panel { animation: none; opacity: 1; } }
+.sign-panel { position: fixed; inset: 0; z-index: 4; pointer-events: none; mix-blend-mode: screen; }
+.sign-panel iframe { display: block; width: 100%; height: 100%; border: 0; background: #000; opacity: 0; animation: signIn 1.6s cubic-bezier(.16,1,.3,1) 1.1s forwards; }
+@keyframes signIn { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sign-panel iframe { animation: none; opacity: 1; } }
 
 /* ── C2: the page under the hero (scrolls up over the fixed scene) ───────── */
 html, body { height: auto; }
@@ -295,7 +293,7 @@ body { overflow-x: hidden; overflow-y: auto; }
   <div class="scrim" aria-hidden="true"></div>
 
   <!-- ═══ 3. wordmark ════════════════════════════════════════════════════ -->
-  <div class="sign-panel"><iframe src="sign/" title="C2 Studio sign, lit at night" loading="eager"></iframe></div>
+  <div class="sign-panel"><iframe src="sign/" title="C2 Studio" loading="eager" tabindex="-1" aria-hidden="true"></iframe></div>
 
   <!-- ═══ 4. content overlay ═════════════════════════════════════════════ -->
   <div class="overlay">
