@@ -570,7 +570,7 @@ html[data-preload] [data-preloader] { display: block; }
       <div class="backdrop-light"></div>
       <!-- one dot field per breakpoint, as art direction: a phone fetches only its own -->
       <picture>
-        <source media="(max-width: 900px)" srcset="img/relay/backdrop/backdrop-dot-field-768.svg">
+        <source media="(max-width: 900px)" srcset="../img/relay/backdrop/backdrop-dot-field-768.svg">
         <img class="backdrop-dots" src="../img/relay/backdrop/backdrop-dot-field.svg" alt="" width="1440" height="1060" loading="eager" fetchpriority="high" decoding="sync">
       </picture>
       <img class="backdrop-specks" src="../img/relay/backdrop/backdrop-specks-and-marks.svg" alt="" width="1440" height="1180" fetchpriority="high" decoding="sync">
@@ -1249,8 +1249,8 @@ html[data-preload] [data-preloader] { display: block; }
 
   /* LogoOpen: the iris through 05 Statement, scrubbed by scroll */
   var PIN = 240, OPEN = 300, CLOSE = 320, CLOSE_LEAD = 0, POP = 60, FLIGHT = 300
-  var GLYPH_URL = "img/relay/statement/statement-mark-glyph.svg"
-  var RUNTIME_URL = "img/relay/scale/scale-runtime.svg"
+  var GLYPH_URL = "../img/relay/statement/statement-mark-glyph.svg"
+  var RUNTIME_URL = "../img/relay/scale/scale-runtime.svg"
   var glyphImg = function () {
     var img = document.createElement("img")
     img.src = GLYPH_URL; img.alt = ""; img.width = 34; img.height = 37; img.className = "logo-open-glyph"
@@ -7991,18 +7991,18 @@ const banner = (msg) => {
   b.textContent = msg
   document.body.appendChild(b)
 }
-const ASSET_BASE = "img/relay"
+const ASSET_BASE = "../img/relay"
 /* D-021: a runtime asset that fails to load must say so visibly */
 window.addEventListener("error", (e) => {
   const t = e.target
-  if (t && t.tagName === "IMG" && t.src && t.src.indexOf("img/relay") >= 0) {
+  if (t && t.tagName === "IMG" && t.src && t.src.indexOf("../img/relay") >= 0) {
     if (window.console) console.error("[relay] asset failed", t.src)
     banner("Page assets failed to load — " + t.src + ". If this template is not published yet: node tools/sync-r2.mjs assets assets/relay-4ee0729d77")
   }
 }, true)
 /* an image that failed before this module ran (modules are deferred) */
 Array.prototype.forEach.call(document.images, (img) => {
-  if (img.complete && img.naturalWidth === 0 && img.currentSrc && img.currentSrc.indexOf("img/relay") >= 0 && img.loading !== "lazy") {
+  if (img.complete && img.naturalWidth === 0 && img.currentSrc && img.currentSrc.indexOf("../img/relay") >= 0 && img.loading !== "lazy") {
     if (window.console) console.error("[relay] asset failed", img.currentSrc)
     banner("Page assets failed to load — " + img.currentSrc + ". If this template is not published yet: node tools/sync-r2.mjs assets assets/relay-4ee0729d77")
   }
