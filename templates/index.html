@@ -179,7 +179,7 @@ html { font-size: 16px; }
 .sign-panel iframe { display: block; width: 100%; height: 100%; border: 0; background: #000; opacity: 0; animation: signIn 1.6s cubic-bezier(.16,1,.3,1) 1.1s forwards; }
 @keyframes signIn { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .sign-panel iframe { animation: none; opacity: 1; } }
-.desk .divider { top: 560px; } .desk .lead-p { top: 588px; } .desk .sub { top: 596px; } .desk .cta-audit { top: 704px; }
+.desk .divider { top: auto; bottom: 236px; } .desk .lead-p { top: auto; bottom: 52px; } .desk .sub { top: auto; bottom: 140px; } .desk .cta-audit { top: auto; bottom: 56px; }
 .mob-copy { padding-bottom: max(2rem, env(safe-area-inset-bottom)); }
 
 /* ── C2: the page under the hero (scrolls up over the fixed scene) ───────── */
@@ -605,7 +605,7 @@ body { overflow-x: hidden; overflow-y: auto; }
 
   // ── desktop stage scale (window width, 300ms-debounced like the project) ─
   var stage = $("#stage");
-  function scaleStage() { stage.style.transform = "scale(" + window.innerWidth / 1440 + ")"; }
+  function scaleStage() { stage.style.transform = "scale(" + window.innerWidth / 1440 + ")"; stage.style.height = (window.innerHeight * 1440 / window.innerWidth) + "px"; }
   scaleStage();
   var rz = 0;
   window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(scaleStage, 300); }, { passive: true });
