@@ -313,6 +313,17 @@ body { overflow-x: hidden; overflow-y: auto; }
 @keyframes homePulse { 50% { box-shadow: 0 0 0 1px rgba(140, 215, 255, .7), 0 0 20px rgba(90, 200, 255, .7), 0 0 44px rgba(70, 120, 255, .45), inset 0 0 14px rgba(120, 210, 255, .22); } }
 @keyframes homeSweep { to { background-position: -220% 0; } }
 @media (prefers-reduced-motion: reduce) { .home-btn, .home-btn::before { animation: none; } }
+html body .cta-touch, html body .c2 .btn, html body .c2 .btn.blue, html body .c2 .btn.ghost, html body .c2 .plan.hi .btn {
+  position: relative; border-radius: 999px; border: 0; color: #eaf6ff; background: rgba(6, 14, 48, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  text-shadow: 0 0 10px rgba(110, 210, 255, .85); letter-spacing: .02em;
+  box-shadow: 0 0 0 1px rgba(120, 200, 255, .55), 0 0 14px rgba(80, 190, 255, .55), 0 0 34px rgba(60, 110, 255, .35), inset 0 0 12px rgba(110, 200, 255, .18);
+  animation: homePulse 3.2s ease-in-out infinite; transition: box-shadow .2s ease, transform .2s ease; }
+html body .cta-touch::before, html body .c2 .btn::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(110deg, #5fd4ff, #3b6bff 40%, #ff7fb4 70%, #5fd4ff); background-size: 220% 100%; animation: homeSweep 4s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+html body .cta-touch:hover, html body .c2 .btn:hover, html body .c2 .btn.blue:hover { background: rgba(10, 22, 70, .65); transform: translateY(-1px);
+  box-shadow: 0 0 0 1px rgba(150, 220, 255, .8), 0 0 20px rgba(90, 200, 255, .8), 0 0 48px rgba(70, 120, 255, .5), inset 0 0 14px rgba(120, 210, 255, .25); }
+@media (prefers-reduced-motion: reduce) { html body .cta-touch, html body .c2 .btn, html body .cta-touch::before, html body .c2 .btn::before { animation: none; } }
 </style>
 </head>
 <body>
