@@ -430,6 +430,9 @@ html body .c2 h2 .ttl { display: block; }
   html body .title-bubble { background: rgba(4, 12, 46, .45) !important; }
 }
 @media (hover: none) and (pointer: coarse) { html body .overlay { bottom: auto; height: 100vh; height: 100svh; } html body .title-bubble { transition: none; } }
+@media (hover: none) and (pointer: coarse) {
+  html body .sign-panel, html body .tb-lock { position: absolute; top: 0; left: 0; right: 0; bottom: auto; height: 100vh; height: 100lvh; transform: none !important; }
+}
 </style>
 </head>
 <body>
@@ -442,7 +445,7 @@ html body .c2 h2 .ttl { display: block; }
   <div class="scrim" aria-hidden="true"></div>
 
   <!-- ═══ 3. wordmark ════════════════════════════════════════════════════ -->
-  <div class="c2-backfill" aria-hidden="true"></div><div class="tb-lock"><div class="title-bubble" aria-hidden="true"></div></div><div class="sign-panel"><iframe src="sign/" title="C2 Studio" loading="eager" tabindex="-1" aria-hidden="true"></iframe></div>
+  
 
   <!-- ═══ 4. content overlay ═════════════════════════════════════════════ -->
   <div class="overlay">
@@ -502,6 +505,7 @@ html body .c2 h2 .ttl { display: block; }
     </div>
   </div>
 </main>
+<div class="c2-backfill" aria-hidden="true"></div><div class="tb-lock"><div class="title-bubble" aria-hidden="true"></div></div><div class="sign-panel"><iframe src="sign/" title="C2 Studio" loading="eager" tabindex="-1" aria-hidden="true"></iframe></div>
 
 <!-- ═══ C2: the page under the hero ════════════════════════════════════════ -->
 <div class="hero-space" aria-hidden="true"></div>
