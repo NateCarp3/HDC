@@ -368,6 +368,8 @@ html body .c2 .eyebrow b, html body .c2 summary::after { color: #7fd8ff; }
 html body .c2 *, html body .c2 h2 { text-shadow: 0 0 4px rgba(170, 225, 255, .55), 0 0 14px rgba(90, 170, 255, .45), 0 0 30px rgba(70, 110, 255, .3); }
 html body .c2 .cell p, html body .c2 .intro, html body .c2 details p, html body .c2 .fine, html body .c2 footer, html body .c2 .shot span, html body .c2 .about .creds span { color: rgba(234, 246, 255, .8); }
 @media (prefers-reduced-motion: reduce) { html body .c2 .eyebrow, html body .c2 h2, html body .c2 .intro, html body .c2 .fine, html body .c2 .big, html body .c2 .cell, html body .c2 .plan, html body .c2 .shot, html body .c2 .about .creds div, html body .c2 details, html body .c2 footer .wrap span, html body .c2 .eyebrow::before, html body .c2 h2::before, html body .c2 .intro::before, html body .c2 .fine::before, html body .c2 .big::before, html body .c2 .cell::before, html body .c2 .plan::before, html body .c2 .shot::before, html body .c2 .about .creds div::before, html body .c2 details::before, html body .c2 footer .wrap span::before { animation: none; } }
+html body .lead-p { background: none !important; -webkit-text-fill-color: #ffffff; color: #ffffff !important; mix-blend-mode: normal; }
+html body .overlay, html body .overlay *, html body .c2, html body .c2 *, html body #mobile-menu, html body #mobile-menu * { color: #ffffff !important; -webkit-text-fill-color: #ffffff; text-shadow: 0 0 4px rgba(170, 225, 255, .95), 0 0 14px rgba(90, 170, 255, .8), 0 0 34px rgba(70, 110, 255, .55) !important; }
 </style>
 </head>
 <body>
@@ -659,8 +661,8 @@ html body .c2 .cell p, html body .c2 .intro, html body .c2 details p, html body 
 
   // desktop
   entrance($("#d-lead"),
-    { opacity: 0, filter: "blur(8px) drop-shadow(0 0 0px rgba(150, 215, 255, 0)) drop-shadow(0 0 0px rgba(90, 170, 255, 0)) drop-shadow(0 0 0px rgba(70, 110, 255, 0))", y: "10px", clipPath: "inset(-30% -10% 100% -10%)" },
-    { opacity: 1, filter: "blur(0px) drop-shadow(0 0 4px rgba(170, 225, 255, .95)) drop-shadow(0 0 14px rgba(90, 170, 255, .8)) drop-shadow(0 0 34px rgba(70, 110, 255, .55))", y: "0px", clipPath: "inset(-30% -10% -30% -10%)" }, 300, 1100);
+    { opacity: 0, filter: "blur(8px)", y: "10px", clipPath: "inset(-30% -10% 100% -10%)" },
+    { opacity: 1, filter: "blur(0px)", y: "0px", clipPath: "inset(-30% -10% -30% -10%)" }, 300, 1100);
   entrance($("#d-div"), { scaleX: 0 }, { scaleX: 1 }, 620, 900);
   entrance($("#d-sub"),
     { opacity: 0, filter: "blur(6px)", clipPath: "inset(0 100% 0 -4%)" },
@@ -668,7 +670,7 @@ html body .c2 .cell p, html body .c2 .intro, html body .c2 details p, html body 
   entrance($("#d-cta"), { opacity: 0, y: "16px", scale: 0.985 }, { opacity: 1, y: "0px", scale: 1 }, 920, 800);
 
   // mobile
-  entrance($("#m-lead"), { opacity: 0, filter: "blur(8px) drop-shadow(0 0 0px rgba(150, 215, 255, 0)) drop-shadow(0 0 0px rgba(90, 170, 255, 0)) drop-shadow(0 0 0px rgba(70, 110, 255, 0))", y: "10px" }, { opacity: 1, filter: "blur(0px) drop-shadow(0 0 4px rgba(170, 225, 255, .95)) drop-shadow(0 0 14px rgba(90, 170, 255, .8)) drop-shadow(0 0 34px rgba(70, 110, 255, .55))", y: "0px" }, 300, 1100);
+  entrance($("#m-lead"), { opacity: 0, filter: "blur(8px)", y: "10px" }, { opacity: 1, filter: "blur(0px)", y: "0px" }, 300, 1100);
   entrance($("#m-div"), { scaleX: 0 }, { scaleX: 1 }, 620, 900);
   entrance($("#m-sub"), { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)" }, 780, 1000);
   entrance($("#m-cta"), { opacity: 0, y: "16px", scale: 0.985 }, { opacity: 1, y: "0px", scale: 1 }, 920, 800);
