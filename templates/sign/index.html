@@ -55,6 +55,7 @@
 </div>
 <!-- END UI PANEL -->
 
+<script>window.__c2ph = () => window.innerWidth < 600 || (window.innerWidth < 1024 && window.innerWidth < window.innerHeight)</script>
 <script type="module">
 import * as THREE from 'three'
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'
@@ -741,7 +742,7 @@ function bkCameraFrame(S, pointer, dt, t) {
   return { tx, ty, ip }
 }
 function bkFinish(glow, t) {
-  const phG = window.innerWidth < 1024; glow.strength = CONFIG.glow * (phG ? 0.4 : 1); glow.radius = CONFIG.glowRadius * (phG ? 0.6 : 1); glow.threshold = CONFIG.glowThreshold; glow.enabled = CONFIG.glow > 0
+  const phG = window.__c2ph(); glow.strength = CONFIG.glow * (phG ? 0.4 : 1); glow.radius = CONFIG.glowRadius * (phG ? 0.6 : 1); glow.threshold = CONFIG.glowThreshold; glow.enabled = CONFIG.glow > 0
   finalPass.uniforms.uExposure.value = CONFIG.exposure; finalPass.uniforms.uVignette.value = CONFIG.vignette
   const b = new THREE.Color(CONFIG.bgColor); finalPass.uniforms.uFadeCol.value.set(b.r, b.g, b.b)
 }
@@ -1082,7 +1083,7 @@ class ShopSign {
   /* ---------- the lockup: trace the glyphs, build the letters, the standoffs and the halo mask ---------- */
   buildSign() {
     const C = CONFIG, F = 400, pad = 40, wt = Math.round(C.brandWeight), font = `${wt} ${F}px C2Sign, "Helvetica Neue", Helvetica, Arial, sans-serif`
-    const word = BK_WORDS[0], glyphs = []; let gapMid = 0; const GAP_K = (window.innerWidth < 1024 ? 0.9 : 2.0)
+    const word = BK_WORDS[0], glyphs = []; let gapMid = 0; const GAP_K = (window.__c2ph() ? 0.9 : 2.0)
     const mk = (w, h, draw) => { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); const x = c.getContext('2d'); x.fillStyle = '#fff'; draw(x); return c }
     const base = pad + F * 0.8, H = F + 2 * pad
     // measure the cap height from the traced B
@@ -1240,6 +1241,8 @@ class ShopSign {
 
 // the letters are traced from the site's own font (Onest), the same on every computer
 try { const ff = new FontFace('C2Sign', 'url(../fonts/onest.woff2)', { weight: '100 900' }); await ff.load(); document.fonts.add(ff) } catch (e) {}
+// rebuild the letters if the page crosses the phone/desktop width (zoom or rotate), since their spacing depends on it
+{ const ph0 = window.__c2ph(); window.addEventListener('resize', () => { if ((window.__c2ph()) !== ph0) location.reload() }) }
 const sceneObj = new ShopSign(scene)
 window.__scene = sceneObj
 // Perf skips (exact): the final-pass source above stays in its ORIGINAL text on purpose - specs hook it with string
