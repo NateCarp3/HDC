@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script>window.__vpW = function () { return document.documentElement.clientWidth || window.innerWidth; }; window.__vpH = function () { return document.documentElement.clientHeight || window.innerHeight; };</script>
+<script>window.__c2touch = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches; window.__vpW = function () { return document.documentElement.clientWidth || window.innerWidth; }; window.__vpH = function () { return document.documentElement.clientHeight || window.innerHeight; };</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>C2 Digital Studio — Websites for local businesses</title>
@@ -434,6 +434,14 @@ html body .c2 h2 .ttl { display: block; }
   html body .sign-panel, html body .tb-lock { position: absolute; top: 0; left: 0; right: 0; bottom: auto; height: 100vh; height: 100lvh; transform: none !important; }
 }
 @media (hover: none) and (pointer: coarse) { html body * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } }
+@media (hover: none) and (pointer: coarse) {
+  html body #hero { position: absolute; top: 0; left: 0; right: 0; bottom: auto; height: 100vh; height: 100lvh; }
+  html body .c2-backfill { display: none; }
+  html body .c2 section { background: linear-gradient(rgba(0, 4, 24, .5), rgba(0, 4, 24, .5)), url(img/hero-scene-m.jpg) center / cover no-repeat, #010b3a; }
+  html body #hero { -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%); mask-image: linear-gradient(to bottom, #000 70%, transparent 100%); }
+  html body .c2 section:first-of-type { background: linear-gradient(to bottom, #010b3a 0, rgba(1, 11, 58, .5) 260px, rgba(0, 4, 24, .5) 100%), url(img/hero-scene-m.jpg) center / cover no-repeat, #010b3a; }
+  html body .c2 footer { background: #010a32; }
+}
 </style>
 </head>
 <body>
@@ -1154,6 +1162,7 @@ const render = () => {
   uniforms.uMouse.value.lerp(mouseTarget, 0.3); // eases every display tick
   const now = performance.now();
   if (now - lastFrame < minFrameMs) return;
+  if (window.__c2hid && window.__c2touch) return;
   lastFrame = now;
   uniforms.iTime.value = now / 1000;
   const elapsed = now - appearStart;
