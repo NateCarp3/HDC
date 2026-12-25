@@ -55,7 +55,7 @@ canvas { display: block; vertical-align: middle; }
 :root {
   --brand: #0039ff;
   --hero-ink: #ffffff;
-  --hero-bg: #000000;
+  --hero-bg: #010b3a;
   --hero-scrim-deep: #000830;
   --hero-divider: rgba(255, 255, 255, 0.2);
   --hero-wordmark-hi: #ffffff;
@@ -67,7 +67,7 @@ canvas { display: block; vertical-align: middle; }
   --font-sans: "Onest", ui-sans-serif, system-ui, sans-serif;
 }
 html, body { height: 100%; }
-body { background: #000; color: #171717; overflow: hidden; }
+body { background: #010b3a; color: #171717; overflow: hidden; }
 
 /* ── adaptive grid: root font-size follows the viewport ─────────────────── */
 html { font-size: 16px; }
@@ -419,6 +419,11 @@ html body .c2 h2 .ttl, html body .c2 h2 .ttl * { color: transparent !important; 
 @keyframes ttlFlow { to { background-position: 160px 0; } }
 @media (max-width: 1023px) and (max-aspect-ratio: 999/1000), (max-width: 599px) { html body .c2 h2 .ttl { filter: drop-shadow(0 0 2px rgba(190, 215, 255, .8)) drop-shadow(0 0 8px rgba(110, 140, 255, .45)); } }
 @media (prefers-reduced-motion: reduce) { html body .c2 h2 .ttl { animation: none; } }
+html { background: #010b3a; }
+.c2-backfill { position: fixed; left: 0; right: 0; top: -60vh; bottom: -60vh; z-index: -1; pointer-events: none; background: radial-gradient(60% 40% at 50% 50%, #05165a, #010b3a 70%, #000831); }
+/* section titles centred in their bubbles */
+html body .c2 h2 { display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px 34px; line-height: 1.12; }
+html body .c2 h2 .ttl { display: block; }
 </style>
 </head>
 <body>
@@ -431,7 +436,7 @@ html body .c2 h2 .ttl, html body .c2 h2 .ttl * { color: transparent !important; 
   <div class="scrim" aria-hidden="true"></div>
 
   <!-- ═══ 3. wordmark ════════════════════════════════════════════════════ -->
-  <div class="tb-lock"><div class="title-bubble" aria-hidden="true"></div></div><div class="sign-panel"><iframe src="sign/" title="C2 Studio" loading="eager" tabindex="-1" aria-hidden="true"></iframe></div>
+  <div class="c2-backfill" aria-hidden="true"></div><div class="tb-lock"><div class="title-bubble" aria-hidden="true"></div></div><div class="sign-panel"><iframe src="sign/" title="C2 Studio" loading="eager" tabindex="-1" aria-hidden="true"></iframe></div>
 
   <!-- ═══ 4. content overlay ═════════════════════════════════════════════ -->
   <div class="overlay">
