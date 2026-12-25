@@ -431,7 +431,10 @@ html body .c2 h2 .ttl { display: block; }
 }
 @media (hover: none) and (pointer: coarse) { html body .overlay { bottom: auto; height: 100vh; height: 100svh; } html body .title-bubble { transition: none; } }
 @media (hover: none) and (pointer: coarse) { html body * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } }
-@media (hover: none) and (pointer: coarse) { html { height: 100%; overflow: hidden; } body { height: 100%; overflow-y: auto; overscroll-behavior-y: none; } }
+@media (hover: none) and (pointer: coarse) { html { height: 100%; overflow: hidden; } body { height: 100%; overflow-y: auto; overscroll-behavior-y: none; -webkit-overflow-scrolling: touch; }
+  /* swipes must land on the scrolling page, not on the pinned first-page layers: only real buttons and links catch touches */
+  html body #hero, html body #hero *, html body .overlay, html body .tb-lock, html body .tb-lock *, html body .sign-panel, html body .c2-backfill { pointer-events: none !important; }
+  html body .tb-lock a, html body .tb-lock button, html body .overlay a, html body .overlay button { pointer-events: auto !important; } }
 </style>
 </head>
 <body>
