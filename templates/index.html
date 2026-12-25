@@ -403,9 +403,9 @@ html body .title-bubble { animation: bubIn 1.6s cubic-bezier(.16,1,.3,1) 1.1s fo
 html body .c2 .eyebrow::before, html body .c2 h2::before, html body .c2 .intro::before, html body .c2 .fine::before, html body .c2 .big::before, html body .c2 .cell::before, html body .c2 .plan::before, html body .c2 .shot::before, html body .c2 .about .creds div::before, html body .c2 details::before, html body .c2 footer .wrap span::before, html body .title-bubble::before { opacity: .55; }
 html body .c2 .plan.hi { background: rgba(30, 70, 255, .2) !important; }
 html body .c2 .cell .tag.blue { background: rgba(30, 70, 255, .55); }
-/* phones: the page scrolls inside the body, not the window, so the browser's toolbars stay put and never resize or push the background */
-@media (hover: none) and (pointer: coarse) { html { height: 100%; overflow: hidden; } body { height: 100%; overflow-y: auto; overscroll-behavior-y: none; -webkit-overflow-scrolling: touch; } }
-.tb-lock { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+#hero, .sign-panel, .tb-lock { bottom: auto; height: 100vh; height: 100lvh; }
+.tb-lock { position: fixed; left: 0; right: 0; top: 0; z-index: 3; pointer-events: none; }
+#hero > .scrim { bottom: auto; top: 47vh; top: 47lvh; height: 53vh; height: 53lvh; }
 html, body { overscroll-behavior-y: none; }
 #hero canvas { width: 100%; height: 100%; }
 </style>
@@ -1082,7 +1082,7 @@ scene.add(new THREE.Mesh(new THREE.PlaneGeometry(4, 4), material));
 // Cursor steers the bundle (lean x + waist height y), eased; uv-space.
 const mouseTarget = new THREE.Vector2(0, 0);
 const c2probe = document.createElement("div"); c2probe.style.cssText = "position:fixed;left:0;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none"; document.body.appendChild(c2probe);
-const c2H = () => window.innerHeight;
+const c2H = () => c2probe.getBoundingClientRect().height || window.innerHeight;
 window.addEventListener("pointermove", (e) => {
   if (e.pointerType && e.pointerType !== "mouse") return;
   mouseTarget.set(
