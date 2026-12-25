@@ -433,6 +433,7 @@ html body .c2 h2 .ttl { display: block; }
 @media (hover: none) and (pointer: coarse) {
   html body .sign-panel, html body .tb-lock { position: absolute; top: 0; left: 0; right: 0; bottom: auto; height: 100vh; height: 100lvh; transform: none !important; }
 }
+@media (hover: none) and (pointer: coarse) { html body * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } }
 </style>
 </head>
 <body>
@@ -1122,7 +1123,7 @@ const resize = () => {
   const w = __vpW();
   const h = c2H();
   if (resize._w === w && resize._h === h) return; resize._w = w; resize._h = h;
-  const dpr = Math.min(window.devicePixelRatio, 1.5); // cap — heavy fullscreen shader
+  const dpr = Math.min(window.devicePixelRatio, window.matchMedia("(hover: none) and (pointer: coarse)").matches ? 1 : 1.5); // cap — heavy fullscreen shader
   renderer.setPixelRatio(dpr);
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
@@ -1169,6 +1170,7 @@ render();
   if (!touch) [sp, tl, ov].forEach(function (el) { if (el) el.style.willChange = "transform, opacity"; });
   var target = function () { var y = document.body.scrollTop || window.scrollY; return Math.min(1, Math.max(0, y / (__vpH() * (touch ? 0.45 : 0.8)))); };
   var apply = function (p) { var e = p * p * (3 - 2 * p), k = 1 - e;
+    var hid = k < 0.01; if (hid !== window.__c2hid) { window.__c2hid = hid; try { var fr = document.querySelector(".sign-panel iframe"); fr && fr.contentWindow.postMessage({ c2pause: hid }, "*"); } catch (x) {} }
     [ov, sp, tb, document.querySelector(".mob")].forEach(function (el) { if (el) { el.style.opacity = k.toFixed(3); el.style.visibility = k < 0.01 ? "hidden" : ""; } });
     if (touch) return; // phones: a clean fade only. Moving the glass bubbles makes iPhones draw the text and its bubble out of step
     var sc = "scale(" + (1 + e * 0.35).toFixed(4) + ")";

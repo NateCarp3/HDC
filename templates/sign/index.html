@@ -1272,7 +1272,7 @@ function applyConfig() {
 
 /* ---------- RESIZE ---------- */
 function resize() {
-  const w = window.innerWidth, h = window.innerHeight, dpr = Math.min(window.devicePixelRatio, 1.5)
+  const w = window.innerWidth, h = window.innerHeight, dpr = Math.min(window.devicePixelRatio, window.__c2ph() ? 1.25 : 1.5)
   renderer.setPixelRatio(dpr); renderer.setSize(w, h, false)
   camera.aspect = w / h; camera.updateProjectionMatrix()
   for (const c of [torusComposer, bloomComposer, finalComposer]) { c.setPixelRatio(dpr); c.setSize(w, h) }
@@ -1301,8 +1301,10 @@ function runLayerComposer(c, copy) {
 }
 let layerCheckAt = -1e9, useTorus = false, useBloom = false
 function layerInUse(layer) { const bit = 1 << layer; let used = false; scene.traverse(o => { if (!used && o.visible && (o.isMesh || o.isPoints || o.isLine || o.isSprite) && (o.layers.mask & bit)) used = true }); return used }
+window.__c2pause = false; window.addEventListener('message', e => { if (e.data && typeof e.data.c2pause === 'boolean') window.__c2pause = e.data.c2pause })
 function render() {
   requestAnimationFrame(render)
+  if (window.__c2pause) return // hidden after scrolling away: stop drawing so the page scrolls smoothly
   sceneObj.render(pointer)
   const now = performance.now()
   if (now - layerCheckAt > 1000) { layerCheckAt = now; useTorus = layerInUse(LAYERS.TORUS_SCENE); useBloom = layerInUse(LAYERS.BLOOM_SCENE) }
