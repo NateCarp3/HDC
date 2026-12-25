@@ -82,7 +82,7 @@ const CONFIG = {
   brandSecondary:'#8fb0ff',
   brandInk:      '#3a4a7a',
   brandMark:     3,           // 0 bitten disc, 1 linked squares, 2 ringed triangle, 3 stepped bars, 4 asterisk
-  brandWeight:   600,
+  brandWeight:   700,
   // the sign: channel letters (the brand's mark + BRAND) on standoffs. brandPrimary = the faces, brandInk = the returns,
   // brandSecondary = the halo LEDs
   startLit:      1,             // 1: the sign switches on during the opening (the first click switches it off)
@@ -1079,7 +1079,7 @@ class ShopSign {
 
   /* ---------- the lockup: trace the glyphs, build the letters, the standoffs and the halo mask ---------- */
   buildSign() {
-    const C = CONFIG, F = 400, pad = 40, wt = Math.round(C.brandWeight), font = `${wt} ${F}px "Helvetica Neue", Helvetica, Arial, sans-serif`
+    const C = CONFIG, F = 400, pad = 40, wt = Math.round(C.brandWeight), font = `${wt} ${F}px C2Sign, "Helvetica Neue", Helvetica, Arial, sans-serif`
     const word = BK_WORDS[0], glyphs = []; let gapMid = 0; const GAP_K = 2.0
     const mk = (w, h, draw) => { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); const x = c.getContext('2d'); x.fillStyle = '#fff'; draw(x); return c }
     const base = pad + F * 0.8, H = F + 2 * pad
@@ -1088,8 +1088,10 @@ class ShopSign {
     const capPx = (() => { const c = mk(F + 2 * pad, H, x => { x.font = font; x.textBaseline = 'alphabetic'; x.fillText('H', pad, base) }); const L = ssTrace(c); let y0 = 1e9, y1 = -1e9; for (const l of L) for (const p of l) { y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]) } return y1 - y0 })()
     const s = C.capHeight / capPx, cy = base - capPx / 2
     let xc = 0
-    { const mw = meas.measureText('C2').width, c = mk(mw + 2 * pad, H, x => { x.font = font; x.textBaseline = 'alphabetic'; x.fillText('C2', pad, base) })
-      glyphs.push({ loops: ssTrace(c).map(L => L.map(p => [p[0] - pad, p[1]])), x0: 0 }); xc = mw + capPx * GAP_K; gapMid = mw + capPx * GAP_K / 2 }
+    { // C and 2 traced apart (in tight fonts such as Arial Bold they touch, and the joined trace broke the 2), then kept as one glyph
+      const tr = ch => { const adv = meas.measureText(ch).width, c = mk(adv + 2 * pad, H, x => { x.font = font; x.textBaseline = 'alphabetic'; x.fillText(ch, pad, base) }); return { adv, L: ssTrace(c) } }
+      const gc = tr('C'), g2 = tr('2'), x2 = gc.adv + F * C.tracking, mw = x2 + g2.adv
+      glyphs.push({ loops: [...gc.L.map(L => L.map(p => [p[0] - pad, p[1]])), ...g2.L.map(L => L.map(p => [p[0] - pad + x2, p[1]]))], x0: 0 }); xc = mw + capPx * GAP_K; gapMid = mw + capPx * GAP_K / 2 }
     for (const ch of word) { const adv = meas.measureText(ch).width, c = mk(adv + 2 * pad, H, x => { x.font = font; x.textBaseline = 'alphabetic'; x.fillText(ch, pad, base) })
       glyphs.push({ loops: ssTrace(c).map(L => L.map(p => [p[0] - pad + xc, p[1]])) }); xc += adv + F * C.tracking }
     // to metres (y up), centred on the lockup's ink box
@@ -1231,6 +1233,8 @@ class ShopSign {
 }
 
 
+// the letters are traced from the site's own font (Onest), the same on every computer
+try { const ff = new FontFace('C2Sign', 'url(../fonts/onest.woff2)', { weight: '100 900' }); await ff.load(); document.fonts.add(ff) } catch (e) {}
 const sceneObj = new ShopSign(scene)
 window.__scene = sceneObj
 // Perf skips (exact): the final-pass source above stays in its ORIGINAL text on purpose - specs hook it with string
