@@ -311,6 +311,37 @@ html body .c2 .intro { max-width: min(100%, 980px); font-size: 24px; line-height
 
 .c2 .shot a.live { display: block; }
 .c2 .shot .btn.view { display: block; margin: 0 18px 18px; text-align: center; font-size: 14px; }
+/* merged questions + contact */
+.c2 .anchor { position: relative; top: -90px; display: block; height: 0; }
+.c2 .qa { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 56px; align-items: start; }
+.c2 .qa .qa-faq { margin-top: 0; }
+.c2 .qa .big { font-size: clamp(34px, 4.2vw, 64px); margin-top: 28px; }
+.c2 .qa .row { margin-top: 24px; }
+.c2 .qa .row .btn { min-width: 0; flex: 1 1 120px; }
+.c2 .agent { position: relative; border-radius: 24px; padding: 18px; background: rgba(6, 14, 48, .45); border: 1px solid rgba(140, 190, 255, .45); box-shadow: 0 0 24px rgba(60, 130, 255, .25), inset 0 0 18px rgba(60, 130, 255, .12); color: #eaf6ff; }
+.c2 .agent-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 15px; }
+.c2 .agent-head span:last-child { color: rgba(234, 246, 255, .6); font-size: 13px; }
+.c2 .agent-dot { width: 9px; height: 9px; border-radius: 50%; background: #3cf0ff; box-shadow: 0 0 10px #3cf0ff; }
+.c2 .agent-log { margin-top: 14px; height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 4px; overscroll-behavior: contain; }
+.c2 .agent-msg { max-width: 88%; padding: 10px 14px; border-radius: 16px; font-size: 15px; line-height: 1.45; white-space: pre-line; }
+.c2 .agent-msg.bot { align-self: flex-start; background: rgba(255, 255, 255, .07); border: 1px solid rgba(140, 190, 255, .25); }
+.c2 .agent-msg.me { align-self: flex-end; background: rgba(0, 80, 255, .45); border: 1px solid rgba(140, 190, 255, .45); }
+.c2 .agent-msg a { color: #9fd8ff; text-decoration: underline; }
+.c2 .agent-msg.typing { opacity: .7; }
+.c2 .agent-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.c2 .agent-chips button { font: inherit; font-size: 13px; color: #eaf6ff; background: transparent; border: 1px solid rgba(140, 190, 255, .45); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+.c2 .agent-chips button:hover { background: rgba(60, 130, 255, .2); }
+.c2 .agent-form { display: flex; gap: 8px; margin-top: 12px; }
+.c2 .agent-form input { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: #eaf6ff; background: rgba(0, 0, 0, .35); border: 1px solid rgba(140, 190, 255, .45); border-radius: 12px; padding: 12px 14px; outline: none; }
+.c2 .agent-form input:focus { border-color: #9fd8ff; box-shadow: 0 0 12px rgba(60, 130, 255, .4); }
+.c2 .agent-form .btn { margin-top: 0; min-width: 0; padding: 12px 18px; }
+.c2 .reach { margin-top: 8px; }
+@media (max-width: 900px) {
+  .c2 .qa { grid-template-columns: 1fr; }
+  .c2 .agent-log { height: 260px; }
+}
+/* about: photo lines up with the title bubble */
+.c2 .about { align-items: start; }
 
 .home-btn { gap: 9px; padding: 7px 16px 7px 8px; border-radius: 999px; position: relative; color: #eaf6ff; text-decoration: none;
   background: rgba(6, 14, 48, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
@@ -607,32 +638,46 @@ html body .c2 h2 .ttl { display: block; }
     </div>
   </section>
 
-  <section id="faq">
+  <section id="contact" class="contact">
+    <span id="faq" class="anchor" aria-hidden="true"></span>
     <div class="wrap">
-      <p class="eyebrow up"><b>05</b> FAQ</p>
-      <h2 class="up d1"><span class="ttl">Before we start.</span></h2>
-      <div class="faq up d2">
-        <details><summary>What do I need to have ready?</summary><p>Your business name, hours and a few photos. We help with the rest.</p></details>
+      <p class="eyebrow up"><b>05</b> Questions &amp; contact</p>
+      <h2 class="up d1"><span class="ttl">Ask us anything. <span class="dim">Then get a free mockup.</span></span></h2>
+      <div class="qa">
+        <div class="qa-faq faq up d2">
+          <details><summary>What do I need to have ready?</summary><p>Your business name, hours and a few photos. We help with the rest.</p></details>
         <details><summary>What's the free mockup?</summary><p>We design a preview of your site first, so you can see it before you decide.</p></details>
         <details><summary>How long does it take?</summary><p>It depends on your business. You get a date on our first call.</p></details>
         <details><summary>Do I need a Google account?</summary><p>No. We set up or fix your Google Business Profile with you.</p></details>
         <details><summary>Is the ad budget separate?</summary><p>Yes. It goes straight to Google, Facebook and Instagram, not to us. We suggest at least $500 a month for Google Ads to start.</p></details>
         <details><summary>Do you run social media ads?</summary><p>Yes. On Electric, we manage Facebook and Instagram ads for you, alongside Google Ads.</p></details>
+        </div>
+        <div class="qa-side up d2">
+          <div class="agent" id="c2-agent">
+            <div class="agent-head"><span class="agent-dot"></span><b>C2 Assistant</b><span>Answers questions and helps you pick a plan</span></div>
+            <div class="agent-log" id="c2-log" aria-live="polite"></div>
+            <div class="agent-chips" id="c2-chips">
+              <button type="button">Which plan fits my business?</button>
+              <button type="button">What's included in a website?</button>
+              <button type="button">How do Google Ads work?</button>
+              <button type="button">What does it cost?</button>
+            </div>
+            <form class="agent-form" id="c2-form" autocomplete="off">
+              <input id="c2-input" type="text" maxlength="500" placeholder="Ask about websites, Google, ads or pricing…" aria-label="Ask the C2 Assistant">
+              <button class="btn blue" type="submit">Send</button>
+            </form>
+          </div>
+          <div class="reach">
+            <a class="big" href="tel:+16098640156">(609) 864-0156</a>
+            <div class="row">
+              <a class="btn blue" href="mailto:hudsondigitalagency@gmail.com?subject=Free%20mockup%20request">Email us</a>
+              <a class="btn ghost" href="sms:+16098640156">Text us</a>
+              <a class="btn ghost" href="tel:+16098640156">Call us</a>
+            </div>
+            <p class="fine">hudsondigitalagency@gmail.com</p>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <p class="eyebrow up"><b>06</b> Get in touch</p>
-      <h2 class="up d1"><span class="ttl">Start with a <span class="dim">free mockup.</span></span></h2>
-      <a class="big up d2" href="tel:+16098640156">(609) 864-0156</a>
-      <div class="row up d3">
-        <a class="btn blue" href="mailto:hudsondigitalagency@gmail.com?subject=Free%20mockup%20request">Email us</a>
-        <a class="btn ghost" href="sms:+16098640156">Text us</a>
-        <a class="btn ghost" href="tel:+16098640156">Call us</a>
-      </div>
-      <p class="fine up">hudsondigitalagency@gmail.com</p>
     </div>
   </section>
 
@@ -1198,6 +1243,102 @@ render();
   document.querySelectorAll(".c2 .up").forEach(function (el) { io.observe(el); });
   document.querySelectorAll(".c2 video").forEach(function (v) { var vo = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? v.play().catch(function(){}) : v.pause(); }); }); vo.observe(v); });
 })();
+</script>
+<script>window.C2_AGENT_URL = "";</script>
+<script>
+(function () {
+  var log = document.getElementById('c2-log'); if (!log) return;
+  var form = document.getElementById('c2-form'), input = document.getElementById('c2-input'), chips = document.getElementById('c2-chips');
+  var PHONE = '(609) 864-0156', TEL = 'tel:+16098640156', SMS = 'sms:+16098640156', MAILTO = 'mailto:hudsondigitalagency@gmail.com?subject=Free%20mockup%20request';
+  var REMOTE = window.C2_AGENT_URL || '';
+  var history = [];
+  var state = { step: null, biz: null, site: null, goal: null };
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function add(text, who, html) {
+    var d = document.createElement('div'); d.className = 'agent-msg ' + who;
+    if (html) d.innerHTML = text; else d.textContent = text;
+    log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+  }
+  var CONTACT = 'You can <a href="' + TEL + '">call</a> or <a href="' + SMS + '">text</a> Nathan at ' + PHONE + ', or <a href="' + MAILTO + '">email us</a>.';
+  var PLANS = {
+    starter: 'Starter — $99/month + $1,500 setup. An animated website built for phones, hosting and small edits, your Google Business Profile set up, and tap to call, text and directions.',
+    growth: 'Growth — $499/month + $1,500 setup, 3-month minimum. Everything in Starter, plus Google Ads managed for you and your Google profile kept up to date. The ad budget is paid straight to Google.',
+    electric: 'Electric — $899/month + $2,500 setup, 3-month minimum. A full 3D signature website, Google Ads managed, Facebook and Instagram ads managed, and your Google profile kept up to date.'
+  };
+  var FOUNDING = 'Right now the first 5 clients get 50% off setup on any plan, in exchange for an honest review and permission to show the site.';
+  var KB = [
+    { k: /(price|cost|how much|pricing|plans?\b|monthly|fee|expensive|cheap|afford)/, a: function () { return 'Here are the three plans:\n\n• ' + PLANS.starter + '\n\n• ' + PLANS.growth + '\n\n• ' + PLANS.electric + '\n\n' + FOUNDING + '\n\nWant me to suggest one for your business? Just say "help me choose".'; } },
+    { k: /(mockup|mock-up|preview|free design|see it first)/, a: 'The free mockup is a preview of your site that we design before you pay anything, so you can see it and decide. To get one, ' },
+    { k: /(website|web site|site include|landing page|design|redesign|build)/, a: 'Every website is custom-designed for your business and built for phones first, with animation and fast loading. It includes hosting, small edits, and tap to call, text and directions. Electric clients get a full 3D signature site. Look at the samples above to see the style.' },
+    { k: /(google (business )?profile|maps|gbp|listing|reviews?|google my business)/, a: 'We set up or fix your Google Business Profile with you, so customers find you on Google Search and Maps with the right hours, photos and contact details. On Growth and Electric we keep it up to date for you. You don\'t need a Google account to start.' },
+    { k: /(google ads|ppc|search ads|adwords|ad budget|budget)/, a: 'With Google Ads, your business shows up at the top when people nearby search for what you offer, and you pay when someone clicks. We set up and manage the ads on Growth and Electric. The ad budget is separate and goes straight to Google, not to us; we suggest at least $500 a month to start.' },
+    { k: /(facebook|instagram|social|meta|tiktok)/, a: 'On Electric we manage Facebook and Instagram ads for you, alongside Google Ads, to reach people nearby. Like Google, the ad budget is paid directly to Meta.' },
+    { k: /(how long|timeline|when.*ready|turnaround|fast)/, a: 'It depends on your business. You get a launch date on our first call, after you\'ve seen the free mockup.' },
+    { k: /(need.*ready|what do i need|prepare|bring)/, a: 'Just your business name, hours and a few photos. We help with the rest: copy, layout, Google setup.' },
+    { k: /(contract|cancel|minimum|commit)/, a: 'Growth and Electric have a 3-month minimum so the ads have time to work. For any other contract questions, ' },
+    { k: /(domain|email address|hosting|own|transfer)/, a: 'Hosting is included in every plan. For questions about domains, email or moving an existing site, ' },
+    { k: /(where|located|area|serve|hudson|jersey|nj|new york)/, a: 'C2 Digital Studio is based in Hudson County, NJ, and works with local businesses across the area.' },
+    { k: /(who|nathan|founder|about you|experience)/, a: 'C2 Digital Studio is run by Nathan Carpenter, a Stevens Institute of Technology graduate (Mechanical Engineering) with a Web Development certification from Coding Dojo.' },
+    { k: /(seo|rank|search engine)/, a: 'Every site is built with clean, fast pages and the basics search engines look for, and your Google Business Profile helps you show up on Maps. For faster results, Google Ads put you at the top while your ranking grows.' },
+    { k: /(talk|call|contact|human|person|phone|reach|book|start|sign up|get started)/, a: 'Happy to connect you. ' }
+  ];
+  var BIZ = /\b(barbershop|barber|restaurant|pizzeria|cafe|café|coffee shop|coffee|bakery|deli|food truck|bar|salon|spa|massage|nail salon|nails|plumbing|plumber|roofing|roofer|hvac|electrician|contractor|construction|landscaping|landscaper|cleaning|cleaner|auto repair|auto shop|mechanic|body shop|law firm|lawyer|attorney|dentist|dental|doctor|clinic|chiropractor|gym|fitness|personal trainer|trainer|realtor|real estate|boutique|retail store|store|shop|photographer|photography|tutor|daycare|church|nonprofit)\b/;
+  function needsContact(a) { return /(get one, |questions, |existing site, |Happy to connect you. )$/.test(a); }
+  function local(q) {
+    var t = q.toLowerCase();
+    if (state.step) return consult(t, q);
+    if (/(which plan|help me (choose|pick|decide)|recommend|suggest|what should i (get|choose)|best for me|not sure)/.test(t)) {
+      state = { step: 'biz' }; return 'Sure. What kind of business do you run?';
+    }
+    var m = t.match(BIZ);
+    for (var i = 0; i < KB.length; i++) if (KB[i].k.test(t)) { var a = typeof KB[i].a === 'function' ? KB[i].a() : KB[i].a; return needsContact(a) ? a + CONTACT : a; }
+    if (m) { state = { step: 'site', biz: m[0] }; return 'Nice, a ' + m[0] + '. Do you have a website right now? (yes / no / it needs work)'; }
+    if (/^(hi|hey|hello|yo|good (morning|afternoon|evening))\b/.test(t)) return 'Hi! Ask me anything about websites, Google profiles, ads or pricing. Or say "help me choose" and I\'ll suggest a plan.';
+    if (/(thank|thanks|thx)/.test(t)) return 'Anytime. When you\'re ready, the free mockup is the easiest next step. ' + CONTACT;
+    return 'I\'m not sure about that one, but Nathan can help. ' + CONTACT;
+  }
+  function consult(t, raw) {
+    if (state.step === 'biz') { var m = t.match(BIZ); state.biz = m ? m[0] : raw.slice(0, 40); state.step = 'site'; return 'Got it. Do you have a website right now? (yes / no / it needs work)'; }
+    if (state.step === 'site') { state.site = /\b(no|none|nope|don'?t|not yet)\b/.test(t) ? 'none' : (/(work|old|bad|outdated|update|ugly|slow)/.test(t) ? 'old' : 'yes'); state.step = 'goal'; return 'What matters most right now?\n1. Look professional online\n2. Get more calls and customers from Google\n3. Reach people on Google and on Facebook/Instagram'; }
+    if (state.step === 'goal') {
+      var g = /(3|both|facebook|instagram|social|everything|all)/.test(t) ? 3 : (/(2|call|customer|lead|google|more|grow)/.test(t) ? 2 : 1);
+      var biz = state.biz || 'business'; state = { step: null };
+      var pick = g === 3 ? 'electric' : g === 2 ? 'growth' : 'starter';
+      var why = g === 1 ? 'You mainly need a strong, professional presence, so a great mobile site plus a proper Google profile covers it without ad spend.'
+        : g === 2 ? 'For a ' + biz + ', most new customers search Google first. Growth puts you at the top of those searches with managed Google Ads while your site and profile turn clicks into calls.'
+        : 'You want reach on both Google and social, so Electric runs Google, Facebook and Instagram ads together, with a 3D signature site to stand out.';
+      return 'My suggestion: ' + PLANS[pick] + '\n\nWhy: ' + why + (g > 1 ? ' Plan on an ad budget of about $500/month to start, paid directly to the ad platforms.' : '') + '\n\n' + FOUNDING + '\n\nThe next step is a free mockup, no commitment. ' + CONTACT;
+    }
+    state = { step: null }; return local(raw);
+  }
+  function reply(q) {
+    history.push({ role: 'user', content: q });
+    var typing = add('…', 'bot typing');
+    var done = function (a, html) { typing.remove(); add(a, 'bot', html); history.push({ role: 'assistant', content: a.replace(/<[^>]+>/g, '') }); };
+    if (REMOTE) {
+      var ctl = new AbortController(); var to = setTimeout(function () { ctl.abort(); }, 15000);
+      fetch(REMOTE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-12) }), signal: ctl.signal })
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (j) { clearTimeout(to); if (!j || !j.reply) throw 0; done(esc(j.reply).replace(/\n/g, '<br>'), true); })
+        .catch(function () { clearTimeout(to); done(local(q), true); });
+    } else setTimeout(function () { done(local(q), true); }, 350);
+  }
+  function ask(q) { q = q.trim(); if (!q) return; add(q, 'me'); reply(q); }
+  form.addEventListener('submit', function (e) { e.preventDefault(); var q = input.value; input.value = ''; ask(q); });
+  chips.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) ask(b.textContent); });
+  add('Hi, I\'m the C2 Assistant. Ask me about websites, Google profiles, ads or pricing, or say "help me choose" and I\'ll suggest a plan for your business.', 'bot');
+  // about: line the photo up with the title bubble
+  function alignAbout() {
+    var wrap = document.querySelector('.c2 .about'); if (!wrap) return;
+    var img = wrap.querySelector('img'), h2 = wrap.querySelector('h2'); if (!img || !h2) return;
+    img.style.marginTop = '0px';
+    if (getComputedStyle(wrap).gridTemplateColumns.split(' ').length < 2) return;
+    var d = h2.getBoundingClientRect().top - img.getBoundingClientRect().top;
+    img.style.marginTop = Math.max(0, Math.round(d)) + 'px';
+  }
+  window.addEventListener('load', alignAbout); window.addEventListener('resize', alignAbout); setTimeout(alignAbout, 1500);
+})();
+
 </script>
 </body>
 </html>
