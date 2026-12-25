@@ -720,7 +720,7 @@ function bkRestPose(cam, pos, look) {
   const asp = camera.aspect, kk = Math.min(1, Math.max(0, (asp - 0.462) / 1.138)), fh = CONFIG.fitHeightP + (CONFIG.fitHeight - CONFIG.fitHeightP) * kk
   const D = Math.PI / 180, az = (CONFIG.camAz - cam.x * CONFIG.turnAz * CONFIG.parallax) * D, el = (CONFIG.camElev - cam.y * CONFIG.turnEl * CONFIG.parallax) * D
   if (!window.__bkAsk) { window.__bkAsk = 1; window.addEventListener('message', e => { if (e.data && e.data.c2ask) window.__bkGapSent = 9 }) }
-  const tH = Math.tan(CONFIG.fov * D / 2), d = Math.max(CONFIG.camDist, fh / (2 * tH), (window.__bkHalfW || 0) / (0.9 * tH * asp))
+  const tH = Math.tan(CONFIG.fov * D / 2), d = Math.max(CONFIG.camDist, fh / (2 * tH), (window.__bkHalfW || 0) / ((asp < 1 ? 0.8 : 0.9) * tH * asp))
   { const g = (window.__bkGapX || 0) / (d * tH * asp); if (window.parent !== window && Math.abs(g - (window.__bkGapSent ?? 9)) > 0.001) { window.__bkGapSent = g; window.parent.postMessage({ c2gap: g }, '*') } }
   look.set(0, CONFIG.lookY, 0)
   pos.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(d).add(look)
