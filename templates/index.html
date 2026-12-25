@@ -424,6 +424,11 @@ html { background: #010b3a; }
 /* section titles centred in their bubbles */
 html body .c2 h2 { display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px 34px; line-height: 1.12; }
 html body .c2 h2 .ttl { display: block; }
+@media (hover: none) and (pointer: coarse) {
+  html body .mob .lead-p, html body .title-bubble, html body .mob .cta-audit, html body .home-btn, html body .burger { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  html body .mob .lead-p { background: rgba(4, 12, 46, .38) !important; }
+  html body .title-bubble { background: rgba(4, 12, 46, .45) !important; }
+}
 </style>
 </head>
 <body>
@@ -1156,7 +1161,7 @@ render();
   var sp = document.querySelector(".sign-panel"), tl = document.querySelector(".tb-lock"), ov = document.querySelector(".overlay"), tb = document.querySelector(".title-bubble");
   var touch = window.matchMedia("(hover: none) and (pointer: coarse)").matches, cur = -1, raf = 0;
   if (!touch) [sp, tl, ov].forEach(function (el) { if (el) el.style.willChange = "transform, opacity"; });
-  var target = function () { var y = document.body.scrollTop || window.scrollY; return Math.min(1, Math.max(0, y / (__vpH() * 0.8))); };
+  var target = function () { var y = document.body.scrollTop || window.scrollY; return Math.min(1, Math.max(0, y / (__vpH() * (touch ? 0.45 : 0.8)))); };
   var apply = function (p) { var e = p * p * (3 - 2 * p), k = 1 - e;
     [ov, sp, tb].forEach(function (el) { if (el) { el.style.opacity = k.toFixed(3); el.style.visibility = k < 0.01 ? "hidden" : ""; } });
     if (touch) return; // phones: a clean fade only. Moving the glass bubbles makes iPhones draw the text and its bubble out of step
