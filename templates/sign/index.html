@@ -151,7 +151,7 @@ const CONFIG = {
   lookY:         0.0,
   fov:           30,
   fitHeight:     1.45,
-  fitHeightP:    4.5,
+  fitHeightP:    3.0,
   ctrX:          0,
   ctrY:          -0.045,
   ctrXp:         0,
@@ -720,7 +720,7 @@ function bkRestPose(cam, pos, look) {
   const asp = camera.aspect, kk = Math.min(1, Math.max(0, (asp - 0.462) / 1.138)), fh = CONFIG.fitHeightP + (CONFIG.fitHeight - CONFIG.fitHeightP) * kk
   const D = Math.PI / 180, az = (CONFIG.camAz - cam.x * CONFIG.turnAz * CONFIG.parallax) * D, el = (CONFIG.camElev - cam.y * CONFIG.turnEl * CONFIG.parallax) * D
   if (!window.__bkAsk) { window.__bkAsk = 1; window.addEventListener('message', e => { if (e.data && e.data.c2ask) window.__bkGapSent = 9 }) }
-  const tH = Math.tan(CONFIG.fov * D / 2), d = Math.max(CONFIG.camDist, fh / (2 * tH), (window.__bkHalfW || 0) / ((asp < 1 ? 0.8 : 0.9) * tH * asp))
+  const tH = Math.tan(CONFIG.fov * D / 2), d = Math.max(CONFIG.camDist, fh / (2 * tH), (window.__bkHalfW || 0) / ((asp < 1 ? 0.82 : 0.9) * tH * asp))
   { const g = (window.__bkGapX || 0) / (d * tH * asp); if (window.parent !== window && Math.abs(g - (window.__bkGapSent ?? 9)) > 0.001) { window.__bkGapSent = g
       const kk2 = Math.min(1, Math.max(0, (asp - 0.462) / 1.138)), sy = CONFIG.ctrYp + (CONFIG.ctrY - CONFIG.ctrYp) * kk2
       window.parent.postMessage({ c2gap: g, c2box: { hw: (window.__bkHalfW || 0) / (d * tH * asp), hh: (window.__bkHalfH || 0) / (d * tH), cy: 0.5 + sy } }, '*') } }
@@ -1082,7 +1082,7 @@ class ShopSign {
   /* ---------- the lockup: trace the glyphs, build the letters, the standoffs and the halo mask ---------- */
   buildSign() {
     const C = CONFIG, F = 400, pad = 40, wt = Math.round(C.brandWeight), font = `${wt} ${F}px C2Sign, "Helvetica Neue", Helvetica, Arial, sans-serif`
-    const word = BK_WORDS[0], glyphs = []; let gapMid = 0; const GAP_K = 2.0
+    const word = BK_WORDS[0], glyphs = []; let gapMid = 0; const GAP_K = (window.innerWidth < 1024 ? 0.9 : 2.0)
     const mk = (w, h, draw) => { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); const x = c.getContext('2d'); x.fillStyle = '#fff'; draw(x); return c }
     const base = pad + F * 0.8, H = F + 2 * pad
     // measure the cap height from the traced B
