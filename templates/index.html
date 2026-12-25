@@ -2206,6 +2206,8 @@ window.c2ElectricBorder = c2ElectricBorder;
   if (!window.c2ElectricBorder) return;
   var plan = document.getElementById('plan-electric');
   if (plan) c2ElectricBorder(plan, { color: '#7df9ff', glowColor: '#3d7bff', borderRadius: 24, intensity: 0.85, strands: 3 });
+  document.querySelectorAll('.c2 section[id] h2').forEach(function (h) {
+    c2ElectricBorder(h, { color: '#7df9ff', glowColor: '#3d7bff', borderRadius: 24, intensity: 0.7, strands: 2, chaos: 0.45, spread: 0.5, arcs: 0.5, cursorRadius: 80 }); });
   var heroGone = function () { var y = document.body.scrollTop || window.scrollY; return y > (document.documentElement.clientHeight || innerHeight) * 0.9; };
   ['d-cta', 'm-cta'].forEach(function (id) { var b = document.getElementById(id); if (!b) return;
     c2ElectricBorder(b, { color: '#7df9ff', glowColor: '#3d7bff', borderRadius: 30, thickness: 1.2, strands: 2, chaos: 0.4, spread: 0.45, cursorRadius: 60, arcs: 0.7, intensity: 0.8, paused: heroGone }); });
