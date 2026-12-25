@@ -350,6 +350,24 @@ html body #mobile-menu .cta-row a::before { content: ""; position: absolute; ins
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
 html body .desk nav.secondary { top: 19px; right: 20px; }
 html body .c2, html body .c2 *, html body footer, html body footer *, html body #mobile-menu, html body #mobile-menu * { font-family: var(--font-display) !important; font-weight: 400 !important; letter-spacing: normal !important; }
+html body .c2 .eyebrow, html body .c2 h2, html body .c2 .intro, html body .c2 .fine, html body .c2 .big, html body .c2 .cell, html body .c2 .plan, html body .c2 .shot, html body .c2 .about .creds div, html body .c2 details, html body .c2 footer .wrap span { position: relative; border: 0; border-radius: 24px; color: #eaf6ff; background: rgba(6, 14, 48, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 0 0 1px rgba(120, 200, 255, .5), 0 0 14px rgba(80, 190, 255, .45), 0 0 34px rgba(60, 110, 255, .28), inset 0 0 14px rgba(110, 200, 255, .14); animation: homePulse 3.2s ease-in-out infinite; }
+html body .c2 .eyebrow::before, html body .c2 h2::before, html body .c2 .intro::before, html body .c2 .fine::before, html body .c2 .big::before, html body .c2 .cell::before, html body .c2 .plan::before, html body .c2 .shot::before, html body .c2 .about .creds div::before, html body .c2 details::before, html body .c2 footer .wrap span::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 1;
+  background: linear-gradient(110deg, #5fd4ff, #3b6bff 40%, #ff7fb4 70%, #5fd4ff); background-size: 220% 100%; animation: homeSweep 4s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+html body .c2 .eyebrow, html body .c2 .fine, html body .c2 footer .wrap span { width: fit-content; border-radius: 999px; padding: 8px 18px; }
+html body .c2 h2 { width: fit-content; max-width: min(100%, 22ch); padding: 18px 32px 22px; }
+html body .c2 .intro { width: fit-content; padding: 16px 24px; }
+html body .c2 .big { width: fit-content; border-radius: 999px; padding: 10px 36px 14px; }
+html body .c2 .grid, html body .c2 .about .creds { background: transparent; gap: 16px; border: 0; overflow: visible; }
+html body .c2 .faq { display: flex; flex-direction: column; gap: 14px; }
+html body .c2 details, html body .c2 details:last-child { border: 0; padding: 20px 28px; }
+html body .c2 .plan.hi { background: rgba(20, 50, 200, .45); }
+html body .c2 footer { background: transparent; }
+html body .c2 .eyebrow b, html body .c2 summary::after { color: #7fd8ff; }
+html body .c2 *, html body .c2 h2 { text-shadow: 0 0 4px rgba(170, 225, 255, .55), 0 0 14px rgba(90, 170, 255, .45), 0 0 30px rgba(70, 110, 255, .3); }
+html body .c2 .cell p, html body .c2 .intro, html body .c2 details p, html body .c2 .fine, html body .c2 footer, html body .c2 .shot span, html body .c2 .about .creds span { color: rgba(234, 246, 255, .8); }
+@media (prefers-reduced-motion: reduce) { html body .c2 .eyebrow, html body .c2 h2, html body .c2 .intro, html body .c2 .fine, html body .c2 .big, html body .c2 .cell, html body .c2 .plan, html body .c2 .shot, html body .c2 .about .creds div, html body .c2 details, html body .c2 footer .wrap span, html body .c2 .eyebrow::before, html body .c2 h2::before, html body .c2 .intro::before, html body .c2 .fine::before, html body .c2 .big::before, html body .c2 .cell::before, html body .c2 .plan::before, html body .c2 .shot::before, html body .c2 .about .creds div::before, html body .c2 details::before, html body .c2 footer .wrap span::before { animation: none; } }
 </style>
 </head>
 <body>
