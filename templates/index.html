@@ -298,7 +298,7 @@ body { overflow-x: hidden; overflow-y: auto; }
 .c2 .shot { background: rgba(10,10,10,.7); }
 .c2 .contact { background: radial-gradient(80% 60% at 50% 110%, #0039ff66, transparent 70%), linear-gradient(to bottom, rgba(0,4,24,.55), rgba(0,4,24,.55)); }
 .c2 footer { background: rgba(0,4,24,.75); }
-.overlay, .sign-panel { transition: opacity .25s linear; }
+.overlay, .sign-panel { transition: none; }
 /* fallback when WebGL is unavailable: a still of the light scene */
 #hero { background: #000 url(img/hero-scene.jpg) center / cover no-repeat; }
 
@@ -429,6 +429,7 @@ html body .c2 h2 .ttl { display: block; }
   html body .mob .lead-p { background: rgba(4, 12, 46, .38) !important; }
   html body .title-bubble { background: rgba(4, 12, 46, .45) !important; }
 }
+@media (hover: none) and (pointer: coarse) { html body .overlay { bottom: auto; height: 100vh; height: 100svh; } html body .title-bubble { transition: none; } }
 </style>
 </head>
 <body>
