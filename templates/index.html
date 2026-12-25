@@ -479,6 +479,9 @@ html body .c2 section[id] h2 .ttl { filter: none !important; }
 .c2 h2 .rt.out { user-select: none; -webkit-user-select: none; }
 .c2 h2 .rt-wrap { padding-left: .2em; padding-right: .2em; margin-left: -.2em; margin-right: -.2em; box-sizing: content-box; }
 .c2 h2 .rt.out { left: .2em; }
+/* About title: smaller, name on one line */
+html body .c2 #about h2 { font-size: clamp(26px, 2.6vw, 42px) !important; max-width: none !important; }
+html body .c2 #about h2 .nm { white-space: nowrap; }
 
 .home-btn { gap: 9px; padding: 7px 16px 7px 8px; border-radius: 999px; position: relative; color: #eaf6ff; text-decoration: none;
   background: rgba(6, 14, 48, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
@@ -764,7 +767,7 @@ html body .c2 h2 .ttl { display: block; }
       <div class="about">
       <img class="up" src="img/nathan.jpg" alt="Nathan Carpenter, founder of C2 Digital Studio" loading="lazy">
       <div>
-        <h2 class="up d1"><span class="ttl">Nathan Carpenter, <span class="dim">founder.</span></span></h2>
+        <h2 class="up d1"><span class="ttl"><span class="nm">Nathan Carpenter,</span> <span class="dim">founder.</span></span></h2>
         <p class="intro up d2">I graduated from Stevens Institute of Technology with a Mechanical Engineering degree and earned a Web Development certification from Coding Dojo. I'm passionate about web development and helping small businesses grow.</p>
         <div class="creds up d3">
           <div><span>Degree</span>Stevens Institute of Technology</div>
