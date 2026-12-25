@@ -741,7 +741,7 @@ function bkCameraFrame(S, pointer, dt, t) {
   return { tx, ty, ip }
 }
 function bkFinish(glow, t) {
-  glow.strength = CONFIG.glow; glow.radius = CONFIG.glowRadius; glow.threshold = CONFIG.glowThreshold; glow.enabled = CONFIG.glow > 0
+  const phG = window.innerWidth < 1024; glow.strength = CONFIG.glow * (phG ? 0.4 : 1); glow.radius = CONFIG.glowRadius * (phG ? 0.6 : 1); glow.threshold = CONFIG.glowThreshold; glow.enabled = CONFIG.glow > 0
   finalPass.uniforms.uExposure.value = CONFIG.exposure; finalPass.uniforms.uVignette.value = CONFIG.vignette
   const b = new THREE.Color(CONFIG.bgColor); finalPass.uniforms.uFadeCol.value.set(b.r, b.g, b.b)
 }
