@@ -403,6 +403,8 @@ html body .title-bubble { animation: bubIn 1.6s cubic-bezier(.16,1,.3,1) 1.1s fo
 html body .c2 .eyebrow::before, html body .c2 h2::before, html body .c2 .intro::before, html body .c2 .fine::before, html body .c2 .big::before, html body .c2 .cell::before, html body .c2 .plan::before, html body .c2 .shot::before, html body .c2 .about .creds div::before, html body .c2 details::before, html body .c2 footer .wrap span::before, html body .title-bubble::before { opacity: .55; }
 html body .c2 .plan.hi { background: rgba(30, 70, 255, .2) !important; }
 html body .c2 .cell .tag.blue { background: rgba(30, 70, 255, .55); }
+#hero, .sign-panel { bottom: auto; height: 100vh; height: 100lvh; }
+#hero canvas { width: 100%; height: 100%; }
 </style>
 </head>
 <body>
@@ -1076,7 +1078,10 @@ scene.add(new THREE.Mesh(new THREE.PlaneGeometry(4, 4), material));
 
 // Cursor steers the bundle (lean x + waist height y), eased; uv-space.
 const mouseTarget = new THREE.Vector2(0, 0);
+const c2probe = document.createElement("div"); c2probe.style.cssText = "position:fixed;left:0;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none"; document.body.appendChild(c2probe);
+const c2H = () => c2probe.getBoundingClientRect().height || window.innerHeight;
 window.addEventListener("pointermove", (e) => {
+  if (e.pointerType && e.pointerType !== "mouse") return;
   mouseTarget.set(
     (2 * e.clientX - window.innerWidth) / window.innerHeight,
     -(2 * e.clientY - window.innerHeight) / window.innerHeight,
@@ -1085,7 +1090,8 @@ window.addEventListener("pointermove", (e) => {
 
 const resize = () => {
   const w = window.innerWidth;
-  const h = window.innerHeight;
+  const h = c2H();
+  if (resize._w === w && resize._h === h) return; resize._w = w; resize._h = h;
   const dpr = Math.min(window.devicePixelRatio, 1.5); // cap — heavy fullscreen shader
   renderer.setPixelRatio(dpr);
   renderer.setSize(w, h, false);
@@ -1095,8 +1101,8 @@ const resize = () => {
 };
 window.addEventListener("resize", resize);
 resize();
-window.addEventListener("message", (e) => { if (e.data && typeof e.data.c2gap === "number") uniforms.uShiftX.value = e.data.c2gap * window.innerWidth / window.innerHeight; if (e.data.c2box) c2bub(e.data.c2box); });
-const c2tb = document.querySelector(".title-bubble"); let c2last = null; const c2bub = (b) => { c2last = b || c2last; if (!c2tb || !c2last) return; const W = window.innerWidth, H = window.innerHeight, px = 22, py = 14; const w = c2last.hw * W + 2 * px, h = c2last.hh * H + 2 * py; c2tb.style.width = w + "px"; c2tb.style.height = h + "px"; c2tb.style.left = (W - w) / 2 + "px"; c2tb.style.top = (c2last.cy * H - h / 2) + "px"; }; window.addEventListener("resize", () => c2bub());
+window.addEventListener("message", (e) => { if (e.data && typeof e.data.c2gap === "number") uniforms.uShiftX.value = e.data.c2gap * window.innerWidth / c2H(); if (e.data.c2box) c2bub(e.data.c2box); });
+const c2tb = document.querySelector(".title-bubble"); let c2last = null; const c2bub = (b) => { c2last = b || c2last; if (!c2tb || !c2last) return; const W = window.innerWidth, H = c2H(), px = 22, py = 14; const w = c2last.hw * W + 2 * px, h = c2last.hh * H + 2 * py; c2tb.style.width = w + "px"; c2tb.style.height = h + "px"; c2tb.style.left = (W - w) / 2 + "px"; c2tb.style.top = (c2last.cy * H - h / 2) + "px"; }; window.addEventListener("resize", () => c2bub());
 const c2f = document.querySelector(".sign-panel iframe"); const c2ask = () => { try { c2f && c2f.contentWindow.postMessage({ c2ask: 1 }, "*"); } catch (e) {} }; c2ask(); if (c2f) c2f.addEventListener("load", c2ask);
 
 // Desktop draws at most 60 fps; phones draw every tick.
