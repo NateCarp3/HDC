@@ -324,6 +324,31 @@ html body .cta-touch::before, html body .c2 .btn::before { content: ""; position
 html body .cta-touch:hover, html body .c2 .btn:hover, html body .c2 .btn.blue:hover { background: rgba(10, 22, 70, .65); transform: translateY(-1px);
   box-shadow: 0 0 0 1px rgba(150, 220, 255, .8), 0 0 20px rgba(90, 200, 255, .8), 0 0 48px rgba(70, 120, 255, .5), inset 0 0 14px rgba(120, 210, 255, .25); }
 @media (prefers-reduced-motion: reduce) { html body .cta-touch, html body .c2 .btn, html body .cta-touch::before, html body .c2 .btn::before { animation: none; } }
+html body .navlink, html body .burger, html body #mobile-menu .close, html body #mobile-menu li a {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; color: #eaf6ff; text-decoration: none;
+  background: rgba(6, 14, 48, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); text-shadow: 0 0 10px rgba(110, 210, 255, .85);
+  box-shadow: 0 0 0 1px rgba(120, 200, 255, .55), 0 0 14px rgba(80, 190, 255, .55), 0 0 34px rgba(60, 110, 255, .35), inset 0 0 12px rgba(110, 200, 255, .18);
+  animation: homePulse 3.2s ease-in-out infinite; transition: box-shadow .2s ease, transform .2s ease; }
+html body .navlink { padding: 9px 18px; font-size: 15px; letter-spacing: .02em; }
+html body .desk nav, html body .desk header { gap: 14px; } html body .desk header { gap: 26px; }
+html body .burger, html body #mobile-menu .close { width: 44px; height: 44px; padding: 0; }
+html body .burger span { background: #eaf6ff; box-shadow: 0 0 6px rgba(110, 210, 255, .9); width: 18px; }
+html body #mobile-menu li { overflow: visible; padding: 8px 6px; }
+html body #mobile-menu li a { padding: 12px 24px; }
+html body .navlink::before, html body .burger::before, html body #mobile-menu .close::before, html body #mobile-menu li a::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(110deg, #5fd4ff, #3b6bff 40%, #ff7fb4 70%, #5fd4ff); background-size: 220% 100%; animation: homeSweep 4s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+html body .navlink:hover, html body .burger:hover, html body #mobile-menu .close:hover, html body #mobile-menu li a:hover { color: #fff; transform: translateY(-1px);
+  box-shadow: 0 0 0 1px rgba(150, 220, 255, .8), 0 0 20px rgba(90, 200, 255, .8), 0 0 48px rgba(70, 120, 255, .5), inset 0 0 14px rgba(120, 210, 255, .25); }
+@media (prefers-reduced-motion: reduce) { html body .navlink, html body .burger, html body #mobile-menu .close, html body #mobile-menu li a, html body .navlink::before, html body .burger::before { animation: none; } }
+html body #mobile-menu .cta-row { overflow: visible; padding: 6px; }
+html body #mobile-menu .cta-row a { position: relative; border-radius: 999px; color: #eaf6ff; background: rgba(6, 14, 48, .55); text-shadow: 0 0 10px rgba(110, 210, 255, .85);
+  box-shadow: 0 0 0 1px rgba(120, 200, 255, .55), 0 0 14px rgba(80, 190, 255, .55), 0 0 34px rgba(60, 110, 255, .35), inset 0 0 12px rgba(110, 200, 255, .18); animation: homePulse 3.2s ease-in-out infinite; }
+html body #mobile-menu .cta-row a::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(110deg, #5fd4ff, #3b6bff 40%, #ff7fb4 70%, #5fd4ff); background-size: 220% 100%; animation: homeSweep 4s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+html body .desk nav.secondary { top: 19px; right: 20px; }
 </style>
 </head>
 <body>
@@ -358,7 +383,7 @@ html body .cta-touch:hover, html body .c2 .btn:hover, html body .c2 .btn.blue:ho
           <div class="rv" data-delay="180"><a href="#pricing" class="navlink">Pricing</a></div>
           <div class="rv" data-delay="240"><a href="#about" class="navlink">About</a></div>
           <div class="rv" data-delay="300"><a href="#faq" class="navlink">FAQ</a></div>
-          <div class="rv-sweep" data-delay="360"><a href="#contact" class="cta-touch">Get in touch</a></div>
+          <div class="rv" data-delay="360"><a href="#contact" class="cta-touch">Get in touch</a></div>
         </nav>
         <p class="clip-text lead lead-p" id="d-lead">We are transforming what it means for a business to have a website. Our dynamic designs, attention to detail, and high-quality service will help evolve your business. Websites, Google Business Profiles and social media advertisements, all in one electric studio.</p>
         <div class="divider" id="d-div"></div>
@@ -615,8 +640,8 @@ html body .cta-touch:hover, html body .c2 .btn:hover, html body .c2 .btn.blue:ho
 
   // desktop
   entrance($("#d-lead"),
-    { opacity: 0, filter: "blur(8px)", y: "10px", clipPath: "inset(-8% 0 100% 0)" },
-    { opacity: 1, filter: "blur(0px)", y: "0px", clipPath: "inset(-8% 0 -8% 0)" }, 300, 1100);
+    { opacity: 0, filter: "blur(8px) drop-shadow(0 0 0px rgba(150, 215, 255, 0)) drop-shadow(0 0 0px rgba(90, 170, 255, 0)) drop-shadow(0 0 0px rgba(70, 110, 255, 0))", y: "10px", clipPath: "inset(-30% -10% 100% -10%)" },
+    { opacity: 1, filter: "blur(0px) drop-shadow(0 0 4px rgba(170, 225, 255, .95)) drop-shadow(0 0 14px rgba(90, 170, 255, .8)) drop-shadow(0 0 34px rgba(70, 110, 255, .55))", y: "0px", clipPath: "inset(-30% -10% -30% -10%)" }, 300, 1100);
   entrance($("#d-div"), { scaleX: 0 }, { scaleX: 1 }, 620, 900);
   entrance($("#d-sub"),
     { opacity: 0, filter: "blur(6px)", clipPath: "inset(0 100% 0 -4%)" },
@@ -624,7 +649,7 @@ html body .cta-touch:hover, html body .c2 .btn:hover, html body .c2 .btn.blue:ho
   entrance($("#d-cta"), { opacity: 0, y: "16px", scale: 0.985 }, { opacity: 1, y: "0px", scale: 1 }, 920, 800);
 
   // mobile
-  entrance($("#m-lead"), { opacity: 0, filter: "blur(8px)", y: "10px" }, { opacity: 1, filter: "blur(0px)", y: "0px" }, 300, 1100);
+  entrance($("#m-lead"), { opacity: 0, filter: "blur(8px) drop-shadow(0 0 0px rgba(150, 215, 255, 0)) drop-shadow(0 0 0px rgba(90, 170, 255, 0)) drop-shadow(0 0 0px rgba(70, 110, 255, 0))", y: "10px" }, { opacity: 1, filter: "blur(0px) drop-shadow(0 0 4px rgba(170, 225, 255, .95)) drop-shadow(0 0 14px rgba(90, 170, 255, .8)) drop-shadow(0 0 34px rgba(70, 110, 255, .55))", y: "0px" }, 300, 1100);
   entrance($("#m-div"), { scaleX: 0 }, { scaleX: 1 }, 620, 900);
   entrance($("#m-sub"), { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)" }, 780, 1000);
   entrance($("#m-cta"), { opacity: 0, y: "16px", scale: 0.985 }, { opacity: 1, y: "0px", scale: 1 }, 920, 800);
