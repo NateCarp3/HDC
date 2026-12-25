@@ -347,6 +347,16 @@ html body .c2 .intro { max-width: min(100%, 980px); font-size: 24px; line-height
 .c2 .qa .reach .big { width: fit-content; margin-left: auto; margin-right: auto; }
 .c2 .qa .reach .row { justify-content: center; width: 100%; }
 .c2 .qa .reach .fine { margin-left: auto; margin-right: auto; }
+/* services: bigger cards — 3 on top, 2 below on wide screens */
+@media (min-width: 1000px) {
+  .c2 .g5 { grid-template-columns: repeat(6, 1fr); }
+  .c2 .g5 > .cell { grid-column: span 2; }
+  .c2 .g5 > .cell:nth-child(n+4) { grid-column: span 3; }
+}
+.c2 .g5 .cell { padding: 28px 28px 34px; gap: 16px; }
+.c2 .g5 .cell h3 { font-size: clamp(28px, 2.4vw, 38px); }
+.c2 .g5 .cell p { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.45; }
+.c2 .g5 .cell .art.photo { border-radius: 16px; }
 
 .home-btn { gap: 9px; padding: 7px 16px 7px 8px; border-radius: 999px; position: relative; color: #eaf6ff; text-decoration: none;
   background: rgba(6, 14, 48, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
