@@ -721,7 +721,9 @@ function bkRestPose(cam, pos, look) {
   const D = Math.PI / 180, az = (CONFIG.camAz - cam.x * CONFIG.turnAz * CONFIG.parallax) * D, el = (CONFIG.camElev - cam.y * CONFIG.turnEl * CONFIG.parallax) * D
   if (!window.__bkAsk) { window.__bkAsk = 1; window.addEventListener('message', e => { if (e.data && e.data.c2ask) window.__bkGapSent = 9 }) }
   const tH = Math.tan(CONFIG.fov * D / 2), d = Math.max(CONFIG.camDist, fh / (2 * tH), (window.__bkHalfW || 0) / ((asp < 1 ? 0.8 : 0.9) * tH * asp))
-  { const g = (window.__bkGapX || 0) / (d * tH * asp); if (window.parent !== window && Math.abs(g - (window.__bkGapSent ?? 9)) > 0.001) { window.__bkGapSent = g; window.parent.postMessage({ c2gap: g }, '*') } }
+  { const g = (window.__bkGapX || 0) / (d * tH * asp); if (window.parent !== window && Math.abs(g - (window.__bkGapSent ?? 9)) > 0.001) { window.__bkGapSent = g
+      const kk2 = Math.min(1, Math.max(0, (asp - 0.462) / 1.138)), sy = CONFIG.ctrYp + (CONFIG.ctrY - CONFIG.ctrYp) * kk2
+      window.parent.postMessage({ c2gap: g, c2box: { hw: (window.__bkHalfW || 0) / (d * tH * asp), hh: (window.__bkHalfH || 0) / (d * tH), cy: 0.5 + sy } }, '*') } }
   look.set(0, CONFIG.lookY, 0)
   pos.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(d).add(look)
 }
@@ -1103,7 +1105,7 @@ class ShopSign {
     const ox = (X0 + X1) / 2, oy = (Y0 + Y1) / 2; window.__bkGapX = (gapMid - ox) * s
     for (const g of glyphs) { g.L = g.loops.map(L => L.map(p => [(p[0] - ox) * s, -(p[1] - oy) * s])); g.shapes = ssShapes(g.L)
       let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (const L of g.L) for (const p of L) { a = Math.min(a, p[0]); b = Math.max(b, p[0]); c = Math.min(c, p[1]); d = Math.max(d, p[1]) } g.box = [a, b, c, d] }
-    this.box = [(X0 - ox) * s, (X1 - ox) * s, -(Y1 - oy) * s, -(Y0 - oy) * s]; window.__bkHalfW = Math.max(-this.box[0], this.box[1])
+    this.box = [(X0 - ox) * s, (X1 - ox) * s, -(Y1 - oy) * s, -(Y0 - oy) * s]; window.__bkHalfW = Math.max(-this.box[0], this.box[1]); window.__bkHalfH = (this.box[3] - this.box[2]) / 2
     // the letters
     for (const m of this.letters) { this.sign.remove(m); m.geometry.dispose() } this.letters = []
     const z0 = C.standoff, D = C.letterDepth, bev = C.bevel
