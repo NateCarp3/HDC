@@ -410,6 +410,14 @@ html body .c2 .cell .tag.blue { background: rgba(30, 70, 255, .55); }
 #hero > .scrim { bottom: auto; top: 47vh; top: 47lvh; height: 53vh; height: 53lvh; }
 html, body { overscroll-behavior-y: none; }
 #hero canvas { width: 100%; height: 100%; }
+html body .c2 h2 .ttl { display: inline-block; font-weight: 700 !important; letter-spacing: -0.01em !important;
+  background-image: repeating-linear-gradient(96deg, rgba(235, 242, 255, .98) 0 1.5px, rgba(140, 175, 255, .82) 1.5px 3.5px, rgba(110, 215, 255, .95) 3.5px 4.5px, rgba(190, 175, 255, .85) 4.5px 6.5px, rgba(225, 235, 255, .95) 6.5px 8px);
+  background-size: 160px 100%; -webkit-background-clip: text; background-clip: text; animation: ttlFlow 5s linear infinite;
+  filter: drop-shadow(0 0 2px rgba(190, 215, 255, .95)) drop-shadow(0 0 10px rgba(120, 150, 255, .75)) drop-shadow(0 0 26px rgba(90, 110, 255, .5)); }
+html body .c2 h2 .ttl, html body .c2 h2 .ttl * { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; font-weight: 700 !important; }
+@keyframes ttlFlow { to { background-position: 160px 0; } }
+@media (max-width: 1023px) { html body .c2 h2 .ttl { filter: drop-shadow(0 0 2px rgba(190, 215, 255, .8)) drop-shadow(0 0 8px rgba(110, 140, 255, .45)); } }
+@media (prefers-reduced-motion: reduce) { html body .c2 h2 .ttl { animation: none; } }
 </style>
 </head>
 <body>
@@ -490,7 +498,7 @@ html, body { overscroll-behavior-y: none; }
   <section id="services">
     <div class="wrap">
       <p class="eyebrow up"><b>01</b> Services</p>
-      <h2 class="up d1">Everything a local business needs <span class="dim">to get found.</span></h2>
+      <h2 class="up d1"><span class="ttl">Everything a local business needs <span class="dim">to get found.</span></span></h2>
       <div class="grid g5 up d2">
         <div class="cell"><span class="num">01</span><span class="tag">Starter</span><h3>Website</h3><p>A clean, fast site that looks right on every phone.</p></div>
         <div class="cell"><span class="num">02</span><span class="tag">Starter</span><h3>Google profile</h3><p>Set up or fixed, so customers find you on Search and Maps.</p></div>
@@ -503,7 +511,7 @@ html, body { overscroll-behavior-y: none; }
   <section id="work">
     <div class="wrap">
       <p class="eyebrow up"><b>02</b> Sample concepts</p>
-      <h2 class="up d1">What your site could <span class="dim">look like.</span></h2>
+      <h2 class="up d1"><span class="ttl">What your site could <span class="dim">look like.</span></span></h2>
       <p class="intro up d2">Sample designs for made-up local businesses, so you can see the style. Your free mockup is designed for your business.</p>
       <div class="work">
         <figure class="shot up"><video src="img/ai-studio/showreel/c2-sample-1.mp4" muted loop playsinline preload="metadata"></video><div><b>Bramble &amp; Rye</b><span>Bakery · sample concept</span></div></figure>
@@ -516,7 +524,7 @@ html, body { overscroll-behavior-y: none; }
   <section id="pricing">
     <div class="wrap">
       <p class="eyebrow up"><b>03</b> Pricing</p>
-      <h2 class="up d1">Simple pricing. <span class="dim">No surprises.</span></h2>
+      <h2 class="up d1"><span class="ttl">Simple pricing. <span class="dim">No surprises.</span></span></h2>
       <div class="plans">
         <div class="plan up">
           <p class="name"><span>Starter</span><span>Get online</span></p>
@@ -556,7 +564,7 @@ html, body { overscroll-behavior-y: none; }
       <img class="up" src="img/nathan.jpg" alt="Nathan Carpenter, founder of C2 Digital Studio" loading="lazy">
       <div>
         <p class="eyebrow up"><b>04</b> About</p>
-        <h2 class="up d1">Nathan Carpenter, <span class="dim">founder.</span></h2>
+        <h2 class="up d1"><span class="ttl">Nathan Carpenter, <span class="dim">founder.</span></span></h2>
         <p class="intro up d2">I graduated from Stevens Institute of Technology with a Mechanical Engineering degree and earned a Web Development certification from Coding Dojo. I'm passionate about web development and helping small businesses grow.</p>
         <div class="creds up d3">
           <div><span>Degree</span>Stevens Institute of Technology</div>
@@ -571,7 +579,7 @@ html, body { overscroll-behavior-y: none; }
   <section id="faq">
     <div class="wrap">
       <p class="eyebrow up"><b>05</b> FAQ</p>
-      <h2 class="up d1">Before we start.</h2>
+      <h2 class="up d1"><span class="ttl">Before we start.</span></h2>
       <div class="faq up d2">
         <details><summary>What do I need to have ready?</summary><p>Your business name, hours and a few photos. We help with the rest.</p></details>
         <details><summary>What's the free mockup?</summary><p>We design a preview of your site first, so you can see it before you decide.</p></details>
@@ -586,7 +594,7 @@ html, body { overscroll-behavior-y: none; }
   <section id="contact" class="contact">
     <div class="wrap">
       <p class="eyebrow up"><b>06</b> Get in touch</p>
-      <h2 class="up d1">Start with a <span class="dim">free mockup.</span></h2>
+      <h2 class="up d1"><span class="ttl">Start with a <span class="dim">free mockup.</span></span></h2>
       <a class="big up d2" href="tel:+16098640156">(609) 864-0156</a>
       <div class="row up d3">
         <a class="btn blue" href="mailto:hudsondigitalagency@gmail.com?subject=Free%20mockup%20request">Email us</a>
