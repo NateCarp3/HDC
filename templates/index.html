@@ -397,6 +397,12 @@ html body .mob .lead-p { position: relative; padding: 16px 18px; border-radius: 
 html body .mob .lead-p::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; opacity: .55;
   background: linear-gradient(110deg, #5fd4ff, #3b6bff 40%, #ff7fb4 70%, #5fd4ff); background-size: 220% 100%; animation: homeSweep 4s linear infinite;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+html body .c2 .eyebrow, html body .c2 h2, html body .c2 .intro, html body .c2 .fine, html body .c2 .big, html body .c2 .cell, html body .c2 .plan, html body .c2 .shot, html body .c2 .about .creds div, html body .c2 details, html body .c2 footer .wrap span, html body .title-bubble { background: rgba(6, 14, 48, .18) !important; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: none;
+  box-shadow: 0 0 0 1px rgba(120, 200, 255, .3), 0 0 10px rgba(80, 190, 255, .15) !important; }
+html body .title-bubble { animation: bubIn 1.6s cubic-bezier(.16,1,.3,1) 1.1s forwards; }
+html body .c2 .eyebrow::before, html body .c2 h2::before, html body .c2 .intro::before, html body .c2 .fine::before, html body .c2 .big::before, html body .c2 .cell::before, html body .c2 .plan::before, html body .c2 .shot::before, html body .c2 .about .creds div::before, html body .c2 details::before, html body .c2 footer .wrap span::before, html body .title-bubble::before { opacity: .55; }
+html body .c2 .plan.hi { background: rgba(30, 70, 255, .2) !important; }
+html body .c2 .cell .tag.blue { background: rgba(30, 70, 255, .55); }
 </style>
 </head>
 <body>
