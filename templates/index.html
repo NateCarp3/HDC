@@ -483,6 +483,8 @@ html body .c2 section[id] h2 .ttl { filter: none !important; }
 html body .c2 #about h2 { max-width: none !important; }
 html body .c2 #about h2 .dim { display: block; font-size: .45em; margin-top: .15em; }
 html body .c2 #about h2 .nm { white-space: nowrap; }
+/* C2 STUDIO title bubble on wide screens too, so it can carry the electric border */
+@media (min-width: 1024px), (min-width: 600px) and (min-aspect-ratio: 1/1), (min-width: 600px) and (min-aspect-ratio: 1/1) { html body .title-bubble { display: block; } }
 
 .home-btn { gap: 9px; padding: 7px 16px 7px 8px; border-radius: 999px; position: relative; color: #eaf6ff; text-decoration: none;
   background: rgba(6, 14, 48, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
@@ -2213,6 +2215,8 @@ window.c2ElectricBorder = c2ElectricBorder;
   document.querySelectorAll('.c2 section[id] h2').forEach(function (h) {
     c2ElectricBorder(h, { color: '#7df9ff', glowColor: '#3d7bff', borderRadius: 24, intensity: 0.7, strands: 2, chaos: 0.45, spread: 0.5, arcs: 0.5, cursorRadius: 80 }); });
   var heroGone = function () { var y = document.body.scrollTop || window.scrollY; return y > (document.documentElement.clientHeight || innerHeight) * 0.9; };
+  var tb = document.querySelector('.title-bubble');
+  if (tb) c2ElectricBorder(tb, { color: '#7df9ff', glowColor: '#3d7bff', borderRadius: 999, intensity: 0.85, strands: 3, chaos: 0.5, spread: 0.6, arcs: 0.8, cursorRadius: 110, paused: heroGone });
   ['d-cta', 'm-cta'].forEach(function (id) { var b = document.getElementById(id); if (!b) return;
     c2ElectricBorder(b, { color: '#7df9ff', glowColor: '#3d7bff', borderRadius: 30, thickness: 1.2, strands: 2, chaos: 0.4, spread: 0.45, cursorRadius: 60, arcs: 0.7, intensity: 0.8, paused: heroGone }); });
 })();
