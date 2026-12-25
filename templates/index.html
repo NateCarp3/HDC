@@ -213,6 +213,7 @@ body { overflow-x: hidden; overflow-y: auto; }
 .c2 .grid { display: grid; gap: 1px; margin-top: 64px; background: var(--hero-divider); border: 1px solid var(--hero-divider); border-radius: 12px; overflow: hidden; }
 .c2 .g4 { grid-template-columns: repeat(4, 1fr); }
 .c2 .g3 { grid-template-columns: repeat(3, 1fr); }
+.c2 .g5 { grid-template-columns: repeat(5, 1fr); }
 .c2 .cell { background: #000; padding: 32px 28px 36px; min-height: 260px; display: flex; flex-direction: column; gap: 14px; }
 .c2 .num { font-size: 13px; color: rgba(255,255,255,.45); letter-spacing: .06em; }
 .c2 .cell h3 { margin-top: auto; font-size: 26px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; }
@@ -220,7 +221,7 @@ body { overflow-x: hidden; overflow-y: auto; }
 .c2 .tag { align-self: flex-start; font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--hero-divider); color: rgba(255,255,255,.75); }
 .c2 .tag.blue { background: var(--brand); border-color: var(--brand); color: #fff; }
 /* pricing */
-.c2 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 64px; }
+.c2 .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 64px; }
 .c2 .plan { border: 1px solid var(--hero-divider); border-radius: 12px; padding: 32px 28px; display: flex; flex-direction: column; gap: 18px; background: #050505; }
 .c2 .plan.hi { background: linear-gradient(160deg, #0039ff 0%, #001a8c 100%); border-color: transparent; }
 .c2 .plan .name { font-size: 15px; color: rgba(255,255,255,.75); display: flex; justify-content: space-between; }
@@ -271,14 +272,14 @@ body { overflow-x: hidden; overflow-y: auto; }
 @media (hover: hover) { .c2 .btn:hover { background: rgba(255,255,255,.85); } .c2 .btn.blue:hover { background: #2a5bff; } }
 @media (max-width: 1023px) {
   .c2 section { padding: 88px 0; }
-  .c2 .g4 { grid-template-columns: repeat(2, 1fr); }
-  .c2 .g3, .c2 .plans, .c2 .work { grid-template-columns: 1fr; }
+  .c2 .g4, .c2 .g5, .c2 .plans { grid-template-columns: repeat(2, 1fr); }
+  .c2 .g3, .c2 .work { grid-template-columns: 1fr; }
   .c2 .about { grid-template-columns: 1fr; gap: 36px; }
   .c2 .about img { max-width: 420px; }
 }
 @media (max-width: 560px) {
   .c2 .wrap { padding: 0 18px; }
-  .c2 .g4 { grid-template-columns: 1fr; }
+  .c2 .g4, .c2 .g5, .c2 .plans { grid-template-columns: 1fr; }
   .c2 .cell { min-height: 0; }
   .c2 .price { font-size: 52px; }
   .c2 summary { font-size: 19px; }
@@ -451,11 +452,12 @@ html body .overlay, html body .overlay *, html body .c2, html body .c2 *, html b
     <div class="wrap">
       <p class="eyebrow up"><b>01</b> Services</p>
       <h2 class="up d1">Everything a local business needs <span class="dim">to get found.</span></h2>
-      <div class="grid g4 up d2">
+      <div class="grid g5 up d2">
         <div class="cell"><span class="num">01</span><span class="tag">Starter</span><h3>Website</h3><p>A clean, fast site that looks right on every phone.</p></div>
         <div class="cell"><span class="num">02</span><span class="tag">Starter</span><h3>Google profile</h3><p>Set up or fixed, so customers find you on Search and Maps.</p></div>
         <div class="cell"><span class="num">03</span><span class="tag">Starter</span><h3>Tap to call</h3><p>Call, text and directions one tap away on every page.</p></div>
         <div class="cell"><span class="num">04</span><span class="tag blue">Growth</span><h3>Google Ads</h3><p>Ads managed for you, so you show up when people search.</p></div>
+        <div class="cell"><span class="num">05</span><span class="tag blue">Electric</span><h3>Social media ads</h3><p>Facebook and Instagram ads managed for you, to reach people nearby.</p></div>
       </div>
     </div>
   </section>
@@ -479,27 +481,34 @@ html body .overlay, html body .overlay *, html body .c2, html body .c2 *, html b
       <div class="plans">
         <div class="plan up">
           <p class="name"><span>Starter</span><span>Get online</span></p>
-          <p class="price">$500<small>setup</small></p>
-          <p>then $25 a month</p>
-          <ul><li>Website, built for phones</li><li>Google Business Profile</li><li>Tap to call, text and directions</li><li>Kept online and up to date</li></ul>
+          <p class="price">$99<small>/ month</small></p>
+          <p>$1,500 setup</p>
+          <ul><li>Animated website, built for phones</li><li>Hosting and small edits included</li><li>Google Business Profile set up</li><li>Tap to call, text and directions</li></ul>
           <a class="btn" href="#contact">Start with Starter</a>
         </div>
         <div class="plan hi up d1">
           <p class="name"><span>Growth</span><span>More customers</span></p>
-          <p class="price">$250<small>/ month</small></p>
-          <p>$500 setup · 3-month minimum</p>
-          <ul><li>Everything in Starter</li><li>Google Ads managed for you</li><li>Ad budget paid directly to Google</li><li>About $300 a month to start</li></ul>
+          <p class="price">$499<small>/ month</small></p>
+          <p>$1,500 setup · 3-month minimum</p>
+          <ul><li>Everything in Starter</li><li>Google Ads managed for you</li><li>Google profile kept up to date</li><li>Ad budget paid directly to Google</li></ul>
           <a class="btn" href="#contact">Start with Growth</a>
         </div>
         <div class="plan up d2">
+          <p class="name"><span>Electric</span><span>All in one</span></p>
+          <p class="price">$899<small>/ month</small></p>
+          <p>$2,500 setup · 3-month minimum</p>
+          <ul><li>Full 3D signature website</li><li>Google Ads managed for you</li><li>Facebook and Instagram ads managed</li><li>Google profile kept up to date</li></ul>
+          <a class="btn" href="#contact">Go Electric</a>
+        </div>
+        <div class="plan up d3">
           <p class="name"><span>Founding offer</span><span>First 5 clients</span></p>
-          <p class="price">$100<small>off setup</small></p>
-          <p>on either plan</p>
+          <p class="price">50%<small>off setup</small></p>
+          <p>on any plan</p>
           <ul><li>In exchange for an honest review</li><li>And permission to show your site</li><li>Same site, same support</li></ul>
           <a class="btn blue" href="#contact">Claim a spot</a>
         </div>
       </div>
-      <p class="fine up">Your Google Ads budget is separate and goes straight to Google.</p>
+      <p class="fine up">Ad budgets are separate and go straight to Google, Facebook and Instagram. We suggest at least $500 a month for Google Ads.</p>
     </div>
   </section>
 
@@ -529,7 +538,8 @@ html body .overlay, html body .overlay *, html body .c2, html body .c2 *, html b
         <details><summary>What's the free mockup?</summary><p>We design a preview of your site first, so you can see it before you decide.</p></details>
         <details><summary>How long does it take?</summary><p>It depends on your business. You get a date on our first call.</p></details>
         <details><summary>Do I need a Google account?</summary><p>No. We set up or fix your Google Business Profile with you.</p></details>
-        <details><summary>Is the ad budget separate?</summary><p>Yes. On Growth, it goes straight to Google. We suggest about $300 a month to start.</p></details>
+        <details><summary>Is the ad budget separate?</summary><p>Yes. It goes straight to Google, Facebook and Instagram, not to us. We suggest at least $500 a month for Google Ads to start.</p></details>
+        <details><summary>Do you run social media ads?</summary><p>Yes. On Electric, we manage Facebook and Instagram ads for you, alongside Google Ads.</p></details>
       </div>
     </div>
   </section>
