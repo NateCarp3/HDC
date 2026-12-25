@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Palisade Roofing Co. — Roof repair and re-roofing in North Jersey</title>
+<meta name="description" content="Tear-offs, re-roofs, leak repair and storm claims across Hudson and Bergen County. Free inspection, a written fixed price, and the same crew leader from first nail to last." />
+<meta name="theme-color" content="#531328" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="assets/gfonts/gf0.css" rel="stylesheet" />
+
+<script type="importmap">
+{ "imports": { "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.mjs" } }
+</script>
+
+<style>
+/* ==========================================================================
+   PALISADE — portable single-file port of c2-studio.
+   Four design frames: 390 (max-md), 768 (base), 1024 (lg), 1440 (desk).
+   Every size is a rem on a 16px root; the root scales below 390 and above 1440.
+   ========================================================================== */
+
+/* ---- Tier 1 primitives (the only tier with literals) --------------------- */
+:root {
+  --raw-color-white: #ffffff;
+  --raw-color-black: #000000;
+  --raw-color-slate-950: #350e1b;   /* color/ink */
+  --raw-color-slate-500: #7e5e69;   /* color/muted */
+  --raw-color-navy-800: #531328;    /* color/text-accent + footer field */
+  --raw-color-sand-300: #bdb9b3;    /* color/on-dark-muted */
+  --raw-color-neutral-200: #e4e7e5; /* color/line */
+  --raw-color-neutral-50: #f5f6f7;  /* color/soft */
+  --raw-color-neutral-25: #fcfcfc;  /* color/page */
+  --raw-color-ink-alpha-12: rgba(18, 22, 27, 0.12);
+  --raw-color-stone-200: #e2dcd2;
+  --raw-color-green-500: #68429e;
+  --raw-color-slate-200: #dee3e8;
+  --raw-color-navy-950: #320e17;
+  --raw-color-navy-700: #631730;
+  --raw-shadow-card: 0 2px 12px 0 rgba(0, 0, 0, 0.05);
+  --raw-shadow-form: 0 16px 48px 0 rgba(0, 0, 0, 0.18);
+  --raw-shadow-popover: 0 8px 24px 0 rgba(0, 0, 0, 0.22);
+  --raw-shadow-marker: 0 4px 6px 0 rgba(0, 0, 0, 0.25);
+  --raw-blur-glass: 10px;
+  --raw-blur-glass-strong: 12px;
+  --raw-duration-fast: 150ms;
+  --raw-duration-normal: 250ms;
+
+  /* ---- Tier 2 semantic roles ---- */
+  --page: var(--raw-color-neutral-25);
+  --surface: var(--raw-color-white);
+  --soft: var(--raw-color-neutral-50);
+  --deep: var(--raw-color-navy-800);
+  --ink: var(--raw-color-slate-950);
+  --muted: var(--raw-color-slate-500);
+  --accent: var(--raw-color-navy-800);
+  --on-dark: var(--raw-color-white);
+  --on-dark-muted: var(--raw-color-sand-300);
+  --line: var(--raw-color-neutral-200);
+  --line-soft: var(--raw-color-ink-alpha-12);
+  --line-warm: var(--raw-color-stone-200);
+  --live: var(--raw-color-green-500);
+  --track: var(--raw-color-slate-200);
+  --ink-strong: var(--raw-color-navy-950);
+  --marker-open: var(--raw-color-navy-700);
+  --scrim: var(--raw-color-black);
+  --elevation-card: var(--raw-shadow-card);
+  --elevation-form: var(--raw-shadow-form);
+  --elevation-popover: var(--raw-shadow-popover);
+  --elevation-marker: var(--raw-shadow-marker);
+  --glass-blur: var(--raw-blur-glass);
+  --glass-blur-strong: var(--raw-blur-glass-strong);
+  --duration-fast: var(--raw-duration-fast);
+  --duration-normal: var(--raw-duration-normal);
+  --ease-entrance: cubic-bezier(0.2, 0, 0, 1);
+
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  /* ---- Tier 3 type scale (Figma node 3120:3222) ---- */
+  --text-wordmark: 19.8536cqw;     /* 279.54px of 1408 */
+  --text-wordmark-lg: 19.0613cqw;  /* 189.09px of 992 */
+  --text-wordmark-md: 19.4293cqw;  /* 143px of 736 */
+  --text-wordmark-sm: 17.1671cqw;  /* 60.085px of 350 */
+  --text-d1: 5.5rem;
+  --text-d2: 4.5rem;
+  --text-d3: 3.5rem;
+  --text-d4: 2.75rem;
+  --text-d5: 2.25rem;
+  --text-micro: 0.75rem;
+  --text-h2: 2rem;
+  --text-h3: 1.5rem;
+  --text-lead: 1.25rem;
+  --text-body-lg: 1.125rem;
+  --text-body: 1rem;
+  --text-meta: 0.875rem;
+
+  --leading-wordmark: 17.2989cqw;
+  --leading-wordmark-lg: 16.5751cqw;
+  --leading-wordmark-md: 16.712cqw;
+  --leading-wordmark-sm: 15.4837cqw;
+  --leading-d1: 5.5rem;
+  --leading-d1-tight: 5rem;
+  --leading-d2: 4.75rem;
+  --leading-d3: 3.625rem;
+  --leading-d4: 3rem;
+  --leading-d5: 2.5rem;
+  --leading-micro: 1.125rem;
+  --leading-h2: 2.5rem;
+  --leading-h2-compact: 2.25rem;
+  --leading-h3: 2rem;
+  --leading-lead: 1.75rem;
+  --leading-body-lg: 1.625rem;
+  --leading-body: 1.5rem;
+  --leading-meta: 1.25rem;
+  --leading-snug: 1.3;
+
+  --tracking-wordmark: -0.8759cqw;
+  --tracking-wordmark-lg: -0.8288cqw;
+  --tracking-wordmark-md: -1.117cqw;
+  --tracking-d1: -0.25rem;
+  --tracking-d2: -0.1875rem;
+  --tracking-d3: -0.125rem;
+  --tracking-d4: -0.09375rem;
+  --tracking-h2: -0.0625rem;
+  --tracking-h3: -0.03125rem;
+  --tracking-caps: 0.0625rem;
+
+  --spacing-cap-trim-d3: 0.5625rem;
+  --spacing-cap-trim-d4: 0.5rem;
+  --spacing-wordmark-band: 14.4886cqw;
+  --spacing-wordmark-inset: 1.3494cqw;
+  --spacing-wordmark-rise: 1.4915cqw;
+  --spacing-wordmark-band-lg: 14.0121cqw;
+  --spacing-wordmark-inset-lg: 3.125cqw;
+  --spacing-wordmark-rise-lg: 1.4315cqw;
+  --spacing-wordmark-band-md: 14.2663cqw;
+  --spacing-wordmark-inset-md: 3.3967cqw;
+  --spacing-wordmark-rise-md: 1.345cqw;
+  --spacing-wordmark-band-sm: 12.5714cqw;
+  --spacing-wordmark-inset-sm: 4.8571cqw;
+  --spacing-wordmark-rise-sm: 1.486cqw;
+
+  --radius-page: 2rem;
+  --radius-frame: 1.5rem;
+  --radius-card: 1.25rem;
+  --radius-chip: 1.125rem;
+  --radius-thumb: 1rem;
+  --radius-assurance: 0.875rem;
+  --radius-photo: 0.75rem;
+  --radius-pill: 1.75rem;
+}
+
+/* ---- The adaptive root ---------------------------------------------------- */
+html { font-size: calc(100vw / 24.375); }
+@media (min-width: 390px)  { html { font-size: 16px; } }
+@media (min-width: 1441px) { html { font-size: calc(100vw / 90); } }
+@media (min-width: 1920px) { html { font-size: calc(120rem / 90); } }
+
+/* ---- Reset ---------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
+html { -webkit-text-size-adjust: 100%; font-family: var(--font-sans); line-height: 1.5; }
+body { background: var(--soft); color: var(--ink); font-family: var(--font-sans); }
+img, picture, svg { display: block; }
+picture { display: contents; }
+img { max-width: 100%; height: auto; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button, input, fieldset, legend { font: inherit; color: inherit; background: none; }
+button { cursor: pointer; }
+input::placeholder { color: var(--muted); }
+h1, h2, h3, p, dl, dd, dt, blockquote { font: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* ---- Shared type utilities ------------------------------------------------ */
+.mono { font-family: var(--font-mono); }
+.meta { font-size: var(--text-meta); line-height: var(--leading-meta); }
+.micro { font-size: var(--text-micro); line-height: var(--leading-micro); }
+.caps { letter-spacing: var(--tracking-caps); }
+.fw5 { font-weight: 500; } .fw6 { font-weight: 600; } .fw7 { font-weight: 700; }
+.nowrap { white-space: nowrap; }
+.rule { height: 1px; width: 100%; flex-shrink: 0; background: var(--line); }
+.rule.warm { background: var(--line-warm); }
+.rule.soft { background: var(--line-soft); }
+.rule.on-dark { background: rgba(255,255,255,.14); }
+.ico { display: block; flex-shrink: 0; }
+.ico svg, .step-arrow svg, .hot-ring svg, .pill-arrow svg { display: block; width: 100%; height: 100%; }
+
+/* ---- Text engine ----------------------------------------------------------
+   Words are flex items; the space between them is a column-gap in em. */
+.te { display: flex; flex-wrap: wrap; position: relative; column-gap: 0.3em; }
+.te > .te-split { display: contents; }
+.te .w { display: block; white-space: nowrap; }
+.te .l { display: inline-block; }
+
+/* ---- Buttons and chips ---------------------------------------------------- */
+.pill { display: flex; align-items: center; justify-content: space-between; height: 3.5rem; padding: 0 1.5rem; border-radius: var(--radius-pill); flex-shrink: 0; transition: background-color var(--duration-fast) var(--ease-entrance), opacity var(--duration-fast) var(--ease-entrance); }
+.pill.light { background: var(--soft); color: var(--ink); gap: 0.75rem; }
+.pill.light:hover { background: var(--surface); }
+.pill.deep { background: var(--deep); color: var(--on-dark); gap: 1rem; }
+.pill.deep:hover { opacity: 0.9; }
+.pill.block { width: 100%; }
+.pill.compact { height: 3rem; }
+.pill-label { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); letter-spacing: var(--tracking-caps); display: block; font-weight: 500; white-space: nowrap; text-transform: uppercase; }
+.pill-win { height: 1.25rem; flex-shrink: 0; overflow: hidden; }
+.pill-roll { display: block; }
+.pill-arrow { width: 0.603125rem; height: 0.603125rem; flex-shrink: 0; }
+.pill-arrow svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.chip { display: flex; flex-shrink: 0; align-items: center; justify-content: center; overflow: hidden; height: 2.25rem; border-radius: var(--radius-chip); padding: 0 1rem; }
+.chip > span { font-size: var(--text-meta); line-height: var(--leading-meta); font-weight: 500; white-space: nowrap; }
+.chip.soft { background: var(--soft); color: var(--ink); }
+.chip.glass { background: rgba(255,255,255,.12); color: var(--on-dark); border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur)); }
+.chip.tag { height: 2rem; border-radius: 9999px; padding: 0 1rem; background: rgba(255,255,255,.16); color: var(--on-dark); border: 1px solid rgba(255,255,255,.28); backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur)); }
+.chip.tag > span, .chip.spec > span { font-family: var(--font-mono); }
+.chip.spec { height: 2rem; border-radius: var(--radius-thumb); padding: 0 0.75rem; background: var(--soft); color: var(--muted); }
+@media (max-width: 767.98px) { .chip.ph5 { padding: 0 1.25rem; } }
+
+/* ---- Eyebrow -------------------------------------------------------------- */
+.eyebrow { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); display: flex; align-items: flex-start; font-weight: 500; white-space: nowrap; color: var(--ink); }
+.eyebrow.on-dark { color: rgba(255,255,255,.65); }
+.eyebrow .te { column-gap: 0.6em; }
+.eyebrow .idx { color: var(--accent); }
+.eyebrow.on-dark .idx { color: inherit; }
+.eyebrow .gap { width: 1.2em; flex-shrink: 0; }
+
+/* ---- Section head ---------------------------------------------------------- */
+.shead { display: flex; width: 100%; align-items: flex-end; gap: 4rem; }
+.shead-left { display: flex; min-width: 1px; flex: 1; flex-direction: column; align-items: flex-start; gap: 1rem; }
+.shead h2 { font-size: var(--text-d4); line-height: var(--leading-d4); letter-spacing: var(--tracking-d3); width: 100%; font-weight: 700; color: var(--ink); }
+.shead h2 .te { column-gap: 0.1543em; }
+.shead h2 .dim { color: var(--muted); }
+.shead-aside { font-size: var(--text-body); line-height: var(--leading-body); width: 14rem; flex-shrink: 0; font-weight: 400; color: var(--muted); }
+.shead .flow-lg { display: contents; }
+.shead .stack-lg { display: none; }
+.shead.flow .flow-lg { display: contents; }
+.shead.flow .stack-lg { display: none; }
+@media (min-width: 1024px) {
+  .shead { gap: 2rem; }
+  .shead h2 { font-size: var(--text-d3); line-height: var(--leading-d3); }
+  .shead-aside { width: 20rem; }
+  .shead .stack-lg, .shead.flow .stack-lg { display: contents; }
+  .shead .flow-lg, .shead.flow .flow-lg { display: none; }
+}
+@media (min-width: 1440px) {
+  .shead { justify-content: space-between; gap: 0; padding-right: 1rem; }
+  .shead-left { width: 55rem; flex: none; }
+  .shead h2 { width: 47.5rem; }
+  .shead-aside { width: 25rem; }
+}
+@media (max-width: 767.98px) {
+  .shead { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+  .shead-left { width: 100%; flex: none; }
+  .shead h2 { font-size: var(--text-h2); line-height: var(--leading-h2-compact); letter-spacing: var(--tracking-h2); }
+  .shead-aside { width: 100%; }
+}
+/* below 1024 the non-flow head stacks two engines (line 1 / line 2). */
+.shead:not(.flow) .flow-lg { display: none; }
+.shead:not(.flow) .stack-lg { display: contents; }
+
+/* ---- Page shell ------------------------------------------------------------ */
+.page-field { min-height: 100lvh; width: 100%; background: var(--soft); padding: 1rem; }
+.page-card { width: 100%; border-radius: var(--radius-page); background: var(--page); }
+.well { display: flex; width: 100%; flex-direction: column; align-items: flex-start; border-top-left-radius: var(--radius-page); border-top-right-radius: var(--radius-page); background: var(--surface); padding: 1rem 1rem 0; }
+main { margin-top: -5rem; display: flex; width: 100%; flex-direction: column; align-items: flex-start; }
+@media (min-width: 1024px) { main { margin-top: -5.5rem; } }
+@media (max-width: 767.98px) {
+  .page-field { padding: 0; }
+  .page-card { background: var(--surface); padding: 0 1.25rem 1.25rem; }
+  .well { border-radius: 0; padding: 0.75rem 0 0; }
+  main { margin-top: -4.25rem; }
+}
+
+/* ---- Status bar ------------------------------------------------------------ */
+.status { display: flex; width: 100%; align-items: center; justify-content: space-between; overflow: hidden; padding: 0 1rem 1rem; }
+.status-left { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); display: flex; flex-shrink: 0; align-items: center; gap: 1rem; font-weight: 500; white-space: nowrap; color: var(--muted); }
+.status-left .loc { color: var(--ink); }
+.status-sep { color: var(--muted); }
+.status-crews { display: flex; align-items: center; gap: 0.5rem; }
+.status-hours { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); flex-shrink: 0; font-weight: 500; white-space: pre; color: var(--ink); }
+.status-sep-sm { display: none; }
+.livedot { position: relative; display: grid; flex-shrink: 0; place-items: center; width: 0.375rem; height: 0.375rem; }
+.livedot > span { grid-column: 1; grid-row: 1; width: 100%; height: 100%; border-radius: 9999px; background: var(--live); }
+@media (max-width: 767.98px) {
+  .status { flex-wrap: wrap; justify-content: center; column-gap: 0.5rem; row-gap: 0.25rem; padding: 0 0 1rem; }
+  .status-left, .status-hours { font-size: var(--text-micro); line-height: var(--leading-micro); }
+  .status-left .loc, .status-left .weather, .status-left .status-sep { display: none; }
+  .status-sep-sm { display: inline; font-family: var(--font-mono); font-size: var(--text-micro); line-height: var(--leading-micro); font-weight: 500; color: var(--muted); }
+}
+
+/* ---- Site header ----------------------------------------------------------- */
+.hdr { position: sticky; top: 1rem; z-index: 50; margin-top: 2rem; display: flex; width: 100%; align-items: flex-start; justify-content: space-between; padding: 0 2rem; }
+.hdr-left { display: flex; align-items: center; gap: 0.25rem; }
+.hdr-logo { display: flex; width: 3rem; height: 3rem; align-items: center; justify-content: center; border-radius: 9999px; border-width: 1px; border-style: solid; transition: background-color var(--duration-normal) var(--ease-entrance), color var(--duration-normal) var(--ease-entrance), border-color var(--duration-normal) var(--ease-entrance); }
+.hdr-logo svg { width: 3rem; height: 3rem; }
+.glass { border-color: rgba(255,255,255,.26); background: rgba(255,255,255,.12); color: var(--on-dark); backdrop-filter: blur(var(--glass-blur-strong)); -webkit-backdrop-filter: blur(var(--glass-blur-strong)); }
+.solid { border-color: var(--line); background: var(--page); color: var(--ink); box-shadow: var(--elevation-card); }
+.hdr-nav { display: none; }
+.hdr-links { position: relative; display: flex; height: 3.5rem; align-items: center; gap: 0.5rem; border-radius: var(--radius-pill); border-width: 1px; border-style: solid; padding: 0.5rem; transition: background-color var(--duration-normal) var(--ease-entrance), color var(--duration-normal) var(--ease-entrance), border-color var(--duration-normal) var(--ease-entrance); }
+.hdr-plaque { position: absolute; top: 0.5rem; height: 2.5rem; border-radius: var(--radius-card); background: var(--on-dark); transition: background-color var(--duration-normal) var(--ease-entrance); }
+.hdr-links.solid .hdr-plaque { background: var(--ink); }
+.hdr-link { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); letter-spacing: var(--tracking-caps); position: relative; display: flex; height: 2.5rem; align-items: center; justify-content: center; border-radius: var(--radius-card); padding: 0 1rem; font-weight: 500; white-space: nowrap; transition: color var(--duration-fast) var(--ease-entrance); color: rgba(255,255,255,.82); }
+.hdr-link > span { text-box: trim-both cap alphabetic; }
+.hdr-links.glass .hdr-link.under { color: var(--ink); }
+.hdr-links.solid .hdr-link { color: var(--muted); }
+.hdr-links.solid .hdr-link.under { color: var(--on-dark); }
+.hdr-right { position: relative; display: flex; align-items: center; gap: 0.75rem; }
+.hdr-cta-wrap { display: contents; }
+.hdr-burger { display: flex; width: 3rem; height: 3rem; align-items: center; justify-content: center; border-radius: var(--radius-pill); border-width: 1px; border-style: solid; transition: background-color var(--duration-normal) var(--ease-entrance), color var(--duration-normal) var(--ease-entrance), border-color var(--duration-normal) var(--ease-entrance); }
+.hdr-burger > span { position: relative; display: block; height: 0.75rem; width: 1rem; }
+.hdr-burger i { position: absolute; left: 0; right: 0; display: block; height: 0.09375rem; background: currentColor; }
+.hdr-burger i:first-child { top: 0; }
+.hdr-burger i:last-child { bottom: 0; }
+.menu { position: fixed; inset: 0; z-index: -10; display: flex; flex-direction: column; justify-content: flex-end; background: var(--deep); padding: 7rem 2rem 2rem; color: var(--on-dark); pointer-events: none; }
+.menu.open { pointer-events: auto; }
+.menu ul { display: flex; flex-direction: column; }
+.menu li { border-bottom: 1px solid rgba(255,255,255,.16); }
+.menu li:last-child { border-bottom: 0; }
+.menu-link { font-size: var(--text-d4); line-height: var(--leading-d4); letter-spacing: var(--tracking-d4); display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; font-weight: 700; color: rgba(255,255,255,.72); transition: color var(--duration-fast) var(--ease-entrance); }
+.menu-link:hover, .menu-link.active { color: var(--on-dark); }
+.menu-link .n { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); letter-spacing: var(--tracking-caps); font-weight: 500; color: var(--on-dark-muted); }
+.menu-foot { margin-top: 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.menu-brand { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); letter-spacing: var(--tracking-caps); font-weight: 500; color: var(--on-dark-muted); }
+@media (min-width: 768px) { .menu-link { font-size: var(--text-d3); line-height: var(--leading-d3); letter-spacing: var(--tracking-d3); } .menu-foot .pill { width: auto; } }
+@media (min-width: 1024px) { .hdr-nav { display: block; } .hdr-burger, .menu { display: none; } }
+@media (min-width: 1440px) { .hdr-logo, .hdr-logo svg { width: 3.5rem; height: 3.5rem; } .pill.compact { height: 3.5rem; } }
+@media (max-width: 767.98px) { .hdr { margin-top: 1.25rem; padding: 0 1.25rem; } .hdr-cta-wrap { display: none; } .menu { padding: 7rem 1.25rem 1.5rem; } .menu-brand { display: none; } }
+
+/* ---- Preloader ------------------------------------------------------------ */
+.pre { container-type: inline-size; position: fixed; inset: 0; z-index: 60; overflow: hidden; background: var(--deep); color: var(--on-dark); }
+.pre-mark { pointer-events: none; position: absolute; left: 0; right: 0; bottom: -0.1em; text-align: center; font-size: 19.2cqw; line-height: 1; font-weight: 700; letter-spacing: -0.045em; white-space: nowrap; color: rgba(255,255,255,.07); }
+.pre-body { position: relative; display: flex; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem; padding: 0 2rem; }
+.pre-house { height: auto; width: 5rem; }
+.pre-name { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); letter-spacing: var(--tracking-caps); font-weight: 500; white-space: nowrap; }
+.pre-track { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); margin-top: 0.75rem; display: flex; width: 15rem; align-items: center; gap: 0.75rem; font-weight: 500; }
+.pre-count { width: 2.25rem; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.pre-groove { position: relative; height: 0.125rem; min-width: 1px; flex: 1; overflow: hidden; background: rgba(255,255,255,.35); }
+.pre-fill { position: absolute; inset: 0; transform-origin: left; background: var(--on-dark); }
+@media (min-width: 768px) { .pre-house { width: 6rem; } .pre-track { width: 18rem; } }
+@media (min-width: 1440px) { .pre-body { gap: 1.5rem; } .pre-house { width: 7rem; } }
+@media (max-width: 767.98px) { .pre-body { padding: 0 1.25rem; } .pre-name, .pre-track { font-size: var(--text-micro); line-height: var(--leading-micro); } }
+@media (max-height: 559px) { .pre-mark { font-size: 12cqw; } .pre-body { gap: 0.75rem; padding-bottom: 2.5rem; } .pre-house { width: 4rem; } .pre-track { margin-top: 0.25rem; } }
+
+/* ---- Hero ------------------------------------------------------------------ */
+.hero { width: 100%; }
+.hero-box { position: relative; height: calc(100svh - 6.25rem); min-height: 18rem; width: 100%; overflow: hidden; border-radius: var(--radius-frame); container-type: size; }
+.plx { position: absolute; inset: 0; }
+.plx-in { position: absolute; left: 0; right: 0; top: calc(var(--lead) * -1); bottom: calc(var(--tail) * -1); translate: 0 calc(var(--drift, 0) * (var(--lead) + var(--tail)) - var(--tail)); container-type: size; will-change: transform; }
+.hero-photo { position: absolute; inset: 0; }
+.hero-photo img, .cover { width: 100%; height: 100%; object-fit: cover; }
+.hero-scrim-v { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.62) 0%, rgba(0,0,0,.18) 42%, rgba(0,0,0,.58) 100%); }
+.hero-scrim-h { position: absolute; inset: 0; background: linear-gradient(to right, rgba(0,0,0,.42) 0%, rgba(0,0,0,.05) 50%, rgba(0,0,0,0) 100%); }
+.hero-title { font-size: var(--text-d3); line-height: var(--leading-d3); letter-spacing: var(--tracking-d3); position: absolute; top: 7.5rem; left: 2rem; width: 40rem; font-weight: 700; color: var(--on-dark); }
+.hero-title .dim { color: rgba(255,255,255,.6); }
+.hero-title .v-sm { display: contents; }
+.hero-title .v-lg { display: none; }
+.hero-title .v-md { display: none; }
+.hero-title .v-sm .te { column-gap: 0.1559em; }
+.hero-title .v-lg .te { column-gap: 0.1622em; }
+.hero-title .v-md .te { column-gap: 0.1445em; }
+@media (min-width: 768px)  { .hero-title .v-sm { display: none; } .hero-title .v-md { display: contents; } }
+@media (min-width: 1024px) { .hero-title { font-size: var(--text-d2); line-height: var(--leading-d2); } .hero-title .v-md { display: none; } .hero-title .v-lg { display: contents; } }
+@media (min-width: 1440px) { .hero-title { font-size: var(--text-d1); line-height: var(--leading-d1); letter-spacing: var(--tracking-d1); top: 8rem; width: 56.25rem; } .hero-title .v-lg { display: none; } .hero-title .v-md { display: contents; } }
+@media (max-width: 767.98px) { .hero-box { height: calc(100svh - 4.125rem); min-height: 17rem; } .hero-title { top: 6.25rem; left: 1.25rem; width: 17.375rem; font-size: var(--text-d4); line-height: var(--leading-d4); letter-spacing: var(--tracking-d4); } }
+@media (min-width: 1024px) { .hero-box { min-height: 27rem; } }
+@media (min-width: 1440px) { .hero-box { min-height: 25rem; } }
+@media (max-height: 559px) and (min-width: 768px) and (max-width: 1023.98px) { .hero-title { top: 6rem; font-size: var(--text-d4); line-height: var(--leading-d4); } }
+@media (max-height: 559px) and (max-width: 767.98px) { .hero-title { top: 5.25rem; font-size: var(--text-h2); line-height: var(--leading-h2-compact); letter-spacing: var(--tracking-h2); } }
+
+/* hero callouts */
+.hot { display: none; }
+@media (min-width: 1024px) { .hot { display: contents; } .hot.wide { display: none; } }
+@media (min-width: 1440px) { .hot.wide { display: contents; } }
+.hot-btn { position: absolute; top: var(--dot-top); left: var(--dot-left); display: grid; width: 2.5rem; height: 2.5rem; translate: -50% -50%; place-items: center; border-radius: 9999px; }
+.hot-halo { grid-column: 1; grid-row: 1; width: 1.25rem; height: 1.25rem; border-radius: 9999px; background: var(--on-dark); }
+.hot-ring { grid-column: 1; grid-row: 1; display: grid; width: 1.25rem; height: 1.25rem; }
+.hot-dot { grid-column: 1; grid-row: 1; width: 0.5rem; height: 0.5rem; }
+.hot-leader { pointer-events: none; position: absolute; top: var(--leader-top); left: var(--leader-left); height: 1px; transform-origin: left; background: rgba(255,255,255,.5); margin-left: calc(var(--ring-grow, 0) * 0.625rem); width: calc(var(--leader-width) - var(--ring-grow, 0) * 0.625rem); }
+.hot-label { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); pointer-events: none; position: absolute; top: var(--label-top); left: var(--label-left); font-weight: 500; white-space: nowrap; color: var(--on-dark); }
+.hot-label .te { column-gap: 0.6em; }
+.hot-label .note { margin-top: 0.125rem; color: rgba(255,255,255,.62); }
+@media (min-width: 1440px) {
+  .hot-btn { top: var(--dot-top-desk); left: var(--dot-left-desk); }
+  .hot-leader { top: var(--leader-top-desk); left: var(--leader-left-desk); width: calc(var(--leader-width-desk) - var(--ring-grow, 0) * 0.625rem); }
+  .hot-label { top: var(--label-top-desk); left: var(--label-left-desk); }
+}
+
+/* hero rail */
+.hero-rail-wrap { display: contents; }
+.rail-track { position: absolute; right: 2rem; bottom: 8rem; display: flex; height: 1.25rem; width: 24.0625rem; align-items: center; gap: 1rem; }
+.rail-n { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); flex-shrink: 0; font-weight: 500; color: var(--on-dark); }
+.rail-n.total { color: var(--on-dark-muted); }
+.rail-groove { position: relative; height: 0.125rem; min-width: 1px; flex: 1; overflow: hidden; background: rgba(255,255,255,.35); }
+.rail-fill { position: absolute; top: 0; left: 0; height: 0.125rem; background: var(--on-dark); }
+.rail { position: absolute; right: 2rem; bottom: 2rem; width: 24.0625rem; display: flex; gap: 1rem; scroll-snap-type: x mandatory; align-items: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -ms-overflow-style: none; }
+.rail::-webkit-scrollbar { display: none; }
+.rail > li { flex-shrink: 0; scroll-snap-align: start; width: 19.5rem; }
+.rail-card { display: flex; width: 100%; align-items: center; gap: 0.75rem; overflow: hidden; text-align: left; height: 5.5rem; border-radius: var(--radius-thumb); border: 1px solid rgba(255,255,255,.24); background: rgba(255,255,255,.14); padding: 1rem; backdrop-filter: blur(var(--glass-blur-strong)); -webkit-backdrop-filter: blur(var(--glass-blur-strong)); transition: background-color var(--duration-fast) var(--ease-entrance); }
+.rail-card:hover { background: rgba(255,255,255,.2); }
+.rail-thumb { display: block; width: 3.5rem; height: 3.5rem; flex-shrink: 0; overflow: hidden; border-radius: var(--radius-photo); }
+.rail-text { font-size: var(--text-micro); line-height: var(--leading-micro); display: flex; min-width: 1px; flex: 1; flex-direction: column; align-items: flex-start; font-weight: 500; }
+.rail-title { width: 100%; color: var(--on-dark); }
+.rail-meta { font-family: var(--font-mono); letter-spacing: var(--tracking-caps); width: 100%; color: rgba(255,255,255,.65); }
+@media (min-width: 1024px) { .rail-track { width: 22.625rem; } .rail { width: 22.5625rem; gap: 0.75rem; } .rail > li { width: 17.5rem; } }
+@media (min-width: 1440px) {
+  .rail-track { bottom: 9rem; width: 38rem; } .rail { width: 38rem; gap: 1rem; } .rail > li { width: 20.75rem; }
+  .rail-card { height: 6rem; gap: 1rem; border-radius: var(--radius-card); padding-right: 2rem; }
+  .rail-thumb { width: 4rem; height: 4rem; }
+  .rail-text { font-size: var(--text-meta); width: 12.75rem; flex: none; flex-shrink: 0; gap: 0.5rem; }
+  .rail-title { line-height: var(--leading-meta); }
+  .rail-meta { line-height: var(--leading-snug); letter-spacing: normal; color: var(--on-dark-muted); }
+  .rail-meta.narrow { width: var(--meta-width); }
+}
+.rail-light-wrap { display: none; width: 100%; padding: 2rem 0 1rem; }
+.rail-light .rail-track { position: static; display: flex; height: 1.25rem; width: 100%; align-items: center; gap: 1rem; }
+.rail-light .rail-n, .rail-light .rail-n.total { color: var(--muted); }
+.rail-light .rail-groove { background: var(--track); }
+.rail-light .rail-fill { background: var(--ink-strong); }
+.rail-light .rail { position: static; margin-top: 0.5rem; width: 100%; gap: 1rem; }
+.rail-light .rail > li { width: 100%; }
+.rail-light .rail-card { height: auto; border-radius: var(--radius-thumb); background: var(--soft); border: 0; padding: 0.75rem; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.rail-light .rail-title { color: var(--ink-strong); }
+.rail-light .rail-meta { color: var(--muted); }
+@media (max-width: 767.98px) { .hero-rail-wrap { display: none; } .rail-light-wrap { display: block; } }
+/* short: the rail on the photograph goes (landscape phones, low windows). */
+@media (max-height: 34.9375rem) { .hero-rail-wrap { display: none; } }
+/* short-wide: the 1024 and 1440 first screens need more height — under 588px tall, wider than
+   1440:560 between 1441 and 1919, or under 747px tall once the scale holds at 1920. */
+@media (max-height: 36.7375rem), (min-width: 90.0625rem) and (max-width: 119.9375rem) and (min-aspect-ratio: 1440/560), (min-width: 120rem) and (max-height: 46.6875rem) {
+  @media (min-width: 64rem) { .hero-rail-wrap { display: none; } }
+  @media (min-width: 64rem) and (max-width: 89.99rem) { .hero-title { font-size: var(--text-d3); line-height: var(--leading-d3); } }
+}
+
+/* hero materials */
+.hero-mats { position: absolute; bottom: 2rem; left: 2rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+@media (min-width: 1024px) { .hero-mats { width: 18rem; flex-direction: row; flex-wrap: wrap; } }
+@media (min-width: 1440px) { .hero-mats { width: auto; flex-wrap: nowrap; } }
+@media (max-width: 767.98px) { .hero-mats { right: 1.25rem; bottom: 6.5rem; left: 1.25rem; flex-direction: row; flex-wrap: wrap; } }
+@media (max-height: 559px) and (min-width: 768px) { .hero-mats { flex-direction: row; } }
+@media (max-height: 559px) and (max-width: 767.98px) { .hero-mats { display: none; } }
+.hero-cta { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 1.25rem; display: none; }
+@media (max-width: 767.98px) { .hero-cta { display: block; } .hero-cta .pill { height: 3.25rem; padding: 0 1.25rem; } }
+
+/* ---- About block (pinned from 768) ---------------------------------------- */
+.about-wrap { width: 100%; }
+.about-pin { display: flex; width: 100%; flex-direction: column; }
+.about-hold { height: 0; width: 100%; }
+.about-after { position: relative; z-index: 10; width: 100%; }
+.about-spare { margin-top: auto; width: 100%; }
+@media (min-width: 768px) { .about-pin { position: sticky; top: 0; min-height: 100svh; padding-top: 4rem; } .about-hold { height: 80svh; } }
+
+.stmt { display: flex; width: 100%; overflow: hidden; padding: 3rem 2rem; }
+.stmt-in { display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 2rem; }
+.stmt-text { font-size: var(--text-d5); line-height: var(--leading-d5); letter-spacing: var(--tracking-h2); width: 100%; flex-shrink: 0; font-weight: 400; color: var(--muted); column-gap: 0.1643em; }
+.stmt-text strong { font-weight: 700; color: var(--ink); }
+.stmt .rule.sm { display: none; }
+@media (min-width: 1024px) { .stmt { padding-bottom: 1.5rem; } .stmt-in { flex-direction: row; justify-content: space-between; gap: 1rem; } .stmt-text { font-size: var(--text-d4); line-height: var(--leading-d4); margin-block: calc(var(--spacing-cap-trim-d4) * -1); width: 41.75rem; } }
+@media (min-width: 1440px) { .stmt { padding-right: 0; padding-bottom: 3rem; } .stmt-text { font-size: var(--text-d3); line-height: var(--leading-d3); letter-spacing: var(--tracking-d3); margin-block: calc(var(--spacing-cap-trim-d3) * -1); width: 63.5rem; } }
+@media (max-width: 767.98px) { .stmt { flex-direction: column; gap: 1.5rem; padding: 1rem 0 2rem; } .stmt .rule.sm { display: block; } .stmt-in { gap: 1rem; } .stmt-text { font-size: var(--text-h3); line-height: var(--leading-lead); letter-spacing: var(--tracking-h2); } }
+
+.stats { display: flex; width: 100%; padding: 0 2rem 3rem; }
+.stats dl { display: grid; width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: flex-start; gap: 1rem; }
+.stat { display: flex; min-width: 1px; flex-direction: column; align-items: flex-start; gap: 0.5rem; overflow: hidden; padding: 1.5rem 0; }
+.odo { font-size: var(--text-d3); line-height: var(--leading-d3); letter-spacing: var(--tracking-d1); flex-shrink: 0; font-weight: 700; white-space: nowrap; color: var(--ink); }
+.odo-row { display: flex; }
+.odo-d { position: relative; margin: -0.1em; display: block; overflow: hidden; padding: 0.1em; }
+.odo-d .ghost { visibility: hidden; display: block; }
+.odo-reel { position: absolute; top: 0.1em; left: 50%; display: flex; flex-direction: column; align-items: center; }
+.odo-reel span { display: block; }
+.stat dt { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); width: 7.5rem; flex-shrink: 0; padding-top: 0.25rem; font-weight: 400; color: var(--muted); }
+.stat dt span { display: block; }
+@media (min-width: 1024px) { .stats { padding-top: 1.5rem; } .odo { font-size: var(--text-d2); line-height: var(--leading-d2); } }
+@media (min-width: 1440px) { .stats { padding-top: 0; } .stats dl { gap: 0; } .stat { flex-direction: row; gap: 0.75rem; padding: 1.5rem; } .stat:first-child { padding-left: 0; } .odo { font-size: var(--text-d1); line-height: var(--leading-d1); } .stat dt { width: 5.625rem; } }
+@media (max-width: 767.98px) { .stats { padding: 0 0 2rem; } .stats dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; } .stat { border-radius: var(--radius-photo); background: var(--soft); padding: 1.25rem; } .odo { font-size: var(--text-d5); line-height: var(--leading-d5); letter-spacing: var(--tracking-h2); } .stat dt { padding-top: 0; font-size: var(--text-micro); line-height: var(--leading-micro); } }
+
+.cert { display: flex; width: 100%; flex-direction: column; align-items: flex-start; padding: 0 2rem 2rem; }
+.cert-in { display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 1.5rem; padding: 1.5rem 0; }
+.cert-title { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); flex-shrink: 0; font-weight: 500; white-space: nowrap; color: var(--muted); }
+.cert ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+@media (min-width: 1440px) { .cert { padding-bottom: 3rem; } .cert-in { flex-direction: row; gap: 1rem; align-items: center; justify-content: space-between; } }
+@media (max-width: 767.98px) { .cert { padding: 0 0 2rem; } .cert-in { padding: 1.25rem 0; } }
+
+/* ---- Work we do ------------------------------------------------------------ */
+.work { display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 2rem; overflow: hidden; border-radius: var(--radius-frame); background: var(--soft); padding: 2rem; }
+.work-cards { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr); align-items: flex-start; gap: 1rem; }
+.work-cards > li { width: 100%; }
+.scard { display: flex; height: 13.75rem; width: 100%; align-items: flex-start; gap: 1.5rem; overflow: hidden; border-radius: var(--radius-card); background: var(--page); padding: 1.5rem; box-shadow: var(--elevation-card); }
+.hz { overflow: hidden; }
+.hz > div { width: 100%; height: 100%; }
+.scard .hz { width: 10.75rem; height: 10.75rem; flex-shrink: 0; border-radius: var(--radius-thumb); }
+.scard-body { display: flex; height: 100%; min-width: 1px; flex: 1; flex-direction: column; align-items: flex-start; justify-content: space-between; overflow: hidden; }
+.scard-copy { display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 1rem; }
+.scard h3 { font-size: var(--text-h3); line-height: var(--leading-h3); font-weight: 600; color: var(--ink); }
+.scard p { font-size: var(--text-meta); line-height: var(--leading-meta); font-weight: 400; color: var(--muted); }
+.scard-note { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); font-weight: 500; white-space: nowrap; color: var(--ink); }
+.check { display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 1.5rem; padding-top: 1.5rem; }
+.check h3 { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); font-weight: 500; white-space: nowrap; color: var(--muted); }
+.check ul { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: flex-start; column-gap: 1rem; }
+.check li { display: flex; width: 100%; flex-direction: column; align-items: flex-start; }
+.check-rule { height: 1px; width: 100%; flex-shrink: 0; transform-origin: left; background: var(--line); }
+.check-row { display: flex; width: 100%; align-items: center; justify-content: space-between; padding: 1.5rem 0; }
+.check-row > span { display: flex; align-items: center; gap: 1rem; font-weight: 500; white-space: nowrap; }
+.check-i { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); color: var(--muted); }
+.check-l { font-size: var(--text-body); line-height: var(--leading-body); color: var(--ink); }
+.check-plus { width: 0.875rem; height: 0.875rem; }
+@media (min-width: 1024px) { .work { gap: 3rem; } .scard-copy { width: 35rem; } .scard-copy p { width: 23.75rem; } .check ul { width: 54rem; column-gap: 2rem; } }
+@media (min-width: 1440px) { .work { padding: 3rem 2rem; } .work-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .scard-copy { width: 100%; } .scard-copy p { width: 100%; } .check ul { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 767.98px) { .work { gap: 1.5rem; padding: 2rem 1.25rem; } .scard { height: auto; flex-direction: column; gap: 1rem; padding: 1.25rem; } .scard .hz { height: 11.25rem; width: 100%; border-radius: var(--radius-assurance); } .scard-body { height: auto; width: 100%; flex: none; justify-content: flex-start; gap: 1rem; } .scard-copy { gap: 0.5rem; } .scard h3 { line-height: var(--leading-lead); } .check { gap: 1rem; } .check ul { grid-template-columns: minmax(0, 1fr); } .work .shead-aside { max-width: 17.625rem; } }
+
+/* ---- How a job goes -------------------------------------------------------- */
+.how { display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 2rem; overflow: hidden; padding: 2rem 2rem 4rem; }
+.steps { display: flex; width: 100%; flex-direction: column; align-items: flex-start; }
+.step { width: 100%; --step-inset-open: 1.5rem; --step-inset-closed: 0.5rem; --step-row-pad: 1.5rem; --step-row-pad-open: 1.5rem; --step-progress: 0; }
+.step-card { width: 100%; border-radius: var(--radius-card); background: var(--surface); transition: background-color var(--duration-normal) var(--ease-entrance); padding-left: calc(var(--step-inset-open) * var(--step-progress)); padding-right: calc(var(--step-inset-closed) + (var(--step-inset-open) - var(--step-inset-closed)) * var(--step-progress)); }
+.step.open .step-card { background: var(--soft); }
+.step-btn { display: flex; width: 100%; align-items: center; gap: 1.25rem; padding-top: 1.5rem; text-align: left; padding-bottom: calc(var(--step-row-pad) + (var(--step-row-pad-open) - var(--step-row-pad)) * var(--step-progress)); }
+.step-i, .step-note { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); flex-shrink: 0; font-weight: 500; white-space: nowrap; color: var(--muted); }
+.step-title { font-size: var(--text-h2); line-height: var(--leading-h2); letter-spacing: var(--tracking-h2); min-width: 1px; flex: 1; font-weight: 600; color: var(--ink); }
+.step-arrow { display: grid; flex-shrink: 0; width: 1.5rem; height: 1.5rem; }
+.step-clip { width: 100%; overflow: hidden; }
+.step-detail-pad { padding-bottom: 1.5rem; }
+.step-div { width: 100%; flex-shrink: 0; overflow: hidden; background: var(--line-soft); }
+.step-sp { width: 100%; flex-shrink: 0; }
+.sdetail { display: grid; width: 100%; grid-template-columns: 15rem minmax(0, 1fr); align-items: flex-start; gap: 1.5rem; }
+.sdetail .hz { height: 13.75rem; width: 100%; border-radius: var(--radius-card); }
+.sdetail-body { font-size: var(--text-lead); line-height: var(--leading-lead); font-weight: 400; color: var(--ink); }
+.sdetail-facts { grid-column: span 2; display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+.sdetail-row { display: flex; width: 100%; align-items: flex-end; justify-content: space-between; }
+.sdetail dl { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; font-weight: 500; white-space: nowrap; }
+.sdetail dl > div { display: flex; flex-direction: column; }
+.sdetail dt { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); color: var(--muted); }
+.sdetail dd { font-size: var(--text-body); line-height: var(--leading-body); color: var(--ink); }
+@media (min-width: 1024px) { .how { gap: 3rem; } .sdetail { grid-template-columns: 18.75rem minmax(0, 1fr); } .sdetail-row { align-items: center; } .sdetail dl { flex-direction: row; align-items: center; gap: 2.5rem; } }
+@media (min-width: 1440px) { .how { padding: 3rem 2rem 6rem; } .sdetail { height: 16.25rem; grid-template-columns: 25rem minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 2rem; row-gap: 0; } .sdetail .hz { grid-row: span 2; height: 16.25rem; } .sdetail-body { width: 37.5rem; } .sdetail-facts { grid-column: 2; align-self: flex-end; } .sdetail dl { gap: 2rem; } }
+@media (max-width: 767.98px) {
+  .how { gap: 1.5rem; padding: 2rem 0; } .how .shead-aside { max-width: 18.6875rem; }
+  .step { --step-inset-open: 1.25rem; --step-inset-closed: 0rem; --step-row-pad: 1.25rem; }
+  .step-btn { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; column-gap: 0.75rem; row-gap: 0.25rem; padding-top: 1.25rem; }
+  .step-i { grid-column: 1; grid-row: 1; } .step-title { grid-column: 2; grid-row: 1; font-size: var(--text-lead); line-height: var(--leading-body-lg); }
+  .step-note { grid-column: 1 / span 2; grid-row: 2; font-size: var(--text-micro); line-height: var(--leading-micro); } .step-arrow { grid-column: 3; grid-row: 1; align-self: center; }
+  .step-detail-pad { padding-bottom: 1.25rem; }
+  .sdetail { grid-template-columns: minmax(0, 1fr); gap: 1rem; } .sdetail .hz { height: 12.5rem; } .sdetail-body { line-height: var(--leading-body-lg); }
+  .sdetail-facts { grid-column: span 1; margin-top: 0.5rem; gap: 1.25rem; } .sdetail-row { flex-direction: column; align-items: stretch; gap: 1.5rem; }
+  .sdetail .pill { height: 3.25rem; width: 100%; justify-content: center; }
+}
+
+/* ---- Recent work ----------------------------------------------------------- */
+.rw { display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 2rem; padding: 0 2rem 4rem; }
+.rw-body { display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 1rem; }
+.rw-feature { position: relative; aspect-ratio: 640 / 400; width: 100%; container-type: size; }
+.rw-feature:has([aria-expanded="true"]), .jc-box:has([aria-expanded="true"]) { z-index: 20; }
+.rw-clip { position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius-frame); }
+.rw-zoom { width: 100%; height: 100%; }
+.rw-scrim { position: absolute; inset: 0; border-radius: var(--radius-frame); background: linear-gradient(to bottom, rgba(0,0,0,.05), rgba(0,0,0,.55)); }
+.rw-title { font-size: var(--text-h2); line-height: var(--leading-h2); letter-spacing: var(--tracking-d3); position: absolute; bottom: 3.5rem; left: 2rem; width: 36rem; font-weight: 700; color: var(--on-dark); }
+.rw-meta { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); position: absolute; bottom: 2rem; left: 2rem; width: 36rem; font-weight: 500; white-space: pre-wrap; color: var(--on-dark); }
+.rw-tag { position: absolute; top: 2rem; right: 2rem; }
+.rw-caption { display: none; width: 100%; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+.rw-caption h3 { font-size: var(--text-body-lg); line-height: var(--leading-body-lg); font-weight: 500; color: var(--ink); }
+.rw-caption ul, .jc-tags { display: flex; width: 100%; flex-wrap: wrap; align-items: flex-start; gap: 0.5rem; }
+.rw-jobs { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: flex-start; gap: 1rem; }
+.jc { display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 1rem; }
+.jc-box { position: relative; height: 12.5rem; width: 100%; flex-shrink: 0; container-type: size; }
+.jc-box .hz { position: absolute; inset: 0; border-radius: var(--radius-card); }
+.jc-cap { display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 0.75rem; overflow: hidden; }
+.jc-title { font-size: var(--text-body-lg); line-height: var(--leading-body-lg); font-weight: 500; white-space: nowrap; color: var(--ink); }
+.quote { grid-column: span 2; display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 2rem; overflow: hidden; border-radius: var(--radius-card); background: var(--soft); padding: 1.5rem; }
+.quote blockquote { font-size: var(--text-h3); line-height: var(--leading-h3); width: 35.125rem; max-width: 100%; font-weight: 600; color: var(--ink); }
+.quote-by { font-size: var(--text-meta); line-height: var(--leading-meta); display: flex; width: 100%; align-items: flex-start; justify-content: space-between; font-weight: 500; white-space: nowrap; }
+.quote-by .who { color: var(--ink); }
+.quote-by .role { font-family: var(--font-mono); color: var(--muted); }
+@media (min-width: 1024px) { .rw { gap: 3rem; } .rw .shead { padding-bottom: 0.25rem; } .rw-feature { aspect-ratio: 896 / 400; } .rw-title, .rw-meta { width: 47.5rem; } .rw-jobs { grid-template-columns: repeat(3, minmax(0, 1fr)); } .jc-box { height: 15.625rem; } .quote { grid-column: span 1; height: 21rem; justify-content: space-between; gap: 0; } .quote blockquote { width: 100%; } .quote-by { flex-direction: column; justify-content: flex-start; gap: 0.5rem; } }
+@media (min-width: 1440px) { .rw { padding-bottom: 6rem; } .rw .shead { padding-bottom: 0.5rem; } .rw-feature { aspect-ratio: 1312 / 520; } .rw-title { font-size: var(--text-d3); line-height: var(--leading-d3); bottom: 4rem; width: 56.25rem; } .rw-meta { width: 37.5rem; } .rw-jobs { gap: 0.5rem; } }
+@media (max-width: 767.98px) { .rw { gap: 1.5rem; padding: 2rem 0 4rem; } .rw-feature { aspect-ratio: 350 / 200; } .rw-scrim, .rw-title, .rw-meta { display: none; } .rw-tag { top: 1rem; right: 1rem; } .rw-caption { display: flex; } .rw-jobs { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .quote { grid-column: span 1; padding: 1.25rem; } .quote blockquote { line-height: var(--leading-lead); } .quote-by { flex-direction: column; justify-content: flex-start; gap: 0.25rem; } }
+
+/* photo markers */
+.mk { position: absolute; top: var(--hotspot-y); left: var(--hotspot-x); }
+.mk.shown { z-index: 20; }
+@media (min-width: 768px)  { .mk { top: var(--hotspot-y-md); left: var(--hotspot-x-md); } }
+@media (min-width: 1024px) { .mk { top: var(--hotspot-y-lg); left: var(--hotspot-x-lg); } }
+@media (min-width: 1440px) { .mk { top: var(--hotspot-y-desk); left: var(--hotspot-x-desk); } }
+.mk-box { position: relative; width: 2rem; height: 2rem; }
+.mk-pulse { position: absolute; top: 50%; left: 50%; width: 2rem; height: 2rem; border-radius: 9999px; background: var(--on-dark); }
+.mk-btn { position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: flex; align-items: center; justify-content: center; border-radius: 9999px; background: var(--soft); transition: background-color var(--duration-fast) var(--ease-entrance); }
+.mk.shown .mk-btn { background: var(--marker-open); box-shadow: var(--elevation-marker); }
+.mk-btn svg { width: 0.875rem; height: 0.875rem; }
+.mk-btn path { stroke: var(--ink); }
+.mk.shown .mk-btn path { stroke: var(--on-dark); }
+.mk-card { position: absolute; top: 50%; width: max-content; border-radius: var(--radius-thumb); background: var(--page); padding: 1rem 1.25rem; box-shadow: var(--elevation-popover); pointer-events: none; }
+.mk.shown .mk-card { pointer-events: auto; }
+.mk-card.right { left: 100%; margin-left: 1rem; transform-origin: left center; }
+.mk-card.left { right: 100%; margin-right: 1rem; transform-origin: right center; }
+.mk-card::before { content: ""; position: absolute; top: 0; bottom: 0; width: 1rem; }
+.mk-card.right::before { right: 100%; }
+.mk-card.left::before { left: 100%; }
+.mk-card .lbl { font-size: var(--text-body); line-height: var(--leading-body); font-weight: 700; white-space: nowrap; color: var(--ink); }
+.mk-card .dsc { font-size: var(--text-meta); line-height: var(--leading-meta); margin-top: 0.25rem; font-weight: 400; white-space: nowrap; color: var(--muted); }
+@media (max-width: 767.98px) { .mk-card { width: 12.5rem; } .mk-card .lbl, .mk-card .dsc { white-space: normal; } }
+
+/* ---- Book an inspection ---------------------------------------------------- */
+.cta { display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 2rem; padding: 0 2rem 4rem; }
+.cta-runway { width: 100%; }
+.cta-stage { width: 100%; }
+.cta-box { display: flex; width: 100%; flex-direction: column; gap: 1rem; --bleed-top: 0px; --bleed-right: 0px; --bleed-bottom: 0px; --bleed-left: 0px; --shrink: 1; --cta-in: 1; }
+.cta-photo { position: relative; aspect-ratio: 640 / 360; width: 100%; flex-shrink: 0; overflow: hidden; border-radius: var(--radius-card); }
+.cta-layer { position: absolute; inset: 0; }
+.cta-scrim { position: absolute; inset: 0; background: linear-gradient(to right, rgba(0,0,0,.45) 0%, rgba(0,0,0,.05) 70%); }
+.cta-glow { pointer-events: none; position: absolute; inset: 0; display: none; overflow: hidden; border-radius: var(--radius-card); }
+.cta-glow img { position: absolute; top: -16.25rem; left: 20rem; height: 41.25rem; width: 53.75rem; max-width: none; }
+.cta-eyebrow { position: absolute; top: 2rem; left: 2rem; }
+.cta-title { font-size: var(--text-d4); line-height: var(--leading-d4); letter-spacing: var(--tracking-d2); position: absolute; top: 4.75rem; left: 2rem; width: 25rem; font-weight: 700; color: var(--on-dark); }
+.cta-title .dim { color: rgba(255,255,255,.55); }
+.cta-body { font-size: var(--text-body-lg); line-height: var(--leading-body-lg); position: absolute; left: 2rem; display: none; font-weight: 400; color: rgba(255,255,255,.82); }
+.cta-phone { position: absolute; bottom: 2rem; left: 2rem; display: flex; width: 15.75rem; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+.cta-phone-in { display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+.cta-phone .lbl { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); font-weight: 500; color: rgba(255,255,255,.6); }
+.cta-phone .num { font-size: var(--text-h2); line-height: var(--leading-h2); letter-spacing: var(--tracking-h2); font-weight: 700; color: var(--on-dark); }
+.cta-phone .hrs { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); font-weight: 500; color: rgba(255,255,255,.5); }
+.arrive { opacity: 1; }
+.form { display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 2rem; overflow: hidden; border-radius: var(--radius-card); background: var(--soft); padding: 1.5rem; }
+.form-head { display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 0.75rem; color: var(--ink); }
+.form-eyebrow { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); width: 100%; font-weight: 500; }
+.form h3 { font-size: var(--text-h2); line-height: var(--leading-h2); letter-spacing: var(--tracking-h2); width: 100%; font-weight: 700; }
+.form-intro { font-size: var(--text-body-lg); line-height: var(--leading-body-lg); width: 100%; font-weight: 400; color: var(--muted); }
+.form-fields { display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 0.75rem; opacity: 0.8; }
+.form-half { display: flex; width: 100%; align-items: flex-start; gap: 0.75rem; }
+.form-half label { width: 100%; min-width: 1px; flex: 1; }
+.form label { display: block; width: 100%; }
+.field { font-size: var(--text-body); line-height: var(--leading-body); height: 3.5rem; width: 100%; border-radius: var(--radius-pill); background: var(--surface); padding: 0 1.5rem; font-weight: 400; color: var(--ink); outline: none; }
+.form fieldset { width: 100%; }
+.form legend { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); width: 100%; font-weight: 500; color: var(--muted); }
+.age { position: relative; margin-top: 0.5rem; display: flex; width: 100%; flex-wrap: wrap; align-items: flex-start; gap: 0.5rem; }
+.age-plaque { pointer-events: none; position: absolute; top: 0; left: 0; z-index: 1; border-radius: var(--radius-card); background: var(--deep); }
+.age-plaque.hidden { visibility: hidden; }
+.age label { cursor: pointer; width: auto; }
+.age input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+.age-chip { font-size: var(--text-meta); line-height: var(--leading-meta); position: relative; display: flex; height: 2.5rem; align-items: center; justify-content: center; border-radius: var(--radius-card); background: var(--surface); padding: 0 1rem; font-weight: 500; white-space: nowrap; color: var(--ink); transition: color var(--duration-fast) var(--ease-entrance); }
+.age-chip > span { position: relative; z-index: 2; }
+.age input:checked + .age-chip { color: var(--on-dark); }
+.age.unready input:checked + .age-chip { background: var(--deep); }
+.age input:focus-visible + .age-chip { outline: 2px solid var(--accent); }
+.form-foot { margin-top: auto; display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 1rem; }
+.form-note { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); width: 100%; font-weight: 500; color: var(--muted); }
+.assure { display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 0.5rem; overflow: hidden; border-radius: var(--radius-card); background: var(--soft); padding: 0.5rem; }
+.assure li { display: flex; width: 100%; min-width: 1px; align-items: center; gap: 1rem; overflow: hidden; border-radius: var(--radius-assurance); background: var(--surface); padding: 1.25rem; }
+.aicon { display: block; flex-shrink: 0; }
+.aicon svg { display: block; width: 2.75rem; height: 2.75rem; }
+.aicon rect { fill: var(--soft); }
+.aicon path, .aicon circle { stroke: var(--ink); fill: none; stroke-width: 1.5; }
+.assure-text { display: flex; width: 100%; min-width: 1px; flex: 1; flex-direction: column; align-items: flex-start; gap: 0.25rem; font-weight: 500; }
+.assure-lbl { font-size: var(--text-meta); line-height: var(--leading-meta); white-space: nowrap; color: var(--muted); }
+.assure-val { font-size: var(--text-body); line-height: var(--leading-body); width: 100%; color: var(--ink); }
+@media (min-width: 1024px) {
+  .cta { gap: 3rem; } .cta-box { flex-direction: row; }
+  .cta-photo { aspect-ratio: auto; height: 35.5rem; width: 25rem; }
+  .cta-title { font-size: var(--text-d3); line-height: var(--leading-d3); top: 5.25rem; width: 20rem; }
+  .cta-body { top: 14.25rem; display: block; width: 20rem; }
+  .form { min-width: 1px; flex: 1; } .form-intro { display: none; } .form-half { flex-direction: column; }
+  .assure { flex-direction: row; } .assure li { flex: 1; flex-direction: column; align-items: flex-start; }
+}
+@media (min-width: 1440px) {
+  .cta { padding-bottom: 6rem; }
+  .cta-stage { display: flex; height: 100svh; align-items: center; }
+  .cta-box { position: relative; display: block; }
+  .cta-photo { overflow: visible; aspect-ratio: 1312 / 596; height: auto; width: 100%; }
+  .cta-layer { top: calc(var(--bleed-top, 0px) * -1); right: calc(var(--bleed-right, 0px) * -1); bottom: calc(var(--bleed-bottom, 0px) * -1); left: calc(var(--bleed-left, 0px) * -1); clip-path: inset(calc(var(--shrink, 1) * var(--bleed-top, 0px)) calc(var(--shrink, 1) * var(--bleed-right, 0px)) calc(var(--shrink, 1) * var(--bleed-bottom, 0px)) calc(var(--shrink, 1) * var(--bleed-left, 0px)) round calc(var(--shrink, 1) * var(--radius-card))); }
+  .cta-glow { display: block; }
+  .arrive { opacity: var(--cta-in, 1); translate: 0 calc((1 - var(--cta-in, 1)) * 1.5rem); }
+  .cta-title { font-size: var(--text-d2); line-height: var(--leading-d2); top: 5rem; width: 37.5rem; }
+  .cta-body { top: 16rem; width: 27.5rem; }
+  .form { position: absolute; top: 2rem; bottom: 2rem; right: 2rem; width: 35rem; flex: none; background: var(--page); box-shadow: var(--elevation-form); }
+  .field, .age-chip { background: var(--soft); }
+  .form-half { flex-direction: row; gap: 0.5rem; }
+  .assure li { flex-direction: row; align-items: center; } .assure-val { width: 18.75rem; }
+}
+@media (max-width: 767.98px) {
+  .cta { gap: 1.5rem; padding: 0 0 4rem; }
+  .cta-photo { aspect-ratio: auto; height: 21.25rem; }
+  .cta-eyebrow { top: 1.25rem; left: 1.25rem; }
+  .cta-title { top: 3.5rem; right: 1.25rem; left: 1.25rem; width: auto; font-size: var(--text-h2); line-height: var(--leading-h2-compact); letter-spacing: var(--tracking-h2); }
+  .cta-phone { bottom: 1.25rem; left: 1.25rem; width: auto; }
+  .cta-phone .num { font-size: var(--text-h3); line-height: var(--leading-lead); letter-spacing: var(--tracking-h3); }
+  .cta-phone .hrs { font-size: var(--text-micro); line-height: var(--leading-micro); }
+  .form { padding: 1.25rem; } .form h3 { font-size: var(--text-h3); line-height: var(--leading-lead); letter-spacing: var(--tracking-h3); }
+  .form-intro { font-size: var(--text-body); line-height: var(--leading-body); } .form-half { flex-direction: column; }
+  .form-half .field { height: 3.25rem; } .field { padding: 0 1.25rem; } .age-chip { padding: 0 1.25rem; }
+  .form-foot { align-items: center; gap: 0.75rem; } .form-note { width: auto; font-size: var(--text-micro); line-height: var(--leading-micro); }
+  .assure { padding: 1.25rem; } .assure li { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---- Footer ---------------------------------------------------------------- */
+.ft { container-type: inline-size; display: flex; width: 100%; flex-direction: column; align-items: flex-start; overflow: hidden; border-radius: var(--radius-page); background: var(--deep); padding: 1.5rem 0; }
+.ft-top { display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 2rem; padding: 0 2rem 2rem; color: var(--on-dark); }
+.ft-stmt { font-size: var(--text-d4); line-height: var(--leading-d4); width: 100%; font-weight: 700; }
+.ft-stmt .dim { color: rgba(255,255,255,.45); }
+.ft-nav { width: 100%; }
+.ft-links { font-size: var(--text-body-lg); line-height: var(--leading-body-lg); display: flex; width: 100%; flex-direction: column; align-items: flex-start; font-weight: 500; white-space: nowrap; }
+.ft-links li { width: 100%; border-bottom: 1px solid rgba(255,255,255,.15); }
+.ft-links li:last-child { border-bottom: 0; }
+.ft-link { display: flex; width: 100%; align-items: center; justify-content: space-between; padding: 1rem 0; transition: opacity var(--duration-fast) var(--ease-entrance); }
+.ft-links:hover .ft-link { opacity: 0.4; }
+.ft-links .ft-link:hover { opacity: 1; }
+.ft-link-arrow { display: flex; height: 1.5rem; width: 0.6875rem; align-items: center; justify-content: center; opacity: 0.5; }
+.ft-link-arrow .ico { width: 0.603125rem; height: 0.603125rem; }
+.ft-contact { display: flex; width: 100%; flex-direction: column; align-items: flex-start; padding: 0 2rem; }
+.ft-rule { height: 1px; width: 100%; flex-shrink: 0; transform-origin: left; background: rgba(255,255,255,.14); }
+.ft-cells { display: flex; width: 100%; flex-wrap: wrap; align-items: flex-start; column-gap: 2rem; row-gap: 1.5rem; padding: 1.5rem 0; font-weight: 500; }
+.ft-cell { display: flex; width: 20rem; min-width: 1px; flex-direction: column; align-items: flex-start; gap: 0.5rem; overflow: hidden; }
+.ft-cell dt { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); white-space: nowrap; color: rgba(255,255,255,.55); }
+.ft-cell dd { font-size: var(--text-body); line-height: var(--leading-body); color: var(--on-dark); }
+.ft-cell dd span { display: block; }
+.ft-band { position: relative; height: var(--spacing-wordmark-band-md); width: 100%; overflow: hidden; }
+.ft-mark { position: absolute; top: calc(var(--spacing-wordmark-rise-md) * -1); left: var(--spacing-wordmark-inset-md); font-size: var(--text-wordmark-md); line-height: var(--leading-wordmark-md); font-weight: 700; white-space: nowrap; color: rgba(255,255,255,.07); --wordmark-tracking: -1.117cqw; --wordmark-spread: calc(var(--wordmark-tracking) * 1.3); --wordmark-progress: 0; letter-spacing: calc(var(--wordmark-tracking) + var(--wordmark-spread) * (1 - var(--wordmark-progress))); opacity: 0; }
+/* The word is generated content: decoration at 7% white stays out of the accessibility tree. */
+.ft-mark [data-word]::after { content: attr(data-word); }
+.ft-legal { display: flex; width: 100%; align-items: center; justify-content: space-between; padding: 1.5rem 2rem 0; }
+.ft-legal-text { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-meta); font-weight: 500; white-space: pre; color: var(--on-dark-muted); }
+.ft-legal-sm { display: none; font-family: var(--font-mono); font-size: var(--text-micro); line-height: var(--leading-micro); font-weight: 500; color: var(--on-dark-muted); }
+.ft-legal-sm span { display: block; }
+.ft-top-link { display: flex; flex-shrink: 0; align-items: center; gap: 1rem; transition: opacity var(--duration-fast) var(--ease-entrance); }
+.ft-top-link:hover { opacity: 0.8; }
+.ft-top-link .lbl { font-size: var(--text-meta); line-height: var(--leading-meta); font-weight: 500; white-space: nowrap; color: var(--on-dark); }
+.ft-top-lg { width: 1.75rem; height: 1.75rem; }
+.ft-top-sm { display: none; width: 2.25rem; height: 2.25rem; }
+@media (min-width: 1024px) {
+  .ft { padding-top: 2rem; } .ft-top { flex-direction: row; justify-content: flex-start; gap: 8.5rem; padding-bottom: 3rem; }
+  .ft-stmt { font-size: var(--text-d3); line-height: var(--leading-d3); width: 36.5rem; } .ft-nav { width: 12.5rem; }
+  .ft-links { gap: 1rem; } .ft-links li { width: auto; border-bottom: 0; } .ft-link { padding: 0; } .ft-link-arrow { display: none; }
+  .ft-cells { flex-wrap: nowrap; } .ft-cell { width: auto; flex: 1; }
+  .ft-band { height: var(--spacing-wordmark-band-lg); }
+  .ft-mark { top: calc(var(--spacing-wordmark-rise-lg) * -1); left: var(--spacing-wordmark-inset-lg); font-size: var(--text-wordmark-lg); line-height: var(--leading-wordmark-lg); --wordmark-tracking: -0.8288cqw; }
+  .ft-legal { padding-top: 2rem; }
+}
+@media (min-width: 1440px) {
+  .ft-top { justify-content: space-between; gap: 0; padding-bottom: 4rem; } .ft-cell dd { width: 17.5rem; }
+  .ft-band { height: var(--spacing-wordmark-band); }
+  .ft-mark { top: calc(var(--spacing-wordmark-rise) * -1); left: var(--spacing-wordmark-inset); font-size: var(--text-wordmark); line-height: var(--leading-wordmark); --wordmark-tracking: -0.8759cqw; }
+}
+@media (max-width: 767.98px) {
+  .ft { padding-top: 2rem; } .ft-top { gap: 1.5rem; padding: 0 1.25rem 1.5rem; }
+  .ft-stmt { font-size: var(--text-h2); line-height: var(--leading-h2-compact); letter-spacing: var(--tracking-h2); }
+  .ft-contact { padding: 0 1.25rem; } .ft-cells { column-gap: 1rem; row-gap: 1.25rem; } .ft-cell { width: 10.1875rem; }
+  .ft-band { height: var(--spacing-wordmark-band-sm); }
+  .ft-mark { top: calc(var(--spacing-wordmark-rise-sm) * -1); left: var(--spacing-wordmark-inset-sm); font-size: var(--text-wordmark-sm); line-height: var(--leading-wordmark-sm); --wordmark-tracking: 0cqw; --wordmark-spread: -1.5cqw; }
+  .ft-legal { padding: 1.5rem 1.25rem 0; } .ft-legal-text { display: none; } .ft-legal-sm { display: block; }
+  .ft-top-link .lbl, .ft-top-lg { display: none; } .ft-top-sm { display: block; }
+}
+
+/* ---- Asset failure banner -------------------------------------------------- */
+.asset-fail { position: fixed; left: 0; right: 0; bottom: 0; z-index: 100; padding: .75rem 1rem; font: 500 13px/1.4 ui-monospace, monospace; background: #b3261e; color: #fff; text-align: center; }
+</style>
+<style>.asset-fail,[data-asset-banner]{display:none!important}</style></head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow-ink" viewBox="0 0 9.65 9.65" fill="none" overflow="visible"><path d="M0.5 9.15L9 0.65M9 9.65V0.65H0" stroke="#12161B" stroke-width="1.3"/></symbol>
+  <symbol id="i-arrow-on-dark" viewBox="0 0 9.65 9.65" fill="none" overflow="visible"><path d="M0.5 9.15L9 0.65M9 9.65V0.65H0" stroke="white" stroke-width="1.3"/></symbol>
+  <symbol id="i-arrow-step" viewBox="0 0 24 24" fill="none"><path d="M6.5 17.5L18 6M18 18V6H6" stroke="#350e1b" stroke-width="1.3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 14 14" fill="none"><path d="M0 7H14M7 0V14" stroke="#7e5e69"/></symbol>
+  <symbol id="i-hot-ring" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9.5" stroke="white" stroke-opacity="0.55"/></symbol>
+  <symbol id="i-hot-dot" viewBox="0 0 8 8" fill="none"><circle cx="4" cy="4" r="4" fill="white"/></symbol>
+  <symbol id="i-back-to-top" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="14" fill="white"/><path d="M10.4444 17.5556L18 10M18 18V10H10" stroke="#531328" stroke-width="1.3"/></symbol>
+  <symbol id="i-back-to-top-up" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="18" fill="white"/><path d="M18 23.0283V12.3431M23.6569 18L18 12.3431L12.3431 18" stroke="#531328" stroke-width="1.3"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 56 56"><path fill-rule="evenodd" clip-rule="evenodd" d="M18 25.4634L28 18L38 25.4634V36H18V25.4634ZM22.5455 22.3902H23.4545V36H22.5455V22.3902ZM27.5455 19.3171H28.4545V36H27.5455V19.3171ZM32.5455 22.3902H33.4545V36H32.5455V22.3902Z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="page-field">
+
+  
+  <div class="pre" id="preloader" data-preloader role="status">
+    <noscript><style>[data-preloader]{display:none}</style></noscript>
+    <span class="sr-only">Loading Palisade Roofing Co.</span>
+    <span class="pre-mark" aria-hidden="true">PALISADE</span>
+    <div class="pre-body" id="pre-body" aria-hidden="true">
+      <svg class="pre-house" viewBox="16 16 24 22" focusable="false">
+        <path id="pre-house" d="M18 25.4634L28 18L38 25.4634V36H18V25.4634Z" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" stroke-width="0.6" stroke-linejoin="round" fill="#ffffff" stroke="#ffffff" fill-opacity="0"/>
+        <rect class="pre-seam" x="22.5455" y="22.3902" width="0.909" height="13.6098" fill="#531328" style="opacity:0;transform-box:fill-box;transform-origin:bottom;transform:scaleY(0)"/>
+        <rect class="pre-seam" x="27.5455" y="19.3171" width="0.909" height="16.6829" fill="#531328" style="opacity:0;transform-box:fill-box;transform-origin:bottom;transform:scaleY(0)"/>
+        <rect class="pre-seam" x="32.5455" y="22.3902" width="0.909" height="13.6098" fill="#531328" style="opacity:0;transform-box:fill-box;transform-origin:bottom;transform:scaleY(0)"/>
+      </svg>
+      <p class="pre-name">PALISADE ROOFING CO.</p>
+      <div class="pre-track">
+        <span class="pre-count" id="pre-count">000</span>
+        <span class="pre-groove"><span class="pre-fill" id="pre-fill" style="transform:scaleX(0)"></span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-card">
+    <div class="well">
+
+      
+      <header class="status">
+        <p class="status-left">
+          <span class="loc">JERSEY CITY, NJ</span>
+          <span class="status-sep" aria-hidden="true">\</span>
+          <span class="weather">52°F, RAIN</span>
+          <span class="status-sep" aria-hidden="true">\</span>
+          <span class="status-crews"><span class="livedot" aria-hidden="true"><span id="livedot-ring" style="opacity:.6"></span><span></span></span>4 CREWS OUT TODAY</span>
+        </p>
+        <span class="status-sep-sm" aria-hidden="true">\</span>
+        <p class="status-hours">MON—SAT  7AM—6PM</p>
+      </header>
+
+      
+      <div class="hdr" id="hdr">
+        <div class="hdr-left">
+          <div class="hdr-enter" data-enter="0">
+            <a class="hdr-logo glass" href="#" aria-label="Palisade Roofing — home" data-surface>
+              <svg role="img" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg>
+            </a>
+          </div>
+          <nav class="hdr-nav hdr-enter" aria-label="Main" data-enter="1">
+            <ul class="hdr-links glass" id="hdr-links" data-surface>
+              <span class="hdr-plaque" id="hdr-plaque" aria-hidden="true"></span>
+              <li><a class="hdr-link under" href="#" aria-current="page" data-nav="0"><span>HOME</span></a></li>
+              <li><a class="hdr-link" href="#work-we-do" data-nav="1"><span>SERVICES</span></a></li>
+              <li><a class="hdr-link" href="#how-a-job-goes" data-nav="2"><span>PROCESS</span></a></li>
+              <li><a class="hdr-link" href="#recent-work" data-nav="3"><span>RECENT WORK</span></a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="hdr-right hdr-enter" data-enter="2">
+          <span class="hdr-cta-wrap">
+            <a class="pill light compact" href="#book-an-inspection" data-pill>
+              <span class="pill-win"><span class="pill-roll"><span class="pill-label">BOOK AN INSPECTION</span><span class="pill-label" aria-hidden="true">Free · 40 min</span></span></span>
+              <span class="pill-arrow"><svg><use href="#i-arrow-ink"/></svg></span>
+            </a>
+          </span>
+          <button class="hdr-burger glass" id="hdr-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu" data-surface>
+            <span aria-hidden="true"><i id="burger-a"></i><i id="burger-b"></i></span>
+          </button>
+        </div>
+
+        <div class="menu" id="site-menu" inert style="opacity:0">
+          <nav aria-label="Main">
+            <ul>
+              <li class="menu-item"><a class="menu-link active" href="#" aria-current="page"><span>HOME</span><span class="n">01</span></a></li>
+              <li class="menu-item"><a class="menu-link" href="#work-we-do"><span>SERVICES</span><span class="n">02</span></a></li>
+              <li class="menu-item"><a class="menu-link" href="#how-a-job-goes"><span>PROCESS</span><span class="n">03</span></a></li>
+              <li class="menu-item"><a class="menu-link" href="#recent-work"><span>RECENT WORK</span><span class="n">04</span></a></li>
+            </ul>
+          </nav>
+          <div class="menu-foot" id="menu-foot">
+            <span class="menu-brand">PALISADE ROOFING CO.</span>
+            <a class="pill light block" href="#book-an-inspection" data-pill data-menu-close>
+              <span class="pill-win"><span class="pill-roll"><span class="pill-label">BOOK AN INSPECTION</span><span class="pill-label" aria-hidden="true">Free · 40 min</span></span></span>
+              <span class="pill-arrow"><svg><use href="#i-arrow-ink"/></svg></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <main>
+
+        
+        <section id="hero" class="hero" aria-labelledby="hero-title">
+          <div class="hero-box" id="hero-box">
+            <div class="plx" data-plx="top" data-range="20" style="--lead:20cqh;--tail:0cqh">
+              <div class="plx-in">
+                <div class="hero-photo" id="hero-photo">
+                  <picture>
+                    <source media="(min-width: 90rem)" srcset="assets/hero/hero.jpg" width="2752" height="1440" />
+                    <source media="(min-width: 64rem)" srcset="assets/hero/hero-1024.jpg" width="1920" height="1200" />
+                    <source media="(min-width: 48rem)" srcset="assets/hero/hero-768.jpg" width="1408" height="1440" />
+                    <img class="cover" src="assets/hero/hero-390.jpg" width="700" height="1500" alt="Two roofers fitting a standing-seam panel on a timber-framed house" decoding="async" loading="eager" fetchpriority="high" />
+                  </picture>
+                </div>
+              </div>
+            </div>
+            <div class="hero-scrim-v" aria-hidden="true"></div>
+            <div class="hero-scrim-h" aria-hidden="true"></div>
+
+            <h1 id="hero-title" class="hero-title">
+              <span class="v-sm"><span class="te" data-te="hero-flow">A roof is only as good <span class="dim">as its worst seam.</span></span></span>
+              <span class="v-lg"><span class="te" data-te="hero-flow">A roof is only as good <span class="dim">as its worst seam.</span></span></span>
+              <span class="v-md"><span class="te" data-te="hero-line1">A roof is only as good</span><span class="te dim" data-te="hero-line2">as its worst seam.</span></span>
+            </h1>
+
+            <div class="plx" data-plx="top" data-range="20" style="--lead:20cqh;--tail:0cqh">
+              <div class="plx-in" id="hero-callouts"></div>
+            </div>
+
+            <span class="hero-rail-wrap">
+              <div class="rail-track">
+                <p class="rail-n" data-rail-current>01</p>
+                <div class="rail-groove" role="progressbar" aria-label="Job rail position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-rail-groove><span class="rail-fill" data-rail-fill style="width:11.25rem"></span></div>
+                <p class="rail-n total">03</p>
+              </div>
+              <ul class="rail" tabindex="0" aria-label="Recent jobs" data-rail data-thumb="180">
+                <li><button class="rail-card" type="button" aria-current="true"><span class="rail-thumb"><img class="cover" src="assets/hero/job-sellwood.jpg" width="192" height="192" alt="Two roofers fitting a standing-seam panel on a Hoboken re-roof" loading="lazy" decoding="async" /></span><span class="rail-text"><span class="rail-title">Re-roof in progress, Hoboken</span><span class="rail-meta">Asphalt architectural — day 2</span></span></button></li>
+                <li><button class="rail-card" type="button"><span class="rail-thumb"><picture><source media="(min-width: 90rem)" srcset="assets/hero/job-hood-river.jpg" width="192" height="192" /><img class="cover" src="assets/hero/job-thumb-hood-river.jpg" width="192" height="192" alt="Roofer locking a standing-seam panel in Montclair" loading="lazy" decoding="async" /></picture></span><span class="rail-text" style="--meta-width:9.0625rem"><span class="rail-title">Seam work, Montclair</span><span class="rail-meta narrow">24 gauge steel — day 4</span></span></button></li>
+                <li><button class="rail-card" type="button"><span class="rail-thumb"><img class="cover" src="assets/hero/job-seam-check.jpg" width="192" height="192" alt="Two roofers checking seams on a steel roof in Montclair" loading="lazy" decoding="async" /></span><span class="rail-text"><span class="rail-title">Seam check, Montclair</span><span class="rail-meta">Standing seam — day 3</span></span></button></li>
+              </ul>
+            </span>
+
+            <ul class="hero-mats" id="hero-mats">
+              <li style="opacity:0;filter:blur(6px)"><span class="chip glass ph5"><span>Asphalt shingle</span></span></li>
+              <li style="opacity:0;filter:blur(6px)"><span class="chip glass ph5"><span>Standing seam</span></span></li>
+              <li style="opacity:0;filter:blur(6px)"><span class="chip glass ph5"><span>Cedar shake</span></span></li>
+              <li style="opacity:0;filter:blur(6px)"><span class="chip glass ph5"><span>Flat roof</span></span></li>
+            </ul>
+
+            <div class="hero-cta" id="hero-cta" style="opacity:0">
+              <a class="pill light block" href="#book-an-inspection" data-pill>
+                <span class="pill-win"><span class="pill-roll"><span class="pill-label">BOOK AN INSPECTION</span><span class="pill-label" aria-hidden="true">Free · 40 min</span></span></span>
+                <span class="pill-arrow"><svg><use href="#i-arrow-ink"/></svg></span>
+              </a>
+            </div>
+          </div>
+
+          
+          <div class="rail-light-wrap rail-light">
+            <div class="rail-track">
+              <p class="rail-n" data-rail-current>01</p>
+              <div class="rail-groove" role="progressbar" aria-label="Job rail position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-rail-groove><span class="rail-fill" data-rail-fill style="width:12.6875rem"></span></div>
+              <p class="rail-n total">03</p>
+            </div>
+            <ul class="rail" tabindex="0" aria-label="Recent jobs" data-rail data-thumb="203" data-tone="light">
+              <li><button class="rail-card" type="button" aria-current="true"><span class="rail-thumb"><img class="cover" src="assets/hero/job-sellwood.jpg" width="192" height="192" alt="Two roofers fitting a standing-seam panel on a Hoboken re-roof" loading="lazy" decoding="async" /></span><span class="rail-text"><span class="rail-title">Re-roof in progress, Hoboken</span><span class="rail-meta">Asphalt architectural — day 2</span></span></button></li>
+                <li><button class="rail-card" type="button"><span class="rail-thumb"><img class="cover" src="assets/hero/job-thumb-hood-river.jpg" width="192" height="192" alt="Roofer locking a standing-seam panel in Montclair" loading="lazy" decoding="async" /></span><span class="rail-text"><span class="rail-title">Seam work, Montclair</span><span class="rail-meta">24 gauge steel — day 4</span></span></button></li>
+                <li><button class="rail-card" type="button"><span class="rail-thumb"><img class="cover" src="assets/hero/job-seam-check.jpg" width="192" height="192" alt="Two roofers checking seams on a steel roof in Montclair" loading="lazy" decoding="async" /></span><span class="rail-text"><span class="rail-title">Seam check, Montclair</span><span class="rail-meta">Standing seam — day 3</span></span></button></li>
+            </ul>
+          </div>
+        </section>
+
+        
+        <div class="about-wrap">
+          <div class="about-pin">
+
+            <section id="about-us" class="stmt" aria-label="About us">
+              <div class="rule sm" aria-hidden="true"></div>
+              <div class="stmt-in">
+                <p class="eyebrow" data-eyebrow><span class="te idx" data-te="eb-index">(01)</span><span class="gap" aria-hidden="true"></span><span class="te" data-te="eb-label">ABOUT US</span></p>
+                <p class="te stmt-text" id="stmt-text">We <strong>tear off, repair and re-flash roofs</strong> across Hudson and Bergen County. Twenty-eight years, <strong>the same crew leader</strong> from first nail to last.</p>
+              </div>
+            </section>
+
+            <div class="about-spare">
+              <section class="stats" aria-label="Track record">
+                <dl>
+                  <div class="stat"><dd class="odo" data-odo="1400"></dd><dt>ROOFS<span>FINISHED</span></dt></div>
+                  <div class="stat"><dd class="odo" data-odo="25"></dd><dt>YEAR<span>WARRANTY</span></dt></div>
+                  <div class="stat"><dd class="odo" data-odo="2"></dd><dt>DAYS PER<span>BUILD</span></dt></div>
+                  <div class="stat"><dd class="odo" data-odo="28"></dd><dt>YEARS IN<span>NORTH JERSEY</span></dt></div>
+                </dl>
+              </section>
+              <section class="cert" aria-label="Certifications">
+                <div class="rule" aria-hidden="true"></div>
+                <div class="cert-in">
+                  <p class="cert-title">CERTIFIED AND INSURED</p>
+                  <ul id="cert-chips">
+                    <li style="opacity:0;transform:scale(.7)"><span class="chip soft ph5"><span>NJ HIC #13VH09812</span></span></li>
+                    <li style="opacity:0;transform:scale(.7)"><span class="chip soft ph5"><span>Manufacturer certified</span></span></li>
+                    <li style="opacity:0;transform:scale(.7)"><span class="chip soft ph5"><span>Bonded and insured</span></span></li>
+                    <li style="opacity:0;transform:scale(.7)"><span class="chip soft ph5"><span>Workers comp covered</span></span></li>
+                    <li style="opacity:0;transform:scale(.7)"><span class="chip soft ph5"><span>BBB accredited</span></span></li>
+                  </ul>
+                </div>
+                <div class="rule" aria-hidden="true"></div>
+              </section>
+            </div>
+          </div>
+          <div class="about-hold" id="about-hold" aria-hidden="true"></div>
+
+          <div class="about-after">
+            
+            <section id="work-we-do" class="work" aria-labelledby="work-we-do-title">
+              <div class="shead">
+                <div class="shead-left">
+                  <p class="eyebrow" data-eyebrow><span class="te idx" data-te="eb-index">(02)</span><span class="gap" aria-hidden="true"></span><span class="te" data-te="eb-label">WORK WE DO</span></p>
+                  <h2 id="work-we-do-title"><span class="stack-lg"><span class="te" data-te="head-line1">Four things,</span><span class="te dim" data-te="head-line2">done properly.</span></span></h2>
+                </div>
+                <p class="shead-aside" data-aside style="opacity:0">Not on the list? We'll give you the name of someone who does it well.</p>
+              </div>
+
+              <ul class="work-cards" id="work-cards">
+                <li style="opacity:0;transform:translate3d(0,32px,0);filter:blur(16px)"><div class="scard" data-hover-zoom><div class="hz" data-hz><div><picture><source media="(min-width: 48rem)" srcset="assets/work/tear-off.jpg" width="344" height="344" /><img class="cover" src="assets/work/tear-off-390.jpg" width="540" height="360" alt="Crew laying battens across a stripped roof deck" loading="lazy" decoding="async" /></picture></div></div><div class="scard-body"><div class="scard-copy"><h3>Full tear-off and re-roof</h3><p>Down to the deck, so rot shows up now and not next winter. New underlayment, new flashing, shingles that lie flat.</p></div><p class="scard-note">2 days typical</p></div></div></li>
+                <li style="opacity:0;transform:translate3d(0,32px,0);filter:blur(16px)"><div class="scard" data-hover-zoom><div class="hz" data-hz><div><picture><source media="(min-width: 48rem)" srcset="assets/work/leak-repair.jpg" width="344" height="343" /><img class="cover" src="assets/work/leak-repair-390.jpg" width="540" height="360" alt="Roofer sealing a chimney flashing joint" loading="lazy" decoding="async" /></picture></div></div><div class="scard-body"><div class="scard-copy"><h3>Leak repair</h3><p>Most leaks start at a seam, a vent or a flashing. Water rarely gets in directly above the spot where it drips.</p></div><p class="scard-note">Booked same week</p></div></div></li>
+                <li style="opacity:0;transform:translate3d(0,32px,0);filter:blur(16px)"><div class="scard" data-hover-zoom><div class="hz" data-hz><div><picture><source media="(min-width: 48rem)" srcset="assets/work/storm-claims.jpg" width="344" height="344" /><img class="cover" src="assets/work/storm-claims-390.jpg" width="540" height="360" alt="Roofer photographing hail damage on shingles with a phone" loading="lazy" decoding="async" /></picture></div></div><div class="scard-body"><div class="scard-copy"><h3>Storm and hail claims</h3><p>We photograph the damage and meet your adjuster on the roof. The scope is written the way their software wants it.</p></div><p class="scard-note">Adjuster ready</p></div></div></li>
+                <li style="opacity:0;transform:translate3d(0,32px,0);filter:blur(16px)"><div class="scard" data-hover-zoom><div class="hz" data-hz><div><picture><source media="(min-width: 48rem)" srcset="assets/work/gutters.jpg" width="344" height="344" /><img class="cover" src="assets/work/gutters-390.jpg" width="540" height="360" alt="New gutter, downpipe and ridge vents on a finished roof" loading="lazy" decoding="async" /></picture></div></div><div class="scard-body"><div class="scard-copy"><h3>Gutters and attic ventilation</h3><p>A roof that can't drain or breathe fails ten years early. Nobody photographs this part, and it decides the rest.</p></div><p class="scard-note">Sized to the roof</p></div></div></li>
+              </ul>
+
+              <div class="check">
+                <h3 id="re-roof-scope">WHAT'S IN A FULL RE-ROOF</h3>
+                <ul aria-labelledby="re-roof-scope" id="check-list">
+                  <li><div class="check-rule" aria-hidden="true" style="transform:scaleX(0)"></div><div class="check-row" style="opacity:0"><span><span class="check-i">01</span><span class="check-l">Roof deck, checked and repaired</span></span><span class="ico check-plus"><svg><use href="#i-plus"/></svg></span></div></li>
+                  <li><div class="check-rule" aria-hidden="true" style="transform:scaleX(0)"></div><div class="check-row" style="opacity:0"><span><span class="check-i">02</span><span class="check-l">Ice and water shield</span></span><span class="ico check-plus"><svg><use href="#i-plus"/></svg></span></div></li>
+                  <li><div class="check-rule" aria-hidden="true" style="transform:scaleX(0)"></div><div class="check-row" style="opacity:0"><span><span class="check-i">03</span><span class="check-l">Synthetic underlayment</span></span><span class="ico check-plus"><svg><use href="#i-plus"/></svg></span></div></li>
+                  <li><div class="check-rule" aria-hidden="true" style="transform:scaleX(0)"></div><div class="check-row" style="opacity:0"><span><span class="check-i">04</span><span class="check-l">Starter course</span></span><span class="ico check-plus"><svg><use href="#i-plus"/></svg></span></div></li>
+                  <li><div class="check-rule" aria-hidden="true" style="transform:scaleX(0)"></div><div class="check-row" style="opacity:0"><span><span class="check-i">05</span><span class="check-l">Field shingles</span></span><span class="ico check-plus"><svg><use href="#i-plus"/></svg></span></div></li>
+                  <li><div class="check-rule" aria-hidden="true" style="transform:scaleX(0)"></div><div class="check-row" style="opacity:0"><span><span class="check-i">06</span><span class="check-l">Ridge cap and vents</span></span><span class="ico check-plus"><svg><use href="#i-plus"/></svg></span></div></li>
+                  <li><div class="check-rule" aria-hidden="true" style="transform:scaleX(0)"></div><div class="check-row" style="opacity:0"><span><span class="check-i">07</span><span class="check-l">Step and valley flashing</span></span><span class="ico check-plus"><svg><use href="#i-plus"/></svg></span></div></li>
+                  <li><div class="check-rule" aria-hidden="true" style="transform:scaleX(0)"></div><div class="check-row" style="opacity:0"><span><span class="check-i">08</span><span class="check-l">Drip edge and gutters</span></span><span class="ico check-plus"><svg><use href="#i-plus"/></svg></span></div></li>
+                  <li><div class="check-rule" aria-hidden="true" style="transform:scaleX(0)"></div><div class="check-row" style="opacity:0"><span><span class="check-i">09</span><span class="check-l">Cleanup and magnet sweep</span></span><span class="ico check-plus"><svg><use href="#i-plus"/></svg></span></div></li>
+                </ul>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        
+        <section id="how-a-job-goes" class="how" aria-labelledby="how-a-job-goes-title">
+          <div class="shead">
+            <div class="shead-left">
+              <p class="eyebrow" data-eyebrow><span class="te idx" data-te="eb-index">(03)</span><span class="gap" aria-hidden="true"></span><span class="te" data-te="eb-label">HOW A JOB GOES</span></p>
+              <h2 id="how-a-job-goes-title"><span class="stack-lg"><span class="te" data-te="head-line1">No surprises after</span><span class="te dim" data-te="head-line2">the ladder comes down.</span></span></h2>
+            </div>
+            <p class="shead-aside" data-aside style="opacity:0">Four steps, in this order, every time. You'll know the price before we start.</p>
+          </div>
+
+          <ol class="steps" id="steps">
+            <li class="step open" data-step="01">
+              <div class="step-card">
+                <button class="step-btn" type="button" aria-expanded="true"><span class="step-i">01</span><span class="step-title">The inspection</span><span class="step-note">Free of charge</span><span class="step-arrow"><svg><use href="#i-arrow-step"/></svg></span></button>
+                <div class="step-clip"><div class="step-detail-pad">
+                  <div class="sdetail">
+                    <div class="hz" data-hz><div><div class="sdetail-cam" style="transform:scale(1.12)"><picture><source media="(min-width: 90rem)" srcset="assets/process/inspection.jpg" width="800" height="520" /><source media="(min-width: 64rem)" srcset="assets/process/inspection-1024.jpg" width="600" height="440" /><source media="(min-width: 48rem)" srcset="assets/process/inspection-768.jpg" width="480" height="440" /><img class="cover" src="assets/process/inspection-390.jpg" width="620" height="400" alt="Two inspectors reviewing roof photographs on a tablet" loading="eager" decoding="async" /></picture></div></div></div>
+                    <p class="sdetail-body">Two of us come out, photograph everything we find, and go through the pictures with you on the spot. No sales pitch from the top of a ladder.</p>
+                    <div class="sdetail-facts"><div class="rule warm" aria-hidden="true"></div><div class="sdetail-row"><dl><div><dt>ON SITE</dt><dd>About 40 minutes</dd></div><div><dt>YOU GET</dt><dd>Every photo we took</dd></div></dl><a class="pill deep" href="#book-an-inspection" data-pill><span class="pill-win"><span class="pill-roll"><span class="pill-label">BOOK AN INSPECTION</span><span class="pill-label" aria-hidden="true">Free · 40 min</span></span></span><span class="pill-arrow"><svg><use href="#i-arrow-on-dark"/></svg></span></a></div></div>
+                  </div>
+                </div></div>
+              </div>
+              <div class="step-div" aria-hidden="true" style="height:0px"></div>
+              <div class="step-sp" aria-hidden="true" style="height:1rem"></div>
+            </li>
+            <li class="step" data-step="02">
+              <div class="step-card">
+                <button class="step-btn" type="button" aria-expanded="false"><span class="step-i">02</span><span class="step-title">The written quote</span><span class="step-note">Fixed price</span><span class="step-arrow"><svg><use href="#i-arrow-step"/></svg></span></button>
+                <div class="step-clip" style="height:0px"><div class="step-detail-pad">
+                  <div class="sdetail">
+                    <div class="hz" data-hz><div><div class="sdetail-cam" style="transform:scale(1.12)"><img class="cover" src="assets/process/written-quote.jpg" width="800" height="520" alt="Estimator pricing a re-roof over printed plans" loading="eager" decoding="async" /></div></div></div>
+                    <p class="sdetail-body">One page, itemised: tear-off, materials, disposal, permit, labour. If we open the deck and find rot, we stop and call you before we spend another dollar of your money.</p>
+                    <div class="sdetail-facts"><div class="rule warm" aria-hidden="true"></div><div class="sdetail-row"><dl><div><dt>ON PAPER</dt><dd>One page, itemised</dd></div><div><dt>HELD FOR</dt><dd>Thirty days</dd></div></dl><a class="pill deep" href="#book-an-inspection" data-pill><span class="pill-win"><span class="pill-roll"><span class="pill-label">BOOK AN INSPECTION</span><span class="pill-label" aria-hidden="true">Free · 40 min</span></span></span><span class="pill-arrow"><svg><use href="#i-arrow-on-dark"/></svg></span></a></div></div>
+                  </div>
+                </div></div>
+              </div>
+              <div class="step-div" aria-hidden="true" style="height:1px"></div>
+              <div class="step-sp" aria-hidden="true" style="height:0rem"></div>
+            </li>
+            <li class="step" data-step="03">
+              <div class="step-card">
+                <button class="step-btn" type="button" aria-expanded="false"><span class="step-i">03</span><span class="step-title">The build</span><span class="step-note">2 days typical</span><span class="step-arrow"><svg><use href="#i-arrow-step"/></svg></span></button>
+                <div class="step-clip" style="height:0px"><div class="step-detail-pad">
+                  <div class="sdetail">
+                    <div class="hz" data-hz><div><div class="sdetail-cam" style="transform:scale(1.12)"><img class="cover" src="assets/process/the-build.jpg" width="800" height="520" alt="Roofer marking a standing-seam panel during the build" loading="eager" decoding="async" /></div></div></div>
+                    <p class="sdetail-body">Tarps go down before the first shingle comes off. We run a magnet over the driveway every evening. Nails end up in the skip, not in your tyres.</p>
+                    <div class="sdetail-facts"><div class="rule warm" aria-hidden="true"></div><div class="sdetail-row"><dl><div><dt>ON SITE</dt><dd>Two days typical</dd></div><div><dt>CREW</dt><dd>One leader, start to finish</dd></div></dl><a class="pill deep" href="#book-an-inspection" data-pill><span class="pill-win"><span class="pill-roll"><span class="pill-label">BOOK AN INSPECTION</span><span class="pill-label" aria-hidden="true">Free · 40 min</span></span></span><span class="pill-arrow"><svg><use href="#i-arrow-on-dark"/></svg></span></a></div></div>
+                  </div>
+                </div></div>
+              </div>
+              <div class="step-div" aria-hidden="true" style="height:1px"></div>
+              <div class="step-sp" aria-hidden="true" style="height:0rem"></div>
+            </li>
+            <li class="step" data-step="04">
+              <div class="step-card">
+                <button class="step-btn" type="button" aria-expanded="false"><span class="step-i">04</span><span class="step-title">The handover</span><span class="step-note">25 year warranty</span><span class="step-arrow"><svg><use href="#i-arrow-step"/></svg></span></button>
+                <div class="step-clip" style="height:0px"><div class="step-detail-pad">
+                  <div class="sdetail">
+                    <div class="hz" data-hz><div><div class="sdetail-cam" style="transform:scale(1.12)"><img class="cover" src="assets/process/handover.jpg" width="800" height="520" alt="Finished dark standing-seam roof over a dormer" loading="eager" decoding="async" /></div></div></div>
+                    <p class="sdetail-body">We walk the roof with you, register the warranty with the manufacturer while we're standing there, and leave the spare bundles in your garage for future patches.</p>
+                    <div class="sdetail-facts"><div class="rule warm" aria-hidden="true"></div><div class="sdetail-row"><dl><div><dt>COVER</dt><dd>Twenty-five years</dd></div><div><dt>REGISTERED</dt><dd>The same day</dd></div></dl><a class="pill deep" href="#book-an-inspection" data-pill><span class="pill-win"><span class="pill-roll"><span class="pill-label">BOOK AN INSPECTION</span><span class="pill-label" aria-hidden="true">Free · 40 min</span></span></span><span class="pill-arrow"><svg><use href="#i-arrow-on-dark"/></svg></span></a></div></div>
+                  </div>
+                </div></div>
+              </div>
+              <div class="step-div" aria-hidden="true" style="height:1px"></div>
+              <div class="step-sp" aria-hidden="true" style="height:0rem"></div>
+            </li>
+          </ol>
+        </section>
+
+        
+        <section id="recent-work" class="rw" aria-labelledby="recent-work-title">
+          <div class="shead flow">
+            <div class="shead-left">
+              <p class="eyebrow" data-eyebrow><span class="te idx" data-te="eb-index">(04)</span><span class="gap" aria-hidden="true"></span><span class="te" data-te="eb-label">RECENT WORK</span></p>
+              <h2 id="recent-work-title"><span class="flow-lg"><span class="te" data-te="head-flow">Roofs you can drive <span class="dim">past and look at.</span></span></span><span class="stack-lg"><span class="te" data-te="head-line1">Roofs you can drive</span><span class="te dim" data-te="head-line2">past and look at.</span></span></h2>
+            </div>
+            <p class="shead-aside" data-aside style="opacity:0">Ask for the address of any job below. Most owners are happy to have you stand in the street and look up.</p>
+          </div>
+
+          <div class="rw-body">
+            <article class="rw-feature" id="rw-feature">
+              <div class="rw-clip">
+                <div class="plx" data-plx="centre" data-range="10" style="--lead:10cqh;--tail:10cqh">
+                  <div class="plx-in">
+                    <div class="rw-zoom" id="rw-zoom" style="transform:scale(1.15)">
+                      <picture>
+                        <source media="(min-width: 90rem)" srcset="assets/recent/feature-sellwood.jpg" width="2624" height="1040" />
+                        <source media="(min-width: 64rem)" srcset="assets/recent/feature-sellwood-1024.jpg" width="1792" height="800" />
+                        <source media="(min-width: 48rem)" srcset="assets/recent/feature-sellwood-768.jpg" width="1280" height="800" />
+                        <img class="cover" src="assets/recent/feature-sellwood-390.jpg" width="700" height="400" alt="Finished asphalt re-roof on a brick house in Hoboken" loading="lazy" decoding="async" />
+                      </picture>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="rw-scrim" aria-hidden="true"></div>
+              <h3 class="rw-title">Asphalt re-roof, Hoboken</h3>
+              <p class="rw-meta">Asphalt architectural  —  2 days  —  Jersey City, NJ</p>
+              <span class="chip tag rw-tag ph5"><span>Finished 2026</span></span>
+              <div class="plx" data-plx="centre" data-range="10" style="--lead:10cqh;--tail:10cqh">
+                <div class="plx-in" id="rw-feature-markers"></div>
+              </div>
+            </article>
+
+            <div class="rw-caption">
+              <h3>Asphalt re-roof, Hoboken</h3>
+              <ul><li><span class="chip spec ph5"><span>Asphalt architectural</span></span></li><li><span class="chip spec ph5"><span>2 days</span></span></li><li><span class="chip spec ph5"><span>Jersey City, NJ</span></span></li></ul>
+            </div>
+
+            <ul class="rw-jobs">
+              <li class="jc">
+                <div class="jc-box" data-hover-zoom id="jc-beaverton">
+                  <div class="hz" data-hz><div><picture><source media="(min-width: 90rem)" srcset="assets/recent/beaverton.jpg" width="864" height="504" /><source media="(min-width: 64rem)" srcset="assets/recent/beaverton-1024.jpg" width="576" height="500" /><source media="(min-width: 48rem)" srcset="assets/recent/beaverton-768.jpg" width="624" height="400" /><img class="cover" src="assets/recent/beaverton-390.jpg" width="700" height="400" alt="Modern house with a new shingle roof in Bayonne" loading="lazy" decoding="async" /></picture></div></div>
+                </div>
+                <div class="jc-cap"><p class="jc-title">Shingle re-roof, Bayonne</p><ul class="jc-tags"><li><span class="chip spec ph5"><span>Architectural asphalt</span></span></li><li><span class="chip spec ph5"><span>2 days</span></span></li></ul></div>
+              </li>
+              <li class="jc">
+                <div class="jc-box" data-hover-zoom id="jc-hood-river">
+                  <div class="hz" data-hz><div><picture><source media="(min-width: 90rem)" srcset="assets/recent/hood-river.jpg" width="864" height="504" /><source media="(min-width: 64rem)" srcset="assets/recent/hood-river-1024.jpg" width="576" height="500" /><source media="(min-width: 48rem)" srcset="assets/recent/hood-river-768.jpg" width="624" height="400" /><img class="cover" src="assets/recent/hood-river-390.jpg" width="700" height="400" alt="Craftsman house with a standing-seam roof in Montclair" loading="lazy" decoding="async" /></picture></div></div>
+                </div>
+                <div class="jc-cap"><p class="jc-title">Standing seam, Montclair</p><ul class="jc-tags"><li><span class="chip spec ph5"><span>24 gauge steel</span></span></li><li><span class="chip spec ph5"><span>6 days</span></span></li></ul></div>
+              </li>
+              <li class="quote" id="quote" style="opacity:0;transform:scale(.92)">
+                <blockquote id="quote-text" style="opacity:0">Two companies told me I needed a whole new roof. Palisade found the split pipe boot in twenty minutes.</blockquote>
+                <div class="quote-by" id="quote-by" style="opacity:0"><p class="who">Marta Kelleher</p><p class="role">Homeowner, Hoboken</p></div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        
+        <section id="book-an-inspection" class="cta" aria-labelledby="book-an-inspection-title">
+          <div class="cta-runway" id="cta-runway">
+            <div class="cta-stage" id="cta-stage">
+              <div class="cta-box" id="cta-box">
+                <div class="cta-photo" id="cta-photo">
+                  <div class="cta-layer">
+                    <picture>
+                      <source media="(min-width: 90rem)" srcset="assets/cta/cta-roofer.jpg" width="2624" height="1192" />
+                      <source media="(min-width: 64rem)" srcset="assets/cta/cta-roofer-1024.jpg" width="800" height="1136" />
+                      <source media="(min-width: 48rem)" srcset="assets/cta/cta-roofer-768.jpg" width="1280" height="720" />
+                      <img class="cover" src="assets/cta/cta-roofer-390.jpg" width="700" height="680" alt="Roofer sitting on the ridge of a dark standing-seam roof" loading="lazy" decoding="async" />
+                    </picture>
+                    <div class="cta-scrim" aria-hidden="true"></div>
+                  </div>
+                  <div class="cta-glow arrive" aria-hidden="true"><img src="assets/cta/light-glow.svg" alt="" width="860" height="660" /></div>
+                  <p class="eyebrow on-dark cta-eyebrow arrive" data-eyebrow><span class="te idx" data-te="eb-index">(05)</span><span class="gap" aria-hidden="true"></span><span class="te" data-te="eb-label">BOOK AN INSPECTION</span></p>
+                  <h2 id="book-an-inspection-title" class="cta-title arrive">Ready to get<br /><span class="dim">on the roof?</span></h2>
+                  <p class="cta-body arrive">Free inspection, photographs the same day, and a written price before anyone touches your house.</p>
+                  <div class="cta-phone arrive">
+                    <div class="cta-phone-in"><p class="lbl">OR CALL AND SPEAK TO DAVE</p><a class="num" href="tel:2015550148">(201) 555 0148</a></div>
+                    <p class="hrs">MONDAY TO SATURDAY, 7AM TO 6PM</p>
+                  </div>
+                </div>
+
+                <form class="form arrive" id="request-form" aria-labelledby="request-form-title">
+                  <div class="form-head">
+                    <p class="form-eyebrow">FREE INSPECTION</p>
+                    <h3 id="request-form-title">Get a written price</h3>
+                    <p class="form-intro">Free inspection, photographs the same day, and a written price before anyone touches your house.</p>
+                  </div>
+                  <div class="form-fields">
+                    <div class="form-half">
+                      <label><span class="sr-only">Name</span><input class="field" type="text" name="name" placeholder="Name" /></label>
+                      <label><span class="sr-only">Phone</span><input class="field" type="tel" name="phone" placeholder="Phone" /></label>
+                    </div>
+                    <label><span class="sr-only">Property address</span><input class="field" type="text" name="address" placeholder="Property address" /></label>
+                  </div>
+                  <fieldset>
+                    <legend>ROOF AGE, ROUGHLY</legend>
+                    <div class="age unready" id="age">
+                      <span class="age-plaque hidden" id="age-plaque" aria-hidden="true"></span>
+                      <label><input type="radio" name="roof-age" value="Under 10 yrs" checked /><span class="age-chip"><span>Under 10 yrs</span></span></label>
+                      <label><input type="radio" name="roof-age" value="10 to 20" /><span class="age-chip"><span>10 to 20</span></span></label>
+                      <label><input type="radio" name="roof-age" value="Over 20" /><span class="age-chip"><span>Over 20</span></span></label>
+                      <label><input type="radio" name="roof-age" value="No idea" /><span class="age-chip"><span>No idea</span></span></label>
+                    </div>
+                  </fieldset>
+                  <div class="form-foot">
+                    <button class="pill deep block" type="submit"><span class="pill-label">BOOK A FREE INSPECTION</span><span class="pill-arrow"><svg><use href="#i-arrow-on-dark"/></svg></span></button>
+                    <p class="form-note">WE ANSWER WITHIN ONE WORKING DAY</p>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <ul class="assure" id="assure">
+            <li><span class="aicon" data-aicon><svg viewBox="0 0 44 44" fill="none" aria-hidden="true" focusable="false"><rect width="44" height="44" rx="14"/><path d="M30 16.5L22 13.5L14 16.5V22.5C14 26.5 18 29.5 22 30.5C26 29.5 30 26.5 30 22.5V16.5Z" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></span><div class="assure-text"><p class="assure-lbl">Licensed and insured</p><p class="assure-val">NJ HIC #13VH09812</p></div></li>
+            <li><span class="aicon" data-aicon><svg viewBox="0 0 44 44" fill="none" aria-hidden="true" focusable="false"><rect width="44" height="44" rx="14"/><path d="M14 23L19 28L30 16" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></span><div class="assure-text"><p class="assure-lbl">No sales pitch</p><p class="assure-val">We photograph, price, and leave</p></div></li>
+            <li><span class="aicon" data-aicon><svg viewBox="0 0 44 44" fill="none" aria-hidden="true" focusable="false"><rect width="44" height="44" rx="14"/><circle cx="22" cy="22" r="8.25" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M22 17V22L26 24" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></span><div class="assure-text"><p class="assure-lbl">Response time</p><p class="assure-val">One working day, every request</p></div></li>
+          </ul>
+        </section>
+
+      </main>
+    </div>
+
+    
+    <footer class="ft">
+      <div class="ft-top">
+        <p class="ft-stmt">Roofs that hold.<br /><span class="dim">Crews that show up.</span></p>
+        <nav class="ft-nav" aria-label="Footer">
+          <ul class="ft-links">
+            <li><a class="ft-link" href="#work-we-do">Work we do<span class="ft-link-arrow" aria-hidden="true"><span class="ico"><svg><use href="#i-arrow-on-dark"/></svg></span></span></a></li>
+            <li><a class="ft-link" href="#how-a-job-goes">How a job goes<span class="ft-link-arrow" aria-hidden="true"><span class="ico"><svg><use href="#i-arrow-on-dark"/></svg></span></span></a></li>
+            <li><a class="ft-link" href="#recent-work">Recent jobs<span class="ft-link-arrow" aria-hidden="true"><span class="ico"><svg><use href="#i-arrow-on-dark"/></svg></span></span></a></li>
+            <li><a class="ft-link" href="#book-an-inspection">Warranty<span class="ft-link-arrow" aria-hidden="true"><span class="ico"><svg><use href="#i-arrow-on-dark"/></svg></span></span></a></li>
+            <li><a class="ft-link" href="#book-an-inspection">Careers on the crew<span class="ft-link-arrow" aria-hidden="true"><span class="ico"><svg><use href="#i-arrow-on-dark"/></svg></span></span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="ft-contact" id="ft-contact">
+        <div class="ft-rule" aria-hidden="true" data-ft-rule="0" style="transform:scaleX(0)"></div>
+        <dl class="ft-cells">
+          <div class="ft-cell" data-ft-cell style="opacity:0"><dt>LOCATION</dt><dd><span>2140 SE Division St</span><span>Jersey City, NJ 97202</span></dd></div>
+          <div class="ft-cell" data-ft-cell style="opacity:0"><dt>CONTACT US</dt><dd><span>(201) 555 0148</span></dd></div>
+          <div class="ft-cell" data-ft-cell style="opacity:0"><dt>MO—SAT</dt><dd><span>7:00am — 6:00pm</span></dd></div>
+          <div class="ft-cell" data-ft-cell style="opacity:0"><dt>EMAIL</dt><dd><span>dave@palisaderoofing.co</span></dd></div>
+        </dl>
+        <div class="ft-rule" aria-hidden="true" data-ft-rule="1" style="transform:scaleX(0)"></div>
+      </div>
+      <div class="ft-band">
+        <span class="ft-mark" id="ft-mark" aria-hidden="true"><span data-word="PALISADE"></span></span>
+      </div>
+      <div class="ft-legal">
+        <p class="ft-legal-text">© 2026 PALISADE ROOFING CO.  ·  NJ HIC #13VH09812</p>
+        <p class="ft-legal-sm"><span>© 2026 PALISADE ROOFING CO.</span><span>NJ HIC #13VH09812</span></p>
+        <a class="ft-top-link" href="#hero" aria-label="Back to top">
+          <span class="lbl">Back to top</span>
+          <span class="ico ft-top-lg"><svg><use href="#i-back-to-top"/></svg></span>
+          <span class="ico ft-top-sm"><svg><use href="#i-back-to-top-up"/></svg></span>
+        </a>
+      </div>
+    </footer>
+  </div>
+</div>
+<style>
+/* engine-generated word classes */
+.te .w.strong { font-weight: 700; color: var(--ink); }
+.te .w.dim { color: inherit; }
+.hero-title .te .w.dim, .hero-title .te.dim .w { color: rgba(255,255,255,.6); }
+.shead h2 .te .w.dim, .shead h2 .te.dim .w { color: var(--muted); }
+.sdetail-cam { width: 100%; height: 100%; }
+</style>
+
+<script type="module">
+import Lenis from "lenis";
+
+/* ==========================================================================
+   0. Constants — src/lib/springs/presets.ts, verbatim
+   ========================================================================== */
+const SPRING        = { tension: 420, friction: 42 };  // everything interactive
+const SPRING_REVEAL = { tension: 150, friction: 25 };  // things arriving
+const SPRING_CAMERA = { tension: 30,  friction: 14 };  // photographs settling from a zoom
+const SPRING_SOFT   = { tension: 120, friction: 22 };  // a photo easing in under the cursor
+const SPRING_POP    = { tension: 260, friction: 14 };  // pops with a small overshoot
+const SPRING_TRAIL  = { tension: 170, friction: 26 };  // the rail thumb's trailing edge
+const SPRING_DRAW   = { tension: 90,  friction: 19 };  // a stroke being traced on
+const TYPE_STAGGER  = 30;                              // per-letter delay of the typed labels
+const REVEAL_MARGIN = "0px 0px -20% 0px";              // reveals start a fifth of the viewport in
+const PRELOADER = { trace: 100, fill: 650, seams: 700, seamStagger: 120, count: 1200, hold: 60, lift: 950 };
+const LOAD_DELAY = PRELOADER.count + PRELOADER.hold + 240; // 1500 — the hero starts as the panel lifts
+const ASSET_BASE = "assets";
+
+const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+const rem = (px) => `${px / 16}rem`;
+const rootPx = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
+const html = document.documentElement;
+const mqMd = matchMedia("(min-width: 48rem)");
+const mqLg = matchMedia("(min-width: 64rem)");
+const mqDesk = matchMedia("(min-width: 90rem)");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ==========================================================================
+   1. One ticker — src/lib/animation/ticker.ts
+   ========================================================================== */
+const ticker = { subs: new Set(), id: null };
+function frame(t) {
+  for (const s of [...ticker.subs]) {
+    if (!ticker.subs.has(s)) continue;
+    if (t - s.last <= s.interval) continue;
+    s.last = t;
+    try { s.fn(t); } catch (e) { console.error("[ticker]", e); }
+  }
+  ticker.id = requestAnimationFrame(frame);
+}
+function subscribe(fn, interval = 0) {
+  const s = { fn, interval, last: performance.now() };
+  ticker.subs.add(s);
+  if (ticker.id === null) ticker.id = requestAnimationFrame(frame);
+  return () => { ticker.subs.delete(s); if (!ticker.subs.size) { cancelAnimationFrame(ticker.id); ticker.id = null; } };
+}
+
+/* ==========================================================================
+   2. Spring solver — react-spring semantics (1ms integration, precision rest,
+      clamp, duration + easing) — and a controller that renders once per frame
+   ========================================================================== */
+const ACTIVE = new Set();
+class Spring {
+  constructor(v, ctrl) { this.v = v; this.to = v; this.from = v; this.vel = 0; this.cfg = SPRING; this.done = true; this.t0 = 0; this.ctrl = ctrl; this.waiters = []; }
+  start(to, cfg, immediate) {
+    this.cfg = cfg || this.cfg;
+    this.from = this.v; this.to = to; this.t0 = performance.now();
+    if (immediate || reducedMotion || (this.cfg.duration != null && this.cfg.duration <= 0)) { this.v = to; this.vel = 0; this.finish(); return true; }
+    this.prec = this.cfg.precision || (this.from === this.to ? 0.005 : Math.min(1, Math.abs(this.to - this.from) * 0.001));
+    if (this.done) { this.done = false; ACTIVE.add(this); }
+    return false;
+  }
+  finish() { this.done = true; ACTIVE.delete(this); const w = this.waiters; this.waiters = []; w.forEach((r) => r()); }
+  step(dt, t) {
+    const c = this.cfg;
+    if (c.duration != null) {
+      const p = Math.min(1, (t - this.t0) / c.duration);
+      this.v = this.from + (this.to - this.from) * (c.easing || ((x) => x))(p);
+      if (p >= 1) { this.v = this.to; this.finish(); }
+      return;
+    }
+    const n = Math.ceil(Math.min(dt, 64));
+    const m = c.mass || 1;
+    for (let i = 0; i < n; i++) {
+      const v0 = this.vel;
+      const springForce = -c.tension * 0.000001 * (this.v - this.to);
+      const dampingForce = -c.friction * 0.001 * v0;
+      this.vel = v0 + (springForce + dampingForce) / m;
+      this.v += this.vel;
+      if (c.clamp && (this.to - this.from) * (this.v - this.to) > 0) { this.v = this.to; this.vel = 0; this.finish(); return; }
+    }
+    const moving = Math.abs(this.vel) > this.prec / 10;
+    if (!moving && Math.abs(this.to - this.v) <= this.prec) { this.v = this.to; this.vel = 0; this.finish(); }
+  }
+}
+let lastFrame = performance.now();
+subscribe((t) => {
+  const dt = t - lastFrame; lastFrame = t;
+  if (!ACTIVE.size) return;
+  const dirty = new Set();
+  for (const s of [...ACTIVE]) { s.step(dt, t); dirty.add(s.ctrl); }
+  for (const c of dirty) c.flush();
+}, 0);
+
+/** anim({x: 0, opacity: 1}, SPRING, (v) => el.style…) → { start, set, get, run } */
+function anim(init, cfg, render) {
+  const c = { s: {}, cfg: cfg || SPRING, timers: {} };
+  for (const k in init) c.s[k] = new Spring(init[k], c);
+  c.values = () => { const o = {}; for (const k in c.s) o[k] = c.s[k].v; return o; };
+  c.get = (k) => c.s[k].v;
+  c.flush = () => render(c.values(), c);
+  c.start = (vals, o = {}) => {
+    const proms = [];
+    for (const k in vals) {
+      if (!c.s[k]) c.s[k] = new Spring(vals[k], c);
+      clearTimeout(c.timers[k]);
+      const cfg = typeof o.config === "function" ? o.config(k) : (o.config || c.cfg);
+      const d = typeof o.delay === "function" ? o.delay(k) : (o.delay || 0);
+      proms.push(new Promise((res) => {
+        const go = () => {
+          const sp = c.s[k];
+          const now = sp.start(vals[k], cfg, o.immediate);
+          if (now) { c.flush(); res(); } else sp.waiters.push(res);
+        };
+        if (d > 0 && !reducedMotion) c.timers[k] = setTimeout(go, d); else go(); // skipAnimation drops delays too
+      }));
+    }
+    return Promise.all(proms);
+  };
+  c.set = (vals) => c.start(vals, { immediate: true });
+  c.flush();
+  return c;
+}
+
+/* ==========================================================================
+   3. Triggers — the in-view reveal and the scroll scrub (use-progress-trigger.ts)
+   ========================================================================== */
+function onEnter(el, cb, rootMargin = REVEAL_MARGIN) {
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); cb(e); } }, { rootMargin });
+  io.observe(el);
+  return io;
+}
+function poses(bb, H) {
+  return {
+    "top top": bb.top, "center top": bb.top + bb.height / 2, "bottom top": bb.bottom,
+    "top bottom": bb.top - H, "center bottom": bb.top + bb.height / 2 - H, "bottom bottom": bb.bottom - H,
+    "top center": bb.top - H / 2, "center center": bb.top + bb.height / 2 - H / 2, "bottom center": bb.bottom - H / 2,
+  };
+}
+/** Progress 0→1 between two positions of `el`, sampled every `interval` ms while it is near the viewport. */
+function scrub(el, start, end, cb, interval = 10) {
+  let inView = false, count = 0, should = true, last = -1, enabled = true;
+  const io = new IntersectionObserver(([e]) => { if (inView !== e.isIntersecting && !e.isIntersecting) { count = 0; should = true; } inView = e.isIntersecting; }, { threshold: 0 });
+  io.observe(el);
+  subscribe(() => {
+    if (!enabled || !(inView || should)) return;
+    const bb = el.getBoundingClientRect();
+    const p = poses(bb, window.innerHeight);
+    const s = p[start], e = p[end];
+    const len = Math.abs(s - e);
+    const progress = Math.min(Math.max(0, 1 - (s + len) / len), 1);
+    if (progress !== last) { last = progress; cb(progress); }
+    if (!inView && ++count >= 10) should = false;
+  }, interval);
+  return { enable: (v) => { enabled = v; if (v) { should = true; count = 0; last = -1; } } };
+}
+/** The same, run through a spring (useProgressTrigger's interpolatedProgress). */
+function scrubSpring(el, start, end, cfg, cb, interval = 10) {
+  const c = anim({ p: 0 }, cfg, (v) => cb(v.p));
+  return scrub(el, start, end, (p) => c.start({ p }), interval);
+}
+/** ParallaxLayer: the outer .plx is measured, the inner gets --drift 0→1 (scrub, unsmoothed). */
+for (const layer of document.querySelectorAll("[data-plx]")) {
+  const inner = layer.firstElementChild;
+  const centre = layer.dataset.plx === "centre";
+  scrub(layer, centre ? "top bottom" : "top top", "bottom top", (p) => inner.style.setProperty("--drift", p.toFixed(5)));
+}
+
+/* ==========================================================================
+   4. The text engine — words as flex items, letters optional, the accessible
+      copy kept once and the split marked aria-hidden (spring-text-engine)
+   ========================================================================== */
+function splitEngine(el, letters = false) {
+  const text = el.textContent.replace(/\s+/g, " ").trim();
+  const sr = document.createElement("span"); sr.className = "sr-only"; sr.textContent = text;
+  const split = document.createElement("span"); split.className = "te-split"; split.setAttribute("aria-hidden", "true");
+  const words = [], glyphs = [];
+  const add = (w, cls) => {
+    const s = document.createElement("span"); s.className = "w" + (cls ? " " + cls : "");
+    if (letters) for (const ch of w) { const l = document.createElement("span"); l.className = "l"; l.textContent = ch; s.appendChild(l); glyphs.push(l); }
+    else s.textContent = w;
+    split.appendChild(s); words.push(s);
+  };
+  const walk = (node, cls) => {
+    for (const ch of [...node.childNodes]) {
+      if (ch.nodeType === 3) { for (const w of ch.textContent.split(/\s+/)) if (w) add(w, cls); }
+      else if (ch.nodeType === 1) walk(ch, [cls, ch.tagName === "STRONG" ? "strong" : "", ch.className].filter(Boolean).join(" "));
+    }
+  };
+  walk(el, "");
+  el.textContent = ""; el.appendChild(sr); el.appendChild(split);
+  const lines = () => { const tops = []; return words.map((w) => { const t = Math.round(w.offsetTop); let i = tops.indexOf(t); if (i < 0) { tops.push(t); i = tops.length - 1; } return i; }); };
+  return { el, words, glyphs, lines };
+}
+const tf = (v) => `translate3d(${v.x || 0}px, ${v.y || 0}px, 0)`;
+/** Line reveal: every word springs from `out` to `in`, words on one line sharing a delay. */
+function lineReveal(eng, { from, to, cfg = SPRING_REVEAL, stagger = 0, delay = 0 }) {
+  const ctrls = eng.words.map((w) => anim({ x: from.x || 0, y: from.y || 0, opacity: from.opacity ?? 1 }, cfg, (v) => { w.style.transform = tf(v); w.style.opacity = v.opacity; }));
+  return () => { const ln = eng.lines(); ctrls.forEach((c, i) => c.start({ x: to.x || 0, y: to.y || 0, opacity: to.opacity ?? 1 }, { delay: delay + ln[i] * stagger })); };
+}
+/** Letter typing: opacity per glyph, one after another. */
+function letterReveal(eng, { cfg = SPRING, stagger = TYPE_STAGGER, delay = 0 }) {
+  const ctrls = eng.glyphs.map((g) => anim({ o: 0 }, cfg, (v) => { g.style.opacity = v.o; }));
+  return () => ctrls.forEach((c, i) => c.start({ o: 1 }, { delay: delay + i * stagger }));
+}
+/** Progress fill (mode="progress" type="interpolate"): letter i of n sits at pos = i/n and
+ *  fills over [pos − c, pos] of the RAW scroll progress; each letter then springs to its value
+ *  on its own spring (letterConfig), which is what smooths the scrub. */
+function letterProgress(eng, { unread = 0.25, coef = 0.012, cfg = SPRING }) {
+  const n = eng.glyphs.length;
+  const ctrls = eng.glyphs.map((g) => anim({ o: unread }, cfg, (v) => { g.style.opacity = v.o; }));
+  const target = ctrls.map(() => unread);
+  return (p) => ctrls.forEach((c, i) => {
+    const pos = n > 0 ? i / n : 0;
+    const t = clamp01((p - (pos - coef)) / coef);   // 1 − transformRange(p, pos − c, pos, 1, 0)
+    const o = unread + (1 - unread) * t;
+    if (o !== target[i]) { target[i] = o; c.start({ o }); }   // a letter whose value did not move keeps its spring
+  });
+}
+
+/* ==========================================================================
+   5. Lenis, the scroll lock and hash links (scroll-layout.tsx, scroll-to.ts)
+   ========================================================================== */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.scrollTo(0, 0);
+const lenis = new Lenis({ smoothWheel: true });
+requestAnimationFrame(function raf(t) { lenis.raf(t); requestAnimationFrame(raf); });
+let scrollHeld = 0;
+function holdScroll() { if (++scrollHeld === 1) { lenis.stop(); html.style.position = "relative"; html.style.overflow = "hidden"; html.style.height = "100%"; } }
+function releaseScroll() { if (scrollHeld > 0 && --scrollHeld === 0) { lenis.start(); html.style.removeProperty("position"); html.style.removeProperty("overflow"); html.style.removeProperty("height"); } }
+// In-page links are plain hash jumps. The phone menu's links are the exception: native
+// scrolling is held under the open sheet, so they close it and scroll once it has folded.
+function scrollToId(id) {
+  const el = id ? document.getElementById(id) : null;
+  const top = el ? el.getBoundingClientRect().top + window.scrollY : 0;
+  window.scrollTo({ top, behavior: "smooth" });
+}
+for (const a of document.querySelectorAll('#site-menu a[href^="#"]')) {
+  a.addEventListener("click", (e) => {
+    e.preventDefault();
+    closeMenu();
+    setTimeout(() => scrollToId(a.getAttribute("href").slice(1)), 320); // SCROLL_AFTER_CLOSE
+  });
+}
+
+/* ==========================================================================
+   6. Preloader — the logo builds itself like a roof goes on, then the panel lifts
+   ========================================================================== */
+{
+  const panel = document.getElementById("preloader");
+  const body = document.getElementById("pre-body");
+  const house = document.getElementById("pre-house");
+  const seams = [...panel.querySelectorAll(".pre-seam")];
+  const count = document.getElementById("pre-count");
+  const fill = document.getElementById("pre-fill");
+  const RIDGE = 16;                                   // vh the lower edge rises into a roof ridge
+  const LIFT = { tension: 150, friction: 26 };
+  if (reducedMotion) { panel.remove(); }
+  else {
+    holdScroll();
+    const mark = anim({ outline: 1, fill: 0 }, SPRING_DRAW, (v) => { house.setAttribute("stroke-dashoffset", v.outline); house.setAttribute("fill-opacity", v.fill); seams.forEach((s) => (s.style.opacity = v.fill)); });
+    const seamAnims = seams.map((s) => anim({ rise: 0 }, SPRING, (v) => { s.style.transform = `scaleY(${v.rise})`; }));
+    const progress = anim({ value: 0 }, { duration: PRELOADER.count, easing: easeInOutCubic }, (v) => { count.textContent = String(Math.round(v.value)).padStart(3, "0"); fill.style.transform = `scaleX(${v.value / 100})`; });
+    const exit = anim({ fade: 1, lift: 0 }, SPRING, (v) => {
+      body.style.opacity = v.fade; body.style.transform = `translateY(${(1 - v.fade) * -16}px)`;
+      const ridge = Math.min(1, v.lift * 1.6) * RIDGE;
+      panel.style.transform = `translateY(${-v.lift * 100}%)`;
+      panel.style.clipPath = `polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - ${ridge}vh), 0 100%)`;
+    });
+    // phase 1: building
+    mark.start({ outline: 0, fill: 1 }, { delay: (k) => (k === "outline" ? PRELOADER.trace : PRELOADER.fill) });
+    seamAnims.forEach((a, i) => a.start({ rise: 1 }, { delay: PRELOADER.seams + i * PRELOADER.seamStagger }));
+    progress.start({ value: 100 });
+    setTimeout(() => exit.start({ fade: 0 }), PRELOADER.count);                                      // phase 2
+    setTimeout(() => exit.start({ lift: 1 }, { config: LIFT }), PRELOADER.count + PRELOADER.hold);   // phase 3
+    setTimeout(() => { releaseScroll(); panel.remove(); }, PRELOADER.count + PRELOADER.hold + PRELOADER.lift);
+  }
+}
+
+/* ==========================================================================
+   7. Status bar — the live dot's breathing ring
+   ========================================================================== */
+{
+  const ring = document.getElementById("livedot-ring");
+  const pulse = anim({ scale: 1, opacity: 0.6 }, SPRING, (v) => { ring.style.opacity = v.opacity; ring.style.transform = `scale(${v.scale})`; });
+  // Motion off: the ring rests at its starting state — a loop under skipAnimation would spin.
+  if (!reducedMotion) (async () => { while (true) {
+    await pulse.start({ scale: 2.8, opacity: 0 }, { config: { duration: 1600, easing: easeOutCubic } });
+    await pulse.start({ scale: 1, opacity: 0.6 }, { immediate: true });
+    await pulse.start({ scale: 1, opacity: 0.6 }, { config: { duration: 700 } });
+  } })();
+}
+
+/* ==========================================================================
+   8. Pill buttons — the label rolls up out of its window on hover
+   ========================================================================== */
+for (const pill of document.querySelectorAll("[data-pill]")) {
+  const roll = pill.querySelector(".pill-roll");
+  if (!roll) continue;
+  const c = anim({ y: 0 }, SPRING, (v) => { roll.style.transform = `translateY(${v.y}%)`; });
+  const on = () => c.start({ y: -50 }), off = () => c.start({ y: 0 });
+  pill.addEventListener("pointerenter", on); pill.addEventListener("pointerleave", off);
+  pill.addEventListener("focus", on); pill.addEventListener("blur", off);
+}
+
+/* ==========================================================================
+   9. Site header — glass over the hero, solid past it; the sliding plaque;
+      the three blocks dropping in; the phone menu unfolding from the button
+   ========================================================================== */
+let closeMenu = () => {};
+{
+  const HEADER_HEIGHT = 88, LINKS_PILL_WIDTH = 1024, PHONE_WIDTH = 768, ENTER_STAGGER = 70, MENU_STAGGER = 60, MENU_LINKS_DELAY = 120;
+  const surfaces = [...document.querySelectorAll("[data-surface]")];
+  const burger = document.getElementById("hdr-burger");
+  const menu = document.getElementById("site-menu");
+  let onPhoto = true, menuOpen = false;
+  const paint = () => surfaces.forEach((el) => { const glass = onPhoto || (el === burger && menuOpen); el.classList.toggle("glass", glass); el.classList.toggle("solid", !glass); });
+  new IntersectionObserver(([e]) => { onPhoto = e.isIntersecting; paint(); }, { rootMargin: `-${HEADER_HEIGHT}px 0px 0px 0px` }).observe(document.getElementById("hero"));
+
+  // the three blocks drop in from above as the panel lifts
+  document.querySelectorAll(".hdr-enter").forEach((el, i) => {
+    const c = anim({ y: -30, opacity: 0 }, SPRING_REVEAL, (v) => { el.style.transform = `translateY(${v.y}px)`; el.style.opacity = v.opacity; });
+    c.start({ y: 0, opacity: 1 }, { delay: LOAD_DELAY + i * ENTER_STAGGER });
+  });
+
+  // the plaque slides under whichever link is hovered or focused
+  const links = [...document.querySelectorAll(".hdr-link")];
+  const ul = document.getElementById("hdr-links");
+  const plaque = document.getElementById("hdr-plaque");
+  const activeIndex = 0;
+  let hovered = null, placedFor = null;
+  const pl = anim({ left: 0, width: 0 }, SPRING, (v) => { plaque.style.left = `${v.left}px`; plaque.style.width = `${v.width}px`; });
+  const place = (immediate) => {
+    const target = hovered ?? activeIndex; const link = links[target]; if (!link) return;
+    const w = window.innerWidth; const last = placedFor;
+    pl.start({ left: link.offsetLeft, width: link.offsetWidth }, { immediate: immediate || !last || last.width !== w });
+    placedFor = { target, width: w };
+    links.forEach((l, i) => l.classList.toggle("under", i === target));
+  };
+  links.forEach((l, i) => { l.parentElement.addEventListener("pointerenter", () => { hovered = i; place(); }); l.addEventListener("focus", () => { hovered = i; place(); }); l.addEventListener("blur", () => { hovered = null; place(); }); });
+  ul.addEventListener("pointerleave", () => { hovered = null; place(); });
+  place(true);
+  document.fonts?.ready.then(() => place(true));
+  window.addEventListener("resize", () => place(true));
+
+  // the full-screen menu
+  const panel = anim({ opacity: 0, inset: 1, cross: 0 }, SPRING, (v) => {
+    const gutter = window.innerWidth < PHONE_WIDTH ? 1.25 : 2;
+    menu.style.opacity = v.opacity;
+    menu.style.clipPath = `inset(${v.inset * HEADER_HEIGHT * 0.5}px ${v.inset * gutter}rem ${v.inset * 100}% ${v.inset * 100}% round ${v.inset * 1.75}rem)`;
+    document.getElementById("burger-a").style.transform = `translateY(${v.cross * 5.25}px) rotate(${v.cross * 45}deg)`;
+    document.getElementById("burger-b").style.transform = `translateY(${v.cross * -5.25}px) rotate(${v.cross * -45}deg)`;
+  });
+  const items = [...menu.querySelectorAll(".menu-item")];
+  const itemAnims = items.map((li) => anim({ opacity: 0, y: 24 }, SPRING, (v) => { li.style.opacity = v.opacity; li.style.transform = `translateY(${v.y}px)`; }));
+  const foot = document.getElementById("menu-foot");
+  const footAnim = anim({ opacity: 0, y: 24 }, SPRING, (v) => { foot.style.opacity = v.opacity; foot.style.transform = `translateY(${v.y}px)`; });
+  const onKey = (e) => { if (e.key === "Escape") setMenu(false); };
+  const setMenu = (open) => {
+    if (open === menuOpen) return;
+    menuOpen = open;
+    burger.setAttribute("aria-expanded", String(open)); burger.setAttribute("aria-label", open ? "Close menu" : "Menu");
+    menu.classList.toggle("open", open); if (open) menu.removeAttribute("inert"); else menu.setAttribute("inert", "");
+    panel.start({ opacity: open ? 1 : 0, inset: open ? 0 : 1, cross: open ? 1 : 0 });
+    itemAnims.forEach((a, i) => a.start({ opacity: open ? 1 : 0, y: open ? 0 : 24 }, { delay: open ? MENU_LINKS_DELAY + i * MENU_STAGGER : 0, config: open ? SPRING_REVEAL : SPRING }));
+    footAnim.start({ opacity: open ? 1 : 0, y: open ? 0 : 24 }, { delay: open ? MENU_LINKS_DELAY + items.length * MENU_STAGGER : 0, config: open ? SPRING_REVEAL : SPRING });
+    if (open) { holdScroll(); window.addEventListener("keydown", onKey); } else { releaseScroll(); window.removeEventListener("keydown", onKey); }
+    paint();
+  };
+  closeMenu = () => setMenu(false);
+  burger.addEventListener("click", () => setMenu(!menuOpen));
+  window.addEventListener("resize", () => { if (window.innerWidth >= LINKS_PILL_WIDTH) setMenu(false); });
+}
+
+/* ==========================================================================
+   10. Hero — the photo settles, the headline seam slides shut, the chips demist,
+       the callouts wait for a pointer, the job rail indexes itself
+   ========================================================================== */
+{
+  const SEAM_DELAY = LOAD_DELAY + 300, CTA_DELAY = LOAD_DELAY + 600;
+  // photograph settling from a slight zoom
+  const photo = document.getElementById("hero-photo");
+  const cam = anim({ scale: 1.12 }, SPRING_CAMERA, (v) => { photo.style.transform = `scale(${v.scale})`; });
+  onEnter(photo, () => cam.start({ scale: 1 }, { delay: LOAD_DELAY }));
+
+  // the headline — three engines, one per frame family
+  for (const el of document.querySelectorAll("[data-te='hero-flow']")) {
+    const eng = splitEngine(el);
+    const play = lineReveal(eng, { from: { y: 20, opacity: 0 }, to: { y: 0, opacity: 1 }, stagger: SEAM_DELAY - LOAD_DELAY, delay: LOAD_DELAY });
+    onEnter(el, play);
+  }
+  {
+    const l1 = splitEngine(document.querySelector("[data-te='hero-line1']"));
+    const l2 = splitEngine(document.querySelector("[data-te='hero-line2']"));
+    const p1 = lineReveal(l1, { from: { opacity: 0 }, to: { opacity: 1 }, delay: LOAD_DELAY });
+    const p2 = lineReveal(l2, { from: { x: -40, opacity: 0 }, to: { x: 0, opacity: 1 }, delay: SEAM_DELAY });
+    onEnter(l1.el, p1); onEnter(l2.el, p2);
+  }
+
+  // material chips clearing out of a blur
+  document.querySelectorAll("#hero-mats > li").forEach((li, i) => {
+    const c = anim({ blur: 6, opacity: 0 }, SPRING_REVEAL, (v) => { li.style.opacity = v.opacity; li.style.filter = v.blur < 0.05 ? "none" : `blur(${v.blur}px)`; });
+    c.start({ blur: 0, opacity: 1 }, { delay: LOAD_DELAY + 400 + i * 80 });
+  });
+
+  // the 390 call to action
+  const cta = document.getElementById("hero-cta");
+  const ctaAnim = anim({ y: 20, opacity: 0 }, SPRING_REVEAL, (v) => { cta.style.opacity = v.opacity; cta.style.transform = `translateY(${v.y}px)`; });
+  onEnter(cta, () => ctaAnim.start({ y: 0, opacity: 1 }, { delay: CTA_DELAY }), "0px");
+
+  /* ---- Callouts: dot, ring, hairline leader, typed two-line label ---- */
+  const FRAMES = { desk: { w: 1376, h: 720 }, lg: { w: 960, h: 600 } };
+  const DOT = 8, RING = 20, LABEL_GAP = 16, LEADER_START = RING - (RING - DOT) / 2;
+  const PULSE = { grow: 1600, rest: 1400, scale: 2.2, opacity: 0.4 };
+  const pulsePhase = (title) => (title.length * 400) % (PULSE.grow + PULSE.rest);
+  const TITLE_AFTER_LEADER = 150, NOTE_AFTER_TITLE = 60;
+  const cover = (f) => `max(100cqw / ${f.w}, 100cqh / ${f.h})`;
+  const onX = (v, f) => `calc(50cqw + ${v - f.w / 2} * ${cover(f)})`;
+  const onY = (v, f) => `calc(50cqh + ${v - f.h / 2} * ${cover(f)})`;
+  const place = ({ x, y, leader }, f) => { const cy = y + DOT / 2; return {
+    dotLeft: onX(x + DOT / 2, f), dotTop: onY(cy, f), leaderLeft: onX(x + LEADER_START, f), leaderTop: onY(cy, f),
+    leaderWidth: `calc(${leader} * ${cover(f)})`, labelLeft: `calc(${onX(x + LEADER_START + leader, f)} + ${LABEL_GAP / 16}rem)`, labelTop: onY(y - (RING - DOT) / 2, f) }; };
+  const HOTSPOTS = [
+    { x: 620, y: 365, leader: 96, title: "Standing seam", note: "24 gauge, mechanically locked", lg: { x: 416, y: 326, leader: 48 } },
+    { x: 738, y: 502, leader: 96, title: "Drip edge", note: "Keeps water off the fascia", wideOnly: true },
+  ];
+  const host = document.getElementById("hero-callouts");
+  for (const h of HOTSPOTS) {
+    const desk = place(h, FRAMES.desk), compact = place(h.lg ?? h, FRAMES.lg);
+    const wrap = document.createElement("span");
+    wrap.className = "hot" + (h.wideOnly ? " wide" : "");
+    const vars = { "--dot-left": compact.dotLeft, "--dot-top": compact.dotTop, "--leader-left": compact.leaderLeft, "--leader-top": compact.leaderTop, "--leader-width": compact.leaderWidth, "--label-left": compact.labelLeft, "--label-top": compact.labelTop,
+      "--dot-left-desk": desk.dotLeft, "--dot-top-desk": desk.dotTop, "--leader-left-desk": desk.leaderLeft, "--leader-top-desk": desk.leaderTop, "--leader-width-desk": desk.leaderWidth, "--label-left-desk": desk.labelLeft, "--label-top-desk": desk.labelTop, "--ring-grow": 0 };
+    for (const k in vars) wrap.style.setProperty(k, vars[k]);
+    wrap.innerHTML = `<button type="button" class="hot-btn" aria-label="${h.title} — ${h.note}" aria-expanded="false">
+        <span class="hot-halo" aria-hidden="true" style="opacity:0"></span>
+        <span class="hot-ring"><svg viewBox="0 0 20 20" fill="none"><use href="#i-hot-ring"/></svg></span>
+        <svg class="hot-dot" viewBox="0 0 8 8" fill="none"><use href="#i-hot-dot"/></svg>
+      </button>
+      <span class="hot-leader" aria-hidden="true" style="transform:scaleX(0)"></span>
+      <p class="hot-label" aria-hidden="true" style="opacity:0"></p>`;
+    host.appendChild(wrap);
+    const btn = wrap.querySelector(".hot-btn"), halo = wrap.querySelector(".hot-halo"), ringEl = wrap.querySelector(".hot-ring"), leader = wrap.querySelector(".hot-leader"), label = wrap.querySelector(".hot-label");
+    let shown = false;
+    // the halo is the pulse faded out by how open the callout is
+    const haloState = { open: 0, halo: 0, scale: 1 };
+    const haloPaint = () => { halo.style.opacity = haloState.halo * (1 - clamp01(haloState.open)); halo.style.transform = `scale(${haloState.scale})`; };
+    const ring = anim({ scale: 1 }, SPRING_POP, (v) => { ringEl.style.transform = `scale(${v.scale})`; wrap.style.setProperty("--ring-grow", v.scale - 1); });
+    const callout = anim({ reach: 0, opacity: 0 }, SPRING, (v) => { leader.style.transform = `scaleX(${v.reach})`; label.style.opacity = v.opacity; haloState.open = v.opacity; haloPaint(); });
+    const pulse = anim({ scale: 1, opacity: 0 }, SPRING, (v) => { haloState.halo = v.opacity; haloState.scale = v.scale; haloPaint(); });
+    if (!reducedMotion) (async () => { let wait = pulsePhase(h.title); while (true) {
+      await pulse.start({ scale: 1, opacity: PULSE.opacity }, { delay: wait, immediate: true });
+      await pulse.start({ scale: PULSE.scale, opacity: 0 }, { config: { duration: PULSE.grow, easing: easeOutCubic } });
+      wait = PULSE.rest;
+    } })();
+    const type = (text, cls, delay) => { const s = document.createElement("span"); s.className = "te" + (cls ? " " + cls : ""); s.textContent = text; label.appendChild(s); const eng = splitEngine(s, true); letterReveal(eng, { delay })(); };
+    const show = () => {
+      if (shown) return; shown = true; btn.setAttribute("aria-expanded", "true");
+      ring.start({ scale: 1.3 }); callout.start({ reach: 1, opacity: 1 });
+      label.textContent = "";
+      type(h.title, "", TITLE_AFTER_LEADER);
+      type(h.note, "note", TITLE_AFTER_LEADER + h.title.length * TYPE_STAGGER + NOTE_AFTER_TITLE);
+    };
+    const hide = () => { shown = false; btn.setAttribute("aria-expanded", "false"); ring.start({ scale: 1 }); callout.start({ reach: 0, opacity: 0 }); };
+    btn.addEventListener("pointerenter", show); btn.addEventListener("pointerleave", hide); btn.addEventListener("focus", show); btn.addEventListener("blur", hide);
+  }
+
+  /* ---- The job rail and its position track ---- */
+  const fadeEdge = (s) => ({ edge: 1 - s, inner: 1 - 0.65 * s });
+  const SATURATE = 24;
+  const strength = (hidden) => Math.min(1, Math.max(0, hidden) / SATURATE);
+  const fadeMask = (lead, trail) => { const l = fadeEdge(strength(lead)), t = fadeEdge(strength(trail)); return `linear-gradient(to right, rgba(255,255,255,${l.edge}) 0%, rgba(255,255,255,${l.inner}) 15%, rgb(255,255,255) 45%, rgb(255,255,255) 55%, rgba(255,255,255,${t.inner}) 85%, rgba(255,255,255,${t.edge}) 100%)`; };
+  for (const rail of document.querySelectorAll("[data-rail]")) {
+    const thumb = Number(rail.dataset.thumb), light = rail.dataset.tone === "light";
+    const wrap = rail.parentElement;
+    const groove = wrap.querySelector("[data-rail-groove]"), fill = wrap.querySelector("[data-rail-fill]"), current = wrap.querySelector("[data-rail-current]");
+    const cards = [...rail.querySelectorAll(".rail-card")];
+    let thumbPx = 0, lastX = 0;
+    const slide = anim({ start: 0, end: 0 }, SPRING, (v) => { fill.style.width = thumbPx ? `${v.end - v.start + thumbPx}px` : rem(thumb); fill.style.transform = `translateX(${v.start}px)`; });
+    const measure = () => {
+      thumbPx = (thumb / 16) * rootPx();
+      const max = rail.scrollWidth - rail.clientWidth;
+      const ratio = max > 0 ? rail.scrollLeft / max : 0;
+      const lead = rail.scrollLeft, trail = max - rail.scrollLeft;
+      const x = ratio * Math.max(0, groove.clientWidth - thumbPx);
+      const leadKey = x >= lastX ? "end" : "start"; lastX = x;
+      slide.start({ start: x, end: x }, { config: (k) => (k === leadKey ? SPRING : SPRING_TRAIL) });
+      const centre = rail.scrollLeft + rail.clientWidth / 2;
+      let nearest = 0, best = Infinity;
+      [...rail.children].forEach((li, i) => { const d = Math.abs(li.offsetLeft + li.offsetWidth / 2 - centre); if (d < best) { best = d; nearest = i; } });
+      current.textContent = String(nearest + 1).padStart(2, "0");
+      cards.forEach((c, i) => { if (i === nearest) c.setAttribute("aria-current", "true"); else c.removeAttribute("aria-current"); });
+      groove.setAttribute("aria-valuenow", Math.round((lead / Math.max(1, lead + trail)) * 100));
+      if (!light) { const m = fadeMask(lead, trail); rail.style.maskImage = m; rail.style.webkitMaskImage = m; }
+    };
+    rail.addEventListener("scroll", measure, { passive: true });
+    window.addEventListener("resize", measure);
+    cards.forEach((c, i) => c.addEventListener("click", () => rail.scrollTo({ left: (rail.scrollWidth / cards.length) * i, behavior: "smooth" })));
+    measure();
+    document.fonts?.ready.then(measure);
+  }
+}
+
+/* ==========================================================================
+   11. Eyebrows and section heads — typed markers, sprung headings, fading asides
+   ========================================================================== */
+for (const eb of document.querySelectorAll("[data-eyebrow]")) {
+  const idx = splitEngine(eb.querySelector("[data-te='eb-index']"), true);
+  const lbl = splitEngine(eb.querySelector("[data-te='eb-label']"), true);
+  const indexText = idx.el.textContent.trim().split(/\s+/)[0] || "";
+  const playIdx = letterReveal(idx, {}), playLbl = letterReveal(lbl, { delay: (indexText.length + 2) * TYPE_STAGGER });
+  onEnter(eb, () => { playIdx(); playLbl(); });
+}
+{
+  const LAG = { secondLine: 260, aside: 420 };
+  for (const el of document.querySelectorAll("[data-te='head-line1']")) { const e = splitEngine(el); onEnter(el, lineReveal(e, { from: { y: 20, opacity: 0 }, to: { y: 0, opacity: 1 } })); }
+  for (const el of document.querySelectorAll("[data-te='head-line2']")) { const e = splitEngine(el); onEnter(el, lineReveal(e, { from: { x: 30, opacity: 0 }, to: { x: 0, opacity: 1 }, delay: LAG.secondLine })); }
+  for (const el of document.querySelectorAll("[data-te='head-flow']")) { const e = splitEngine(el); onEnter(el, lineReveal(e, { from: { y: 20, opacity: 0 }, to: { y: 0, opacity: 1 }, stagger: LAG.secondLine })); }
+  for (const el of document.querySelectorAll("[data-aside]")) { const c = anim({ o: 0 }, SPRING_REVEAL, (v) => (el.style.opacity = v.o)); onEnter(el, () => c.start({ o: 1 }, { delay: LAG.aside })); }
+}
+
+/* ==========================================================================
+   12. About — the statement fills in letter by letter and the figures roll up,
+       both scrubbed off the hold under the pinned block from 768
+   ========================================================================== */
+{
+  const hold = document.getElementById("about-hold");
+  const stmt = splitEngine(document.getElementById("stmt-text"), true);
+  const fillLetters = letterProgress(stmt, { unread: 0.25, coef: 0.012 });
+  const SCRUB_LEAD = 0.08, STAGGER = 90, DIGITS = ["0","1","2","3","4","5","6","7","8","9"];
+  const odos = [...document.querySelectorAll("[data-odo]")].map((dd) => {
+    const value = dd.dataset.odo, digits = [...value];
+    dd.innerHTML = `<span class="sr-only">${value}</span><span class="odo-row" aria-hidden="true">${digits.map((d) => `<span class="odo-d"><span class="ghost">${d}</span><span class="odo-reel">${DIGITS.map((n) => `<span>${n}</span>`).join("")}</span></span>`).join("")}</span>`;
+    const reels = [...dd.querySelectorAll(".odo-reel")];
+    const set = (i, r) => (reels[i].style.transform = `translate(-50%, ${-r * 10}%)`);
+    reels.forEach((_, i) => set(i, 0));
+    const once = digits.map((d, i) => anim({ roll: 0 }, SPRING_REVEAL, (v) => set(i, v.roll)));
+    let counted = false;
+    return { dd, digits, set, playOnce: () => { if (counted) return; counted = true; once.forEach((c, i) => c.start({ roll: Number(digits[i]) }, { delay: (digits.length - 1 - i) * STAGGER })); },
+      scrubTo: (p) => { const span = 1 - (digits.length - 1) * SCRUB_LEAD; digits.forEach((d, i) => { const lead = (digits.length - 1 - i) * SCRUB_LEAD; set(i, Number(d) * clamp01((p - lead) / span)); }); } };
+  });
+  let pinned = null;
+  // From 768 one scrub of the hold drives both: the letters off its raw progress (the engine's
+  // ProgressTrigger hands onChange the raw value), the reels off its SPRING-smoothed progress.
+  const reelSpring = anim({ p: 0 }, SPRING, (v) => { if (pinned) odos.forEach((o) => o.scrubTo(v.p)); });
+  const pinnedScrub = scrub(hold, "top bottom", "bottom bottom", (p) => { if (pinned) { fillLetters(p); reelSpring.start({ p }); } });
+  const flowScrub = scrub(stmt.el, "top bottom", "center center", (p) => { if (pinned === false) fillLetters(p); });
+  const apply = () => {
+    const next = mqMd.matches;
+    if (next === pinned) return;
+    pinned = next;
+    pinnedScrub.enable(next); flowScrub.enable(!next);
+    if (!next) odos.forEach((o) => onEnter(o.dd, o.playOnce));
+  };
+  apply(); mqMd.addEventListener("change", apply);
+
+  // the certification chips pop in one after another
+  document.querySelectorAll("#cert-chips > li").forEach((li, i) => {
+    const c = anim({ scale: 0.7, opacity: 0 }, SPRING_POP, (v) => { li.style.transform = `scale(${v.scale})`; li.style.opacity = v.opacity; });
+    onEnter(li, () => c.start({ scale: 1, opacity: 1 }, { delay: i * 60 }));
+  });
+}
+
+/* ==========================================================================
+   13. Hover zoom — the photo eases in under the cursor of the whole card
+   ========================================================================== */
+for (const frame of document.querySelectorAll("[data-hz]")) {
+  const inner = frame.firstElementChild;
+  const trigger = frame.closest("[data-hover-zoom]") ?? frame;
+  const c = anim({ scale: 1 }, SPRING_SOFT, (v) => { inner.style.transform = `scale(${v.scale})`; });
+  trigger.addEventListener("pointerenter", () => c.start({ scale: 1.06 }));
+  trigger.addEventListener("pointerleave", () => c.start({ scale: 1 }));
+}
+
+/* ==========================================================================
+   14. Work we do — cards clearing out of a blur, checklist rules drawing
+   ========================================================================== */
+{
+  const CARD_BLUR = 16, CARD_RISE = 32, CARD_STAGGER = 140;
+  document.querySelectorAll("#work-cards > li").forEach((li, i) => {
+    const c = anim({ opacity: 0, y: CARD_RISE, blur: CARD_BLUR }, SPRING_REVEAL, (v) => { li.style.opacity = v.opacity; li.style.transform = `translate3d(0, ${v.y}px, 0)`; li.style.filter = v.blur < 0.01 ? "none" : `blur(${v.blur}px)`; });
+    onEnter(li, () => c.start({ opacity: 1, y: 0, blur: 0 }, { delay: i * CARD_STAGGER }));
+  });
+  const RULE_COLUMN_STAGGER = 90, RULE_ROW_STAGGER = 160, TEXT_AFTER_RULE = 200, COLUMNS = 3;
+  document.querySelectorAll("#check-list > li").forEach((li, i) => {
+    const delay = (i % COLUMNS) * RULE_COLUMN_STAGGER + Math.floor(i / COLUMNS) * RULE_ROW_STAGGER;
+    const rule = li.querySelector(".check-rule"), row = li.querySelector(".check-row");
+    const r = anim({ s: 0 }, SPRING_REVEAL, (v) => (rule.style.transform = `scaleX(${v.s})`));
+    const t = anim({ o: 0 }, SPRING_REVEAL, (v) => (row.style.opacity = v.o));
+    onEnter(rule, () => r.start({ s: 1 }, { delay }));
+    onEnter(row, () => t.start({ o: 1 }, { delay: delay + TEXT_AFTER_RULE }));
+  });
+}
+
+/* ==========================================================================
+   15. How a job goes — the accordion, one step open at a time
+   ========================================================================== */
+{
+  const SPACER_OPEN = 1, CAMERA_START = 1.12;
+  const steps = [...document.querySelectorAll("#steps > .step")];
+  let openIndex = "01";
+  const items = steps.map((li) => {
+    const card = li.querySelector(".step-card"), btn = li.querySelector(".step-btn"), arrow = li.querySelector(".step-arrow"),
+      clip = li.querySelector(".step-clip"), detail = li.querySelector(".step-detail-pad"), divider = li.querySelector(".step-div"), spacer = li.querySelector(".step-sp"),
+      grid = li.querySelector(".sdetail"), cam = li.querySelector(".sdetail-cam");
+    const open = () => li.dataset.step === openIndex;
+    let detailHeight = 0, hovered = false, seen = false;
+    const arrowAnim = anim({ r: 0 }, SPRING_POP, (v) => (arrow.style.transform = `rotate(${v.r}deg)`));
+    const camera = anim({ scale: CAMERA_START }, SPRING_CAMERA, (v) => (cam.style.transform = `scale(${v.scale})`));
+    const cardAnim = anim({ detail: 0, progress: open() ? 1 : 0, spacer: open() ? SPACER_OPEN : 0, divider: 1 }, SPRING, (v) => {
+      clip.style.height = detailHeight === 0 ? (open() ? "auto" : "0px") : `${v.detail}px`;
+      card.style.setProperty("--step-progress", v.progress);
+      divider.style.height = `${v.divider}px`;
+      spacer.style.height = `${v.spacer}rem`;
+    });
+    const it = { li, update(nextOpen, immediate) {
+      const o = open();
+      li.classList.toggle("open", o); btn.setAttribute("aria-expanded", String(o));
+      cardAnim.start({ detail: o ? detailHeight : 0, progress: o ? 1 : 0, spacer: o ? SPACER_OPEN : 0, divider: o || nextOpen ? 0 : 1 }, { immediate });
+      arrowAnim.start({ r: hovered && !o ? 90 : 0 });
+      camera.start({ scale: o && seen ? 1 : CAMERA_START });
+    } };
+    new ResizeObserver(() => { const first = detailHeight === 0; detailHeight = detail.offsetHeight; cardAnim.start({ detail: open() ? detailHeight : 0 }, { immediate: first }); }).observe(detail);
+    btn.addEventListener("pointerenter", () => { hovered = true; arrowAnim.start({ r: hovered && !open() ? 90 : 0 }); });
+    btn.addEventListener("pointerleave", () => { hovered = false; arrowAnim.start({ r: 0 }); });
+    btn.addEventListener("click", () => { openIndex = open() ? "" : li.dataset.step; refresh(); });
+    onEnter(grid, () => { seen = true; camera.start({ scale: open() && seen ? 1 : CAMERA_START }); });
+    return it;
+  });
+  const refresh = (immediate) => items.forEach((it, i) => it.update(steps[i + 1]?.dataset.step === openIndex, immediate));
+  refresh(true);
+}
+
+/* ==========================================================================
+   16. Recent work — the feature photo settles and drifts, the markers open
+       one at a time, the quote card grows in
+   ========================================================================== */
+const markerStore = { active: null, subs: new Set(), open(id) { this.active = id; this.subs.forEach((f) => f()); }, close(id) { if (this.active === id) { this.active = null; this.subs.forEach((f) => f()); } } };
+function marker(host, d, frames, flip) {
+  const SIZE = 32, SIZE_HOVER = 40, POPOVER_GAP = 16, PULSE = { grow: 1400, rest: 2600 };
+  const onCover = (pt, f) => { const scale = `max(100cqw / ${f.w}, 100cqh / ${f.h})`, half = SIZE / 2; return { x: `calc(50cqw + ${pt.x + half - f.w / 2} * ${scale} - ${half / 16}rem)`, y: `calc(50cqh + ${pt.y + half - f.h / 2} * ${scale} - ${half / 16}rem)` }; };
+  const at = { desk: onCover({ x: d.x, y: d.y }, frames.desk), lg: onCover(d.lg, frames.lg), md: onCover(d.md, frames.md), sm: onCover(d.sm, frames.sm) };
+  const id = "mk-" + Math.random().toString(36).slice(2);
+  const el = document.createElement("div"); el.className = "mk";
+  const vars = { "--hotspot-x": at.sm.x, "--hotspot-y": at.sm.y, "--hotspot-x-md": at.md.x, "--hotspot-y-md": at.md.y, "--hotspot-x-lg": at.lg.x, "--hotspot-y-lg": at.lg.y, "--hotspot-x-desk": at.desk.x, "--hotspot-y-desk": at.desk.y };
+  for (const k in vars) el.style.setProperty(k, vars[k]);
+  el.innerHTML = `<div class="mk-box">
+      <span class="mk-pulse" aria-hidden="true" style="opacity:0"></span>
+      <button type="button" class="mk-btn" aria-expanded="false" aria-label="${d.label} — ${d.description}" style="width:2rem;height:2rem"><svg viewBox="0 0 24 24" fill="none"><path d="M2 12H22M12 2V22" stroke-width="2.6"/></svg></button>
+    </div>
+    <div class="mk-card ${flip ? "left" : "right"}" aria-hidden="true" style="opacity:0"><p class="lbl">${d.label}</p><p class="dsc">${d.description}</p></div>`;
+  host.appendChild(el);
+  const btn = el.querySelector(".mk-btn"), svg = btn.querySelector("svg"), pulseEl = el.querySelector(".mk-pulse"), card = el.querySelector(".mk-card");
+  let shown = false, lastPointer = "mouse", placement = { side: flip ? "left" : "right", shift: 0 };
+  const disc = anim({ size: SIZE, rotate: 0 }, { tension: 320, friction: 26 }, (v) => { btn.style.width = rem(v.size); btn.style.height = rem(v.size); svg.style.transform = `rotate(${v.rotate}deg)`; });
+  const pulse = anim({ scale: 1, opacity: 0 }, SPRING, (v) => { pulseEl.style.opacity = shown ? 0 : v.opacity; pulseEl.style.transform = `translate(-50%, -50%) scale(${v.scale})`; });
+  const popover = anim({ opacity: 0, scale: 0.4 }, SPRING_POP, (v) => { card.style.opacity = clamp01(v.opacity); card.style.transform = `translateY(-50%) translateX(${placement.shift}px) scale(${v.scale})`; });
+  if (!reducedMotion) (async () => { let wait = 0; while (true) {
+    await pulse.start({ scale: 1, opacity: 0.5 }, { delay: wait, immediate: true });
+    await pulse.start({ scale: 1.9, opacity: 0 }, { config: { duration: PULSE.grow, easing: easeOutCubic } });
+    wait = PULSE.rest;
+  } })();
+  const measure = () => {
+    const root = rootPx(), gutter = root, gap = (POPOVER_GAP / 16) * root;
+    const box = el.getBoundingClientRect(), width = card.offsetWidth, viewport = html.clientWidth;
+    const room = { right: viewport - gutter - (box.right + gap), left: box.left - gap - gutter };
+    const preferred = flip ? "left" : "right";
+    const side = room[preferred] >= width ? preferred : room.right >= room.left ? "right" : "left";
+    const overflow = Math.max(0, width - room[side]);
+    placement = { side, shift: side === "right" ? -overflow : overflow };
+    card.classList.toggle("left", side === "left"); card.classList.toggle("right", side === "right");
+  };
+  const onPress = (e) => { if (!el.contains(e.target)) markerStore.close(id); };
+  const onKey = (e) => { if (e.key === "Escape") markerStore.close(id); };
+  const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) markerStore.close(id); });
+  const paint = () => {
+    const next = markerStore.active === id;
+    if (next === shown) return;
+    shown = next;
+    el.classList.toggle("shown", shown); btn.setAttribute("aria-expanded", String(shown));
+    if (shown) measure();
+    disc.start({ size: shown ? SIZE_HOVER : SIZE, rotate: shown ? 45 : 0 });
+    popover.start({ opacity: shown ? 1 : 0, scale: shown ? 1 : 0.4 });
+    pulse.flush();
+    if (shown) { document.addEventListener("pointerdown", onPress); document.addEventListener("keydown", onKey); io.observe(el); }
+    else { document.removeEventListener("pointerdown", onPress); document.removeEventListener("keydown", onKey); io.disconnect(); }
+  };
+  markerStore.subs.add(paint);
+  el.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") markerStore.close(id); });
+  btn.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") markerStore.open(id); });
+  btn.addEventListener("pointerdown", (e) => { lastPointer = e.pointerType; });
+  btn.addEventListener("focus", () => { if (btn.matches(":focus-visible")) markerStore.open(id); });
+  btn.addEventListener("blur", () => markerStore.close(id));
+  btn.addEventListener("click", () => { if (lastPointer === "mouse") markerStore.open(id); else if (shown) markerStore.close(id); else markerStore.open(id); });
+}
+{
+  const FEATURE_FRAMES = { desk: { w: 1312, h: 520 }, lg: { w: 896, h: 400 }, md: { w: 640, h: 400 }, sm: { w: 350, h: 200 } };
+  const JOB_FRAMES = { desk: { w: 432, h: 250 }, lg: { w: 288, h: 250 }, md: { w: 312, h: 200 }, sm: { w: 350, h: 200 } };
+  const featureHost = document.getElementById("rw-feature-markers");
+  const feature = [
+    { x: 915, y: 195, label: "Bay window roof", description: "Metal roof and flashing over the front bay", lg: { x: 595, y: 131 }, md: { x: 485, y: 112 }, sm: { x: 255, y: 66 } },
+    { x: 595, y: 339, label: "Gutters and downspout", description: "The downpipe beside the porch, where water leaves the roof", lg: { x: 355, y: 240 }, md: { x: 275, y: 207 }, sm: { x: 143, y: 112 } },
+  ];
+  for (const h of feature) marker(featureHost, h, FEATURE_FRAMES, h.x > FEATURE_FRAMES.desk.w / 2);
+  marker(document.getElementById("jc-beaverton"), { x: 79, y: 28, label: "Ridge cap", description: "Capping tiles that seal the ridge and hips", lg: { x: 35, y: 37 }, md: { x: 55, y: 19 }, sm: { x: 75, y: 20 } }, JOB_FRAMES, true);
+  marker(document.getElementById("jc-hood-river"), { x: 346, y: 102, label: "Chimney flashing", description: "Where the chimney meets the roof", lg: { x: 254, y: 77 }, md: { x: 245, y: 71 }, sm: { x: 275, y: 74 } }, JOB_FRAMES, true);
+
+  // the feature photograph settles back from a zoom on first view
+  const zoom = document.getElementById("rw-zoom");
+  const zc = anim({ scale: 1.15 }, SPRING_CAMERA, (v) => (zoom.style.transform = `scale(${v.scale})`));
+  onEnter(zoom, () => zc.start({ scale: 1 }));
+
+  // the quote card grows in, its text and byline a beat behind
+  const QUOTE_TEXT_DELAY = 60, QUOTE_BYLINE_DELAY = 140;
+  const q = document.getElementById("quote"), qt = document.getElementById("quote-text"), qb = document.getElementById("quote-by");
+  const qa = anim({ scale: 0.92, opacity: 0 }, SPRING_REVEAL, (v) => { q.style.transform = `scale(${v.scale})`; q.style.opacity = v.opacity; });
+  const qta = anim({ o: 0 }, SPRING_REVEAL, (v) => (qt.style.opacity = v.o));
+  const qba = anim({ o: 0 }, SPRING_REVEAL, (v) => (qb.style.opacity = v.o));
+  onEnter(q, () => qa.start({ scale: 1, opacity: 1 }));
+  onEnter(qt, () => qta.start({ o: 1 }, { delay: QUOTE_TEXT_DELAY }), "0px");
+  onEnter(qb, () => qba.start({ o: 1 }, { delay: QUOTE_BYLINE_DELAY }), "0px");
+}
+
+/* ==========================================================================
+   17. Book an inspection — the photo starts full-screen and clips in to its box
+       with scroll (1440 up), the roof-age plaque, the assurance glyphs tracing on
+   ========================================================================== */
+{
+  const SHRINK_UNTIL = 0.8, CONTENT_FROM = 0.55;
+  const share = (p, from, to) => clamp01((p - from) / (to - from));
+  const runway = document.getElementById("cta-runway"), stage = document.getElementById("cta-stage"), box = document.getElementById("cta-box");
+  let bleed = null, lastP = 0;
+  const write = () => {
+    const e = bleed ?? { top: 0, right: 0, bottom: 0, left: 0 };
+    box.style.setProperty("--bleed-top", `${e.top}px`); box.style.setProperty("--bleed-right", `${e.right}px`); box.style.setProperty("--bleed-bottom", `${e.bottom}px`); box.style.setProperty("--bleed-left", `${e.left}px`);
+    box.style.setProperty("--shrink", bleed ? share(lastP, 0, SHRINK_UNTIL) : 1);
+    box.style.setProperty("--cta-in", bleed ? share(lastP, CONTENT_FROM, 1) : 1);
+  };
+  const measure = () => {
+    if (!mqDesk.matches) { bleed = null; write(); return; }
+    const s = stage.getBoundingClientRect(), b = box.getBoundingClientRect();
+    bleed = { top: b.top - s.top, right: html.clientWidth - b.right, bottom: s.bottom - b.bottom, left: b.left };
+    write();
+  };
+  const trig = scrubSpring(runway, "top bottom", "bottom bottom", SPRING, (p) => { lastP = p; write(); });
+  measure();
+  new ResizeObserver(measure).observe(box); new ResizeObserver(measure).observe(stage);
+  mqDesk.addEventListener("change", () => { measure(); trig.enable(mqDesk.matches); });
+  window.addEventListener("resize", measure);
+  trig.enable(mqDesk.matches);
+
+  // the request form does nothing on submit — there is no handler in the design
+  document.getElementById("request-form").addEventListener("submit", (e) => e.preventDefault());
+
+  // the roof-age plaque slides to whichever chip is chosen
+  const age = document.getElementById("age"), plaque = document.getElementById("age-plaque");
+  const chips = [...age.querySelectorAll(".age-chip")], radios = [...age.querySelectorAll("input")];
+  let selected = Math.max(0, radios.findIndex((r) => r.checked)), placedFor = null;
+  const pa = anim({ x: 0, y: 0, width: 0, height: 0 }, SPRING, (v) => { plaque.style.width = `${v.width}px`; plaque.style.height = `${v.height}px`; plaque.style.transform = `translate(${v.x}px, ${v.y}px)`; });
+  const placeChip = (immediate) => {
+    const chip = chips[selected]; if (!chip) return;
+    const w = window.innerWidth;
+    pa.start({ x: chip.offsetLeft, y: chip.offsetTop, width: chip.offsetWidth, height: chip.offsetHeight }, { immediate: immediate || !placedFor || placedFor.width !== w });
+    placedFor = { selected, width: w };
+    age.classList.remove("unready"); plaque.classList.remove("hidden");
+  };
+  radios.forEach((r, i) => r.addEventListener("change", () => { selected = i; placeChip(); }));
+  placeChip(true);
+  document.fonts?.ready.then(() => placeChip(true));
+  window.addEventListener("resize", () => placeChip(true));
+
+  // the three assurance glyphs are traced on, 200ms apart
+  document.querySelectorAll("[data-aicon]").forEach((icon, i) => {
+    const strokes = [...icon.querySelectorAll("path, circle")];
+    const c = anim({ offset: 1 }, SPRING_DRAW, (v) => strokes.forEach((s) => s.setAttribute("stroke-dashoffset", v.offset)));
+    onEnter(icon, () => c.start({ offset: 0 }, { delay: i * 200 }));
+  });
+}
+
+/* ==========================================================================
+   18. Footer — rules drawing, cells fading, the wordmark opening its tracking
+   ========================================================================== */
+{
+  const RULE_BOTTOM_DELAY = 150, CELL_START = 300, CELL_STAGGER = 90;
+  document.querySelectorAll("[data-ft-rule]").forEach((rule) => {
+    const c = anim({ s: 0 }, SPRING_REVEAL, (v) => (rule.style.transform = `scaleX(${v.s})`));
+    onEnter(rule, () => c.start({ s: 1 }, { delay: rule.dataset.ftRule === "1" ? RULE_BOTTOM_DELAY : 0 }));
+  });
+  document.querySelectorAll("[data-ft-cell]").forEach((cell, i) => {
+    const c = anim({ o: 0 }, SPRING_REVEAL, (v) => (cell.style.opacity = v.o));
+    onEnter(cell, () => c.start({ o: 1 }, { delay: CELL_START + i * CELL_STAGGER }));
+  });
+  const mark = document.getElementById("ft-mark");
+  const wm = anim({ p: 0, o: 0 }, SPRING_REVEAL, (v) => { mark.style.setProperty("--wordmark-progress", v.p); mark.style.opacity = v.o; });
+  onEnter(mark, () => wm.start({ p: 1, o: 1 }), "0px 0px -2% 0px");
+}
+
+/* ==========================================================================
+   19. A failed asset load must be visible — never a blank frame with a console line
+   ========================================================================== */
+{
+  let shown = false;
+  const fail = (url, err) => {
+    if (window.console) console.error("[ridgeline]", url, err || "");
+    if (shown) return; shown = true;
+    const b = document.createElement("div"); b.className = "asset-fail"; b.setAttribute("role", "alert");
+    b.textContent = "Template assets failed to load — " + url + ". If this template is not published yet: assets missing";
+    document.body.appendChild(b);
+  };
+  for (const img of document.querySelectorAll("img")) {
+    img.addEventListener("error", () => fail(img.currentSrc || img.src));
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute("loading") !== "lazy" && (img.currentSrc || img.src).startsWith("http")) fail(img.currentSrc || img.src);
+  }
+}
+</script>
+</body>
+</html>
+
+
