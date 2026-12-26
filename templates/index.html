@@ -652,6 +652,32 @@ html body .c2 h2 .ttl { display: block; }
 .hero-agent .agent-form input:focus { border-color: #9fd8ff; }
 .hero-agent .agent-form button { font: inherit; font-size: 15px; color: #eaf6ff; cursor: pointer; border-radius: 12px; padding: 0 18px; background: rgba(0, 60, 255, .4); border: 1px solid rgba(150, 210, 255, .6); }
 @media (max-width: 1023px) { .hero-agent .agent-log { max-height: 250px; } }
+.agent-pop.hero-pop { display: flex; flex-direction: column; position: fixed; z-index: 60; left: 32px; top: 104px; bottom: 120px; width: 640px; padding: 22px; border-radius: 26px;
+  background: rgba(3, 8, 34, .88); border: 1px solid rgba(140, 190, 255, .5); color: #eaf6ff; font-family: inherit;
+  box-shadow: 0 0 0 1px rgba(120, 200, 255, .2), 0 0 30px rgba(60, 130, 255, .45), 0 0 80px rgba(60, 100, 255, .25);
+  opacity: 0; visibility: hidden; transform: translateY(28px) scale(.96); transform-origin: 70% 100%;
+  transition: opacity .4s ease, transform .6s cubic-bezier(.16, 1, .3, 1), visibility 0s linear .6s; pointer-events: auto; }
+.agent-pop.hero-pop.show { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease .18s, transform .7s cubic-bezier(.16, 1, .3, 1) .18s, visibility 0s; }
+.agent-pop.hero-pop * { pointer-events: auto; }
+.hero-pop .agent-head { display: flex; align-items: center; gap: 10px; font-size: 18px; }
+.hero-pop .agent-head b { font-weight: 600; }
+.hero-pop .agent-dot { width: 10px; height: 10px; border-radius: 50%; background: #3cf0ff; box-shadow: 0 0 10px #3cf0ff; }
+.hero-pop .agent-close { margin-left: auto; font: inherit; font-size: 26px; line-height: 1; color: #eaf6ff; background: none; border: 0; cursor: pointer; padding: 0 4px; }
+.hero-pop .agent-log { flex: 1; min-height: 0; margin-top: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; overscroll-behavior: contain; padding-right: 4px; }
+.hero-pop .agent-msg { max-width: 86%; padding: 12px 16px; border-radius: 18px; font-size: 17px; line-height: 1.5; white-space: pre-line; }
+.hero-pop .agent-msg.bot { align-self: flex-start; background: rgba(255, 255, 255, .07); border: 1px solid rgba(140, 190, 255, .25); }
+.hero-pop .agent-msg.me { align-self: flex-end; background: rgba(0, 80, 255, .45); border: 1px solid rgba(140, 190, 255, .45); }
+.hero-pop .agent-msg a { color: #9fd8ff; text-decoration: underline; }
+.hero-pop .agent-form { display: flex; gap: 10px; margin-top: 14px; }
+.hero-pop .agent-form input { flex: 1; min-width: 0; font: inherit; font-size: 17px; color: rgba(225, 238, 255, .85); background: rgba(0, 0, 0, .35); border: 1px solid rgba(140, 190, 255, .4); border-radius: 14px; padding: 13px 16px; outline: none; }
+.hero-pop .agent-form input::placeholder { color: rgba(205, 222, 245, .5); }
+.hero-pop .agent-form input:focus { border-color: #9fd8ff; }
+.hero-pop .agent-form button { font: inherit; font-size: 16px; color: #eaf6ff; cursor: pointer; border-radius: 14px; padding: 0 22px; background: rgba(0, 60, 255, .4); border: 1px solid rgba(150, 210, 255, .6); }
+@media (max-width: 1023px) and (max-aspect-ratio: 999/1000), (max-width: 599px) {
+  .agent-pop.hero-pop { left: 12px; right: 12px; width: auto !important; top: 84px; bottom: 104px; padding: 16px; border-radius: 22px; }
+  .hero-pop .agent-msg { font-size: 15px; } .hero-pop .agent-form input { font-size: 16px; } }
+.title-bubble, .sign-panel, .desk .lead-p, .mob .lead-p { transition: opacity .45s ease, filter .45s ease; }
+html.c2-agent-open .title-bubble, html.c2-agent-open .sign-panel, html.c2-agent-open .desk .lead-p, html.c2-agent-open .mob .lead-p { opacity: 0 !important; filter: blur(6px); pointer-events: none !important; transition: opacity .45s ease, filter .45s ease !important; }
 html body .hero-agent input { color: rgba(225, 238, 255, .82) !important; -webkit-text-fill-color: rgba(225, 238, 255, .82) !important; text-shadow: none !important; } html body .hero-agent input::placeholder { color: rgba(205, 222, 245, .5) !important; -webkit-text-fill-color: rgba(205, 222, 245, .5) !important; text-shadow: none !important; } html body .hero-agent .agent-form button { text-shadow: 0 0 4px rgba(160, 220, 255, .45) !important; }
 html body .hero-agent, html body .hero-agent *:not(canvas) { pointer-events: auto !important; }
 </style>
@@ -2340,10 +2366,25 @@ window.c2ElectricBorder = c2ElectricBorder;
   function ask(q) { q = q.trim(); if (!q) return; root.classList.add('open'); add(q, 'me'); reply(q); }
   form.addEventListener('submit', function (e) { e.preventDefault(); var q = input.value; input.value = ''; ask(q); });
   if (chips) chips.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) ask(b.textContent); });
-  var t = root.querySelector('.hero-ask');
-  var setOpen = function (v) { root.classList.toggle('open', v); if (t) t.setAttribute('aria-expanded', v ? 'true' : 'false'); if (v && t) setTimeout(function () { input.focus(); }, 30); };
+  var t = root.querySelector('.hero-ask'), pop = root.querySelector('.agent-pop');
+  if (t && pop) { pop.classList.add('hero-pop'); document.body.appendChild(pop); }
+  var sizePop = function () {
+    if (!t || !pop) return;
+    var W = document.documentElement.clientWidth, H = document.documentElement.clientHeight;
+    if (W >= 1024 || (W >= 600 && W >= H)) { var vx = W * (1 + (window.__c2g || 0)) / 2; pop.style.width = Math.round(Math.max(420, Math.min(780, vx - 90))) + 'px'; }
+    else { pop.style.width = ''; var r = t.getBoundingClientRect(); if (r.height) pop.style.bottom = Math.round(H - r.top + 14) + 'px'; }
+  };
+  var setOpen = function (v) {
+    root.classList.toggle('open', v);
+    if (t) { t.setAttribute('aria-expanded', v ? 'true' : 'false'); t.textContent = v ? 'Close the assistant' : 'Ask the C2 Assistant'; }
+    if (t && pop) { sizePop(); pop.classList.toggle('show', v); document.documentElement.classList.toggle('c2-agent-open', v); }
+    if (v && t) setTimeout(function () { input.focus({ preventScroll: true }); }, 350);
+  };
+  if (t) { window.addEventListener('resize', sizePop);
+    var onScroll = function () { var y = document.body.scrollTop || window.scrollY; if (y > (document.documentElement.clientHeight * 0.35) && root.classList.contains('open')) setOpen(false); };
+    window.addEventListener('scroll', onScroll, { passive: true }); document.body.addEventListener('scroll', onScroll, { passive: true }); }
   if (t) t.addEventListener('click', function () { setOpen(!root.classList.contains('open')); });
-  var x = root.querySelector('.agent-close'); if (x) x.addEventListener('click', function () { setOpen(false); });
+  var x = (pop || root).querySelector('.agent-close'); if (x) x.addEventListener('click', function () { setOpen(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('open') && t) setOpen(false); });
   add('Hi, I\'m the C2 Assistant. Ask me about websites, Google profiles, ads or pricing, or say "help me choose" and I\'ll suggest a plan for your business.', 'bot');
   }
