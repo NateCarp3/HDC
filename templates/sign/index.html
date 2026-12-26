@@ -1245,6 +1245,52 @@ try { const ff = new FontFace('C2Sign', 'url(../fonts/onest.woff2)', { weight: '
 { const ph0 = window.__c2ph(); window.addEventListener('resize', () => { if ((window.__c2ph()) !== ph0) location.reload() }) }
 const sceneObj = new ShopSign(scene)
 window.__scene = sceneObj
+
+/* ---------- electric outline on the letters (instead of the soft glow) ---------- */
+{
+  CONFIG.glow = 0.22
+  const zc = document.createElement('canvas'); zc.id = 'c2zap'
+  zc.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5'
+  document.body.appendChild(zc)
+  const zx = zc.getContext('2d')
+  let loops = null, srcGlyphs = null, dpr = 1
+  const resample = (L, step) => { const out = []; for (let i = 0; i < L.length; i++) { const a = L[i], b = L[(i + 1) % L.length], d = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(d / step)); for (let k = 0; k < n; k++) out.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]) } return out }
+  const v = new THREE.Vector3()
+  const seeds = Array.from({ length: 64 }, (_, i) => [Math.random() * 6.283, Math.random() * 6.283, Math.random() * 6.283])
+  const noise = (u, t, k) => { const s = seeds[k % 64]; return Math.sin(u * 0.9 + t * 3.1 + s[0]) * 0.5 + Math.sin(u * 2.3 - t * 5.7 + s[1]) * 0.3 + Math.sin(u * 5.1 + t * 9.3 + s[2]) * 0.2 }
+  const size = () => { dpr = Math.min(window.devicePixelRatio || 1, window.__c2ph() ? 1.25 : 1.5); zc.width = Math.round(innerWidth * dpr); zc.height = Math.round(innerHeight * dpr) }
+  addEventListener('resize', size); size()
+  const draw = (now) => {
+    requestAnimationFrame(draw)
+    if (window.__c2pause) return
+    const S = sceneObj; if (!S.glyphs || !S.sign) return
+    if (S.glyphs !== srcGlyphs) { srcGlyphs = S.glyphs; loops = []; S.glyphs.forEach(g => g.L.forEach(L => loops.push(resample(L, 0.006)))) }
+    const W = zc.width, H = zc.height, t = now / 1000, z = CONFIG.standoff + CONFIG.letterDepth, ph = window.__c2ph()
+    zx.setTransform(1, 0, 0, 1, 0, 0); zx.clearRect(0, 0, W, H)
+    S.sign.updateMatrixWorld(); const M = S.sign.matrixWorld
+    const scr = loops.map(L => L.map(p => { v.set(p[0], p[1], z).applyMatrix4(M).project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H] }))
+    const amp = (ph ? 1.9 : 3.0) * dpr
+    zx.globalCompositeOperation = 'lighter'; zx.lineJoin = 'round'; zx.lineCap = 'round'
+    const strand = (P, k, a, jit) => {
+      const n = P.length; zx.beginPath()
+      for (let i = 0; i <= n; i++) { const p = P[i % n], q = P[(i + 1) % n], o = P[(i - 1 + n) % n]
+        let nx = -(q[1] - o[1]), ny = q[0] - o[0]; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l
+        const d = noise(i * 0.35, t, k) * a + (Math.random() - 0.5) * jit
+        const x = p[0] + nx * d, y = p[1] + ny * d; if (i) zx.lineTo(x, y); else zx.moveTo(x, y) }
+      zx.stroke() }
+    scr.forEach((P, li) => {
+      zx.strokeStyle = 'rgba(61, 123, 255, 0.35)'; zx.lineWidth = 5 * dpr; strand(P, li * 3, amp * 1.2, amp * 0.6)
+      zx.strokeStyle = 'rgba(60, 220, 255, 0.55)'; zx.lineWidth = 1.8 * dpr; strand(P, li * 3 + 1, amp, amp * 0.8)
+      zx.strokeStyle = 'rgba(225, 250, 255, 0.9)'; zx.lineWidth = 0.9 * dpr; strand(P, li * 3 + 2, amp * 0.7, amp * 0.5)
+    })
+    // occasional sparks that leap off an edge
+    if (Math.random() < (ph ? 0.12 : 0.22)) { const P = scr[(Math.random() * scr.length) | 0]; if (P && P.length > 4) { const i = (Math.random() * P.length) | 0, p = P[i], q = P[(i + 2) % P.length]
+      let nx = -(q[1] - p[1]), ny = q[0] - p[0]; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l
+      zx.strokeStyle = 'rgba(200, 245, 255, 0.85)'; zx.lineWidth = 1 * dpr; zx.beginPath(); zx.moveTo(p[0], p[1]); let x = p[0], y = p[1]
+      for (let s = 0; s < 4; s++) { x += nx * (3 + Math.random() * 5) * dpr + (Math.random() - 0.5) * 6 * dpr; y += ny * (3 + Math.random() * 5) * dpr + (Math.random() - 0.5) * 6 * dpr; zx.lineTo(x, y) } zx.stroke() } }
+  }
+  requestAnimationFrame(draw)
+}
 // Perf skips (exact): the final-pass source above stays in its ORIGINAL text on purpose - specs hook it with string
 // .replace (the scene's DoF / fog / haze / tonemap, see 'HOOK CONTRACT' in mk.py). The skips are therefore applied here,
 // AFTER the scene has patched the shader: each remaining layer fetch gets a uniform ternary (uSkip* = 1 -> that layer is known
