@@ -2253,8 +2253,11 @@ window.c2ElectricBorder = c2ElectricBorder;
   var _eb = window.c2ElectricBorder;
   var c2ElectricBorder = function (el, o) {
     if (!el) return;
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && e.boundingClientRect.width > 0) { io.disconnect(); _eb(el, o); } }); }, { rootMargin: '200px 0px' });
-    io.observe(el);
+    el.classList.add('electric-border');
+    var done = false, H = function () { return document.documentElement.clientHeight; };
+    var check = function () { if (done) return; var r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0 && r.bottom > -300 && r.top < H() + 300) { done = true; clearInterval(iv); _eb(el, o); } };
+    var iv = setInterval(check, 400); setTimeout(check, 60);
   };
   var plan = document.getElementById('plan-electric');
   if (plan) c2ElectricBorder(plan, { color: '#7df9ff', glowColor: '#3d7bff', borderRadius: 24, intensity: 0.85, strands: 3 });
