@@ -489,6 +489,9 @@ html body .c2 #about h2 .nm { white-space: nowrap; }
 html body .title-bubble .electric-border__canvas {
   -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--vx, -999px) + 64px - 70px), transparent calc(var(--vx, -999px) + 64px - 22px), transparent calc(var(--vx, -999px) + 64px + 22px), #000 calc(var(--vx, -999px) + 64px + 70px));
   mask-image: linear-gradient(90deg, #000 calc(var(--vx, -999px) + 64px - 70px), transparent calc(var(--vx, -999px) + 64px - 22px), transparent calc(var(--vx, -999px) + 64px + 22px), #000 calc(var(--vx, -999px) + 64px + 70px)); }
+/* let taps reach the first page (assistant) through the empty spacer */
+.hero-space { pointer-events: none !important; }
+html body .hero-agent, html body .hero-agent *:not(canvas) { pointer-events: auto !important; }
 
 .home-btn { gap: 9px; padding: 7px 16px 7px 8px; border-radius: 999px; position: relative; color: #eaf6ff; text-decoration: none;
   background: rgba(6, 14, 48, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
@@ -623,6 +626,32 @@ html body .c2 h2 .ttl { display: block; }
   /* swipes must land on the scrolling page, not on the pinned first-page layers: only real buttons and links catch touches */
   html body #hero, html body #hero *, html body .overlay, html body .tb-lock, html body .tb-lock *, html body .sign-panel, html body .c2-backfill { pointer-events: none !important; }
   html body .tb-lock a, html body .tb-lock button, html body .overlay a, html body .overlay button { pointer-events: auto !important; } }
+
+.hero-agent { position: relative; z-index: 4; pointer-events: auto; font-family: inherit; }
+.hero-agent * { pointer-events: auto; }
+.hero-agent .electric-border__canvas { pointer-events: none !important; }
+.desk .hero-agent { position: absolute; right: 32px; bottom: 30px; width: 780px; }
+.mob .hero-agent { width: 100%; align-self: stretch; }
+.hero-agent .agent-form { position: relative; display: flex; gap: 8px; align-items: center; padding: 6px; border-radius: 999px; background: rgba(6, 14, 48, .45); border: 1px solid rgba(140, 190, 255, .5);
+  box-shadow: 0 0 0 1px rgba(120, 200, 255, .25), 0 0 18px rgba(80, 170, 255, .45), 0 0 40px rgba(70, 120, 255, .25); }
+.hero-agent input { flex: 1; min-width: 0; font: inherit; font-size: 17px; color: #eaf6ff; background: transparent; border: 0; outline: none; padding: 11px 16px; text-shadow: 0 0 8px rgba(120, 200, 255, .5); }
+.hero-agent input::placeholder { color: rgba(220, 238, 255, .72); }
+.hero-agent .agent-form button { font: inherit; font-size: 16px; color: #eaf6ff; cursor: pointer; border-radius: 999px; padding: 11px 24px; background: rgba(0, 60, 255, .35); border: 1px solid rgba(150, 210, 255, .7);
+  box-shadow: 0 0 12px rgba(90, 200, 255, .6), inset 0 0 10px rgba(120, 210, 255, .3); text-shadow: 0 0 8px rgba(160, 220, 255, .9); }
+.hero-agent .agent-form button:hover { background: rgba(0, 80, 255, .55); }
+.hero-agent .agent-pop { display: none; position: absolute; left: 0; right: 0; bottom: calc(100% + 12px); padding: 14px; border-radius: 22px; background: rgba(3, 8, 34, .97); border: 1px solid rgba(140, 190, 255, .45);
+  box-shadow: 0 0 24px rgba(60, 130, 255, .35); color: #eaf6ff; }
+.hero-agent.open .agent-pop { display: block; }
+.hero-agent .agent-head { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.hero-agent .agent-dot { width: 9px; height: 9px; border-radius: 50%; background: #3cf0ff; box-shadow: 0 0 10px #3cf0ff; }
+.hero-agent .agent-close { margin-left: auto; font: inherit; font-size: 22px; line-height: 1; color: #eaf6ff; background: none; border: 0; cursor: pointer; padding: 0 4px; }
+.hero-agent .agent-log { margin-top: 10px; max-height: 160px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; overscroll-behavior: contain; }
+.hero-agent .agent-msg { max-width: 88%; padding: 10px 14px; border-radius: 16px; font-size: 15px; line-height: 1.45; white-space: pre-line; }
+.hero-agent .agent-msg.bot { align-self: flex-start; background: rgba(255, 255, 255, .07); border: 1px solid rgba(140, 190, 255, .25); }
+.hero-agent .agent-msg.me { align-self: flex-end; background: rgba(0, 80, 255, .45); border: 1px solid rgba(140, 190, 255, .45); }
+.hero-agent .agent-msg a { color: #9fd8ff; text-decoration: underline; }
+@media (max-width: 1023px) { .hero-agent input { font-size: 16px; padding: 10px 12px; } .hero-agent .agent-form button { padding: 10px 18px; } .hero-agent .agent-log { max-height: 250px; } }
+html body .hero-agent, html body .hero-agent *:not(canvas) { pointer-events: auto !important; }
 </style>
 </head>
 <body>
@@ -662,7 +691,7 @@ html body .c2 h2 .ttl { display: block; }
         <p class="clip-text lead lead-p" id="d-lead">We are transforming what it means for a business to have a website. Our dynamic designs, attention to detail, and high-quality service will help evolve your business. Websites, Google Business Profiles and social media advertisements, all in one electric studio.</p>
         <div class="divider" id="d-div"></div>
         <p class="sub" id="d-sub">Websites, Google Business Profiles and Google Ads. One studio in Hudson County, NJ, from the first call to launch day.</p>
-        <button class="cta-audit" id="d-cta">Get a free mockup</button>
+        <div class="hero-agent" data-agent><div class="agent-pop"><div class="agent-head"><span class="agent-dot"></span><b>C2 Assistant</b><button type="button" class="agent-close" aria-label="Close chat">&times;</button></div><div class="agent-log" aria-live="polite"></div></div><form class="agent-form" id="d-ask" autocomplete="off"><input type="text" maxlength="500" placeholder="Ask C2 about websites, Google, ads or pricing…" aria-label="Ask the C2 Assistant"><button type="submit">Ask</button></form></div>
       </div>
     </div>
 
@@ -680,7 +709,7 @@ html body .c2 h2 .ttl { display: block; }
         <p class="clip-text lead lead-p" id="m-lead">We are transforming what it means for a business to have a website. Our dynamic designs, attention to detail, and high-quality service will help evolve your business. Websites, Google Business Profiles and social media advertisements, all in one electric studio.</p>
         <div class="divider" id="m-div"></div>
         <p class="sub" id="m-sub">Websites, Google Business Profiles and Google Ads. One studio in Hudson County, NJ, from the first call to launch day.</p>
-        <button class="cta-audit" id="m-cta">Get a free mockup</button>
+        <div class="hero-agent" data-agent><div class="agent-pop"><div class="agent-head"><span class="agent-dot"></span><b>C2 Assistant</b><button type="button" class="agent-close" aria-label="Close chat">&times;</button></div><div class="agent-log" aria-live="polite"></div></div><form class="agent-form" id="m-ask" autocomplete="off"><input type="text" maxlength="500" placeholder="Ask C2 about websites, Google, ads or pricing…" aria-label="Ask the C2 Assistant"><button type="submit">Ask</button></form></div>
       </div>
     </div>
   </div>
@@ -802,7 +831,7 @@ html body .c2 h2 .ttl { display: block; }
         <details><summary>Do you run social media ads?</summary><p>Yes. On Electric, we manage Facebook and Instagram ads for you, alongside Google Ads.</p></details>
         </div>
         <div class="qa-side up d2">
-          <div class="agent" id="c2-agent">
+          <div class="agent" id="c2-agent" data-agent>
             <div class="agent-head"><span class="agent-dot"></span><b>C2 Assistant</b><span>Answers questions and helps you pick a plan</span></div>
             <div class="agent-log" id="c2-log" aria-live="polite"></div>
             <div class="agent-chips" id="c2-chips">
@@ -2221,15 +2250,17 @@ window.c2ElectricBorder = c2ElectricBorder;
   var heroGone = function () { var y = document.body.scrollTop || window.scrollY; return y > (document.documentElement.clientHeight || innerHeight) * 0.9; };
   var tb = document.querySelector('.title-bubble');
   if (tb) c2ElectricBorder(tb, { color: '#7df9ff', glowColor: '#3d7bff', borderRadius: 999, intensity: 0.8, strands: 3, chaos: 0.4, spread: 0.45, arcs: 0, cursorRadius: 110, paused: heroGone });
-  ['d-cta', 'm-cta'].forEach(function (id) { var b = document.getElementById(id); if (!b) return;
+  ['d-ask', 'm-ask'].forEach(function (id) { var b = document.getElementById(id); if (!b) return;
     c2ElectricBorder(b, { color: '#7df9ff', glowColor: '#3d7bff', borderRadius: 999, thickness: 1.2, strands: 2, chaos: 0.35, spread: 0.35, cursorRadius: 60, arcs: 0, intensity: 0.8, paused: heroGone }); });
 })();
 </script>
 <script>window.C2_AGENT_URL = "";</script>
 <script>
 (function () {
-  var log = document.getElementById('c2-log'); if (!log) return;
-  var form = document.getElementById('c2-form'), input = document.getElementById('c2-input'), chips = document.getElementById('c2-chips');
+  document.querySelectorAll('[data-agent]').forEach(function (root) { initAgent(root); });
+  function initAgent(root) {
+  var log = root.querySelector('.agent-log'); if (!log) return;
+  var form = root.querySelector('.agent-form'), input = form.querySelector('input'), chips = root.querySelector('.agent-chips');
   var PHONE = '(609) 864-0156', TEL = 'tel:+16098640156', SMS = 'sms:+16098640156', MAILTO = 'mailto:hudsondigitalagency@gmail.com?subject=Free%20mockup%20request';
   var REMOTE = window.C2_AGENT_URL || '';
   var history = [];
@@ -2304,10 +2335,12 @@ window.c2ElectricBorder = c2ElectricBorder;
         .catch(function () { clearTimeout(to); done(local(q), true); });
     } else setTimeout(function () { done(local(q), true); }, 350);
   }
-  function ask(q) { q = q.trim(); if (!q) return; add(q, 'me'); reply(q); }
+  function ask(q) { q = q.trim(); if (!q) return; root.classList.add('open'); add(q, 'me'); reply(q); }
   form.addEventListener('submit', function (e) { e.preventDefault(); var q = input.value; input.value = ''; ask(q); });
-  chips.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) ask(b.textContent); });
+  if (chips) chips.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) ask(b.textContent); });
+  var x = root.querySelector('.agent-close'); if (x) x.addEventListener('click', function () { root.classList.remove('open'); });
   add('Hi, I\'m the C2 Assistant. Ask me about websites, Google profiles, ads or pricing, or say "help me choose" and I\'ll suggest a plan for your business.', 'bot');
+  }
   // about: line the photo up with the title bubble
   function alignAbout() {
     var wrap = document.querySelector('.c2 .about'); if (!wrap) return;
