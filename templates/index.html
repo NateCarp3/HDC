@@ -492,6 +492,9 @@ html body .title-bubble .electric-border__canvas {
 /* let taps reach the first page (assistant) through the empty spacer */
 .hero-space { pointer-events: none !important; }
 html body .hero-agent, html body .hero-agent *:not(canvas) { pointer-events: auto !important; }
+/* contact section is centred now that it holds only the contact block */
+html body .c2 #contact .wrap { display: flex; flex-direction: column; align-items: center; text-align: center; }
+html body .c2 #contact h2 { margin-left: auto; margin-right: auto; }
 
 .home-btn { gap: 9px; padding: 7px 16px 7px 8px; border-radius: 999px; position: relative; color: #eaf6ff; text-decoration: none;
   background: rgba(6, 14, 48, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
@@ -713,7 +716,7 @@ html body .hero-agent, html body .hero-agent *:not(canvas) { pointer-events: aut
         <nav aria-label="Secondary" class="secondary">
           <div class="rv" data-delay="180"><a href="#pricing" class="navlink">Pricing</a></div>
           <div class="rv" data-delay="240"><a href="#about" class="navlink">About</a></div>
-          <div class="rv" data-delay="300"><a href="#faq" class="navlink">FAQ</a></div>
+          <div class="rv" data-delay="300"></div>
           <div class="rv" data-delay="360"><a href="#contact" class="cta-touch">Get in touch</a></div>
         </nav>
         <p class="clip-text lead lead-p" id="d-lead">We are transforming what it means for a business to have a website. Our dynamic designs, attention to detail, and high-quality service will help evolve your business. Websites, Google Business Profiles and social media advertisements, all in one electric studio.</p>
@@ -845,36 +848,9 @@ html body .hero-agent, html body .hero-agent *:not(canvas) { pointer-events: aut
   </section>
 
   <section id="contact" class="contact">
-    <span id="faq" class="anchor" aria-hidden="true"></span>
     <div class="wrap">
-      <p class="eyebrow up"><b>05</b> Questions &amp; contact</p>
-      <h2 class="up d1"><span class="ttl">Ask us anything. <span class="dim">Then get a free mockup.</span></span></h2>
-      <div class="qa">
-        <div class="qa-faq faq up d2">
-          <details><summary>What do I need to have ready?</summary><p>Your business name, hours and a few photos. We help with the rest.</p></details>
-        <details><summary>What's the free mockup?</summary><p>We design a preview of your site first, so you can see it before you decide.</p></details>
-        <details><summary>How long does it take?</summary><p>It depends on your business. You get a date on our first call.</p></details>
-        <details><summary>Do I need a Google account?</summary><p>No. We set up or fix your Google Business Profile with you.</p></details>
-        <details><summary>Is the ad budget separate?</summary><p>Yes. It goes straight to Google, Facebook and Instagram, not to us. We suggest at least $500 a month for Google Ads to start.</p></details>
-        <details><summary>Do you run social media ads?</summary><p>Yes. On Electric, we manage Facebook and Instagram ads for you, alongside Google Ads.</p></details>
-        </div>
-        <div class="qa-side up d2">
-          <div class="agent" id="c2-agent" data-agent>
-            <div class="agent-head"><span class="agent-dot"></span><b>C2 Assistant</b><span>Answers questions and helps you pick a plan</span></div>
-            <div class="agent-log" id="c2-log" aria-live="polite"></div>
-            <div class="agent-chips" id="c2-chips">
-              <button type="button">Which plan fits my business?</button>
-              <button type="button">What's included in a website?</button>
-              <button type="button">How do Google Ads work?</button>
-              <button type="button">What does it cost?</button>
-            </div>
-            <form class="agent-form" id="c2-form" autocomplete="off">
-              <input id="c2-input" type="text" maxlength="500" placeholder="Ask about websites, Google, ads or pricing…" aria-label="Ask the C2 Assistant">
-              <button class="btn blue" type="submit">Send</button>
-            </form>
-          </div>
-        </div>
-      </div>
+      <p class="eyebrow up"><b>05</b> Contact</p>
+      <h2 class="up d1"><span class="ttl">Get in touch. <span class="dim">Get a free mockup.</span></span></h2>
       <div class="reach page">
             <a class="big" href="tel:+16098640156">(609) 864-0156</a>
             <div class="row">
@@ -1099,7 +1075,7 @@ html body .hero-agent, html body .hero-agent *:not(canvas) { pointer-events: aut
   // ── mobile menu ─────────────────────────────────────────────────────────
   var LINKS = [
     ["Services", "#services"], ["Samples", "#work"],
-    ["Pricing", "#pricing"], ["About", "#about"], ["FAQ", "#faq"]
+    ["Pricing", "#pricing"], ["About", "#about"]
   ];
   var SHEET_LEAD = 0.22;
   var burger = $("#burger"), main = $("#hero");
