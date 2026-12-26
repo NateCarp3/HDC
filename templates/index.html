@@ -631,6 +631,13 @@ html body .c2 h2 .ttl { display: block; }
   html body .tb-lock a, html body .tb-lock button, html body .overlay a, html body .overlay button { pointer-events: auto !important; } }
 html body .elw { position: relative; display: inline; padding: 0; font-weight: 600; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; text-shadow: 0 0 1px #fff, 0 0 4px #e8fdff, 0 0 8px #7df9ff, 0 0 14px #3cf0ff, 0 0 24px #2aa8ff, 0 0 38px #3d7bff, 0 0 60px #4a5bff !important; filter: drop-shadow(0 0 6px rgba(60, 240, 255, .9)) drop-shadow(0 0 16px rgba(61, 123, 255, .8)); animation: elwZap 3.2s infinite steps(1, end); } @keyframes elwZap { 0%, 100% { opacity: 1; } 61% { opacity: .55; } 62% { opacity: 1; } 64% { opacity: .7; } 65% { opacity: 1; } 87% { opacity: .85; } 88% { opacity: 1; } } @media (prefers-reduced-motion: reduce) { html body .elw { animation: none; } } .desk .lead-p.electric-border, .mob .lead-p.electric-border { overflow: visible !important; }
 html body .electric-border.electric-border.electric-border::before { opacity: 0 !important; } html body .electric-border.electric-border.electric-border { box-shadow: none !important; } html body .electric-border.electric-border.eb-gap { background: linear-gradient(90deg, var(--ebf) calc(var(--vxh, -9999px) - var(--vxw, 46px) - 20px), transparent calc(var(--vxh, -9999px) - var(--vxw, 46px) + 30px), transparent calc(var(--vxh, -9999px) + var(--vxw, 46px) - 30px), var(--ebf) calc(var(--vxh, -9999px) + var(--vxw, 46px) + 20px)) !important; } html body .title-bubble.electric-border { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.mlead-flow { display: none; }
+@media (max-width: 1023px) and (max-aspect-ratio: 999/1000), (max-width: 599px) {
+  .mlead-flow { display: block; position: relative; z-index: 2; padding: 28px 16px 8px; }
+  html body .mlead-flow .lead-p { position: relative; margin: 0; padding: 18px 20px; border-radius: 24px; font-size: 21px; line-height: 1.4; color: #fff; text-indent: 0;
+    background: rgba(4, 12, 46, .45) !important; opacity: 1 !important; transform: none !important; filter: none !important; visibility: visible !important;
+    text-shadow: 0 0 8px rgba(120, 200, 255, .55), 0 0 20px rgba(70, 120, 255, .35); }
+}
 
 .hero-agent { position: relative; z-index: 4; pointer-events: auto; font-family: inherit; display: flex; justify-content: center; }
 .hero-agent * { pointer-events: auto; }
@@ -1516,6 +1523,16 @@ render();
 
 </script>
 <script>
+(function () {
+  var lead = document.getElementById('m-lead'); if (!lead) return;
+  var home = lead.parentNode, next = lead.nextSibling, flow = document.createElement('div'); flow.className = 'mlead-flow';
+  var sp = document.querySelector('.hero-space'); if (!sp) return; sp.parentNode.insertBefore(flow, sp.nextSibling);
+  var mq = window.matchMedia('(max-width: 1023px) and (max-aspect-ratio: 999/1000), (max-width: 599px)');
+  var place = function () { if (mq.matches) { if (lead.parentNode !== flow) flow.appendChild(lead); } else if (lead.parentNode !== home) home.insertBefore(lead, next); window.dispatchEvent(new Event('resize')); };
+  if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place); place();
+})();
+</script>
+<script>
 /* Electric Border — ported to plain JS from React Bits (reactbits.dev, MIT + Commons Clause, (c) David Haz) */
 (function () {
 const ARCS = 4;
@@ -2288,7 +2305,7 @@ window.c2ElectricBorder = c2ElectricBorder;
   ['d-ask', 'm-ask'].forEach(function (id) { var b = document.getElementById(id); if (!b) return;
     c2ElectricBorder(b, { color: '#7df9ff', glowColor: '#3d7bff', borderRadius: 999, thickness: 1.2, strands: 2, chaos: 0.35, spread: 0.35, cursorRadius: 60, arcs: 0, intensity: 0.8, paused: heroGone }); });
   ['d-lead', 'm-lead'].forEach(function (id) { var el = document.getElementById(id); if (!el) return;
-    c2ElectricBorder(el, { color: '#7df9ff', glowColor: '#3d7bff', borderRadius: 26, intensity: 0.7, strands: 2, chaos: 0.4, spread: 0.45, arcs: 0, cursorRadius: 90, paused: heroGone });
+    c2ElectricBorder(el, { color: '#7df9ff', glowColor: '#3d7bff', borderRadius: 26, intensity: 0.7, strands: 2, chaos: 0.4, spread: 0.45, arcs: 0, cursorRadius: 90, paused: id === 'm-lead' ? null : heroGone });
   });
 })();
 </script>
