@@ -1064,8 +1064,8 @@ class ShopSign {
             vec3 cy = vec3(0.30, 0.85, 1.70), bl = vec3(0.22, 0.38, 1.60), pk = vec3(1.50, 0.50, 0.85);
             float pls = 0.88 + 0.24 * pow(0.5 + 0.5 * sin(vSsUv.y * 11.0 - uTime * 2.4 + vSsUv.x * 4.0), 4.0);
             s1 *= pls; s2 *= pls;
-            vec3 face = bl * 0.85 + cy * s1 * 1.5 + vec3(1.6, 1.4, 1.8) * s2 * 1.2 + pk * s2 * s1 * 0.6;
-            vec3 rim = mix(bl, pk, 0.5 + 0.5 * sin(vSsUv.x * 40.0)) * 0.9;
+            vec3 face = vec3(0.62, 0.80, 1.70);   // plain, even light inside the letters (no moving strands)
+            vec3 rim = mix(bl, pk, 0.35) * 0.9;
             float isFace = 1.0 - step(0.5, vPart), isCh = step(0.5, vPart) * (1.0 - step(1.5, vPart));
             totalEmissiveRadiance += (face * isFace + vec3(0.7, 0.9, 1.8) * isCh * 1.4 + rim * ssRet) * (1.0 - ssBack); }`)
       if (sh.fragmentShader.indexOf('ssRet = step') < 0 || sh.fragmentShader.indexOf('metalnessFactor = mix') < 0 || sh.fragmentShader.indexOf('roughnessFactor = clamp') < 0 || sh.vertexShader.indexOf('vOnL = uOn[k]') < 0) console.warn('shop-sign: letters not patched') }
