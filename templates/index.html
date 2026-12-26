@@ -630,6 +630,7 @@ html body .c2 h2 .ttl { display: block; }
   html body #hero, html body #hero *, html body .overlay, html body .tb-lock, html body .tb-lock *, html body .sign-panel, html body .c2-backfill { pointer-events: none !important; }
   html body .tb-lock a, html body .tb-lock button, html body .overlay a, html body .overlay button { pointer-events: auto !important; } }
 .elw { position: relative; display: inline-block; padding: 0 .28em; margin: 0 .04em; border-radius: 999px; } .desk .lead-p.electric-border, .mob .lead-p.electric-border { overflow: visible !important; }
+html body .electric-border.electric-border.electric-border::before { opacity: 0 !important; } html body .electric-border.electric-border.electric-border { box-shadow: none !important; } html body .electric-border.electric-border.eb-gap { background: linear-gradient(90deg, var(--ebf) calc(var(--vxh, -9999px) - var(--vxw, 46px) - 20px), transparent calc(var(--vxh, -9999px) - var(--vxw, 46px) + 30px), transparent calc(var(--vxh, -9999px) + var(--vxw, 46px) - 30px), var(--ebf) calc(var(--vxh, -9999px) + var(--vxw, 46px) + 20px)) !important; } html body .title-bubble.electric-border { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 
 .hero-agent { position: relative; z-index: 4; pointer-events: auto; font-family: inherit; display: flex; justify-content: center; }
 .hero-agent * { pointer-events: auto; }
@@ -2249,6 +2250,12 @@ window.c2ElectricBorder = c2ElectricBorder;
 <script>
 (function () {
   if (!window.c2ElectricBorder) return;
+  var _eb = window.c2ElectricBorder;
+  var c2ElectricBorder = function (el, o) {
+    if (!el) return;
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && e.boundingClientRect.width > 0) { io.disconnect(); _eb(el, o); } }); }, { rootMargin: '200px 0px' });
+    io.observe(el);
+  };
   var plan = document.getElementById('plan-electric');
   if (plan) c2ElectricBorder(plan, { color: '#7df9ff', glowColor: '#3d7bff', borderRadius: 24, intensity: 0.85, strands: 3 });
   document.querySelectorAll('.c2 section[id] h2').forEach(function (h) {
@@ -2266,6 +2273,8 @@ window.c2ElectricBorder = c2ElectricBorder;
       var half = (wid * e * 0.85 + bend) * H / 2 + 14;
       c.style.setProperty('--vxc', ((cx - r.left) / k).toFixed(1) + 'px');
       c.style.setProperty('--vxw', (half / k).toFixed(1) + 'px');
+      var hb = c.parentElement; if (!hb.__ebf) { var bg = getComputedStyle(hb).backgroundColor; hb.__ebf = (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') ? bg : 'none'; if (hb.__ebf !== 'none') { hb.style.setProperty('--ebf', hb.__ebf); hb.classList.add('eb-gap'); } }
+      if (hb.__ebf !== 'none') { var hk = host.width / (hb.offsetWidth || host.width); hb.style.setProperty('--vxh', ((cx - host.left) / hk).toFixed(1) + 'px'); hb.style.setProperty('--vxw', (half / k).toFixed(1) + 'px'); }
     });
   };
   var c2vxLast = 0;
