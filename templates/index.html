@@ -181,7 +181,7 @@ html { font-size: 16px; }
 @keyframes signIn { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .sign-panel iframe { animation: none; opacity: 1; } }
 .desk .divider, .desk .sub, .mob .divider, .mob .sub { display: none; }
-.desk .lead-p { top: auto; left: auto; right: 32px; bottom: 116px; width: 768px; text-indent: 0; font-size: 26px; line-height: 1.42; }
+.desk .lead-p { top: auto; left: auto; right: 32px; bottom: 106px; width: 768px; text-indent: 0; font-size: 26px; line-height: 1.42; }
 .lead-p { filter: drop-shadow(0 0 7px rgba(110, 205, 255, .55)) drop-shadow(0 0 20px rgba(70, 120, 255, .35)); }
 .desk .cta-audit { top: auto; left: auto; right: 272px; bottom: 36px; width: 300px; }
 .desk .cta-audit, .mob .cta-audit { position: relative; border-radius: 999px; color: #eaf6ff; padding: 15px 22px; font-size: 17px; letter-spacing: .02em;
@@ -634,7 +634,7 @@ html body .c2 h2 .ttl { display: block; }
 .hero-agent { position: relative; z-index: 4; pointer-events: auto; font-family: inherit; display: flex; justify-content: center; }
 .hero-agent * { pointer-events: auto; }
 .hero-agent .electric-border__canvas { pointer-events: none !important; }
-.desk .hero-agent { position: absolute; right: 32px; bottom: 36px; width: 780px; }
+.desk .hero-agent { position: absolute; right: 32px; bottom: 28px; width: 780px; }
 .mob .hero-agent { width: 100%; align-self: stretch; }
 .hero-ask { position: relative; font: inherit; font-size: 17px; letter-spacing: .02em; color: #eaf6ff; cursor: pointer; border-radius: 999px; padding: 15px 22px; width: 300px; max-width: 100%;
   background: rgba(6, 14, 48, .45); border: 1px solid rgba(150, 210, 255, .6); box-shadow: 0 0 0 1px rgba(120, 200, 255, .25), 0 0 18px rgba(80, 170, 255, .45), 0 0 40px rgba(70, 120, 255, .25); }
@@ -1376,7 +1376,7 @@ window.addEventListener("resize", resize);
 resize();
 window.addEventListener("message", (e) => { if (e.data && typeof e.data.c2gap === "number") uniforms.uShiftX.value = e.data.c2gap * __vpW() / c2H(); if (typeof e.data.c2gap === "number") window.__c2g = e.data.c2gap; if (e.data.c2box) c2bub(e.data.c2box); });
 const c2zoom = () => { const p = Math.min(1, Math.max(0, window.scrollY / (__vpH() || 1))); uniforms.uZoom.value = 0; }; window.addEventListener("scroll", c2zoom, { passive: true }); c2zoom();
-const c2tb = document.querySelector(".title-bubble"); let c2last = null; const c2bub = (b) => { c2last = b || c2last; if (!c2tb || !c2last) return; const W = __vpW(), H = c2H(), px = W >= 1024 ? 44 : 16, py = W >= 1024 ? 26 : 12; const w = Math.min(W - 16, c2last.hw * W + 2 * px), h = c2last.hh * H + 2 * py; c2tb.style.width = w + "px"; c2tb.style.height = h + "px"; c2tb.style.left = (W - w) / 2 + "px"; c2tb.style.setProperty("--vx", (W * (1 + (window.__c2g || 0)) / 2 - (W - w) / 2) + "px"); c2tb.style.top = (c2last.cy * H - h / 2) + "px"; c2pin(c2last.cy * H + h / 2); };
+const c2tb = document.querySelector(".title-bubble"); let c2last = null; const c2bub = (b) => { c2last = b || c2last; if (!c2tb || !c2last) return; const W = __vpW(), H = c2H(), px = W >= 1024 ? 72 : 24, py = W >= 1024 ? 30 : 18; const w = Math.min(W - 16, c2last.hw * W + 2 * px), h = c2last.hh * H + 2 * py; c2tb.style.width = w + "px"; c2tb.style.height = h + "px"; c2tb.style.left = (W - w) / 2 + "px"; c2tb.style.setProperty("--vx", (W * (1 + (window.__c2g || 0)) / 2 - (W - w) / 2) + "px"); c2tb.style.top = (c2last.cy * H - h / 2) + "px"; c2pin(c2last.cy * H + h / 2); };
 const c2pin = (below) => { const mob = document.querySelector(".mob"), tl = document.querySelector(".tb-lock"), mc = document.querySelector(".mob-copy"); if (!mob || !tl || !mc || getComputedStyle(mob).display === "none") return; if (mob.parentNode !== tl) tl.appendChild(mob); mc.style.position = "absolute"; mc.style.left = "0"; mc.style.right = "0"; mc.style.marginTop = "0"; mc.style.paddingBottom = "0"; mc.style.top = Math.round(below + 40) + "px"; }; window.addEventListener("resize", () => c2bub());
 const c2f = document.querySelector(".sign-panel iframe"); const c2ask = () => { try { c2f && c2f.contentWindow.postMessage({ c2ask: 1 }, "*"); } catch (e) {} }; c2ask(); if (c2f) c2f.addEventListener("load", c2ask);
 
