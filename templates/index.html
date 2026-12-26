@@ -627,30 +627,32 @@ html body .c2 h2 .ttl { display: block; }
   html body #hero, html body #hero *, html body .overlay, html body .tb-lock, html body .tb-lock *, html body .sign-panel, html body .c2-backfill { pointer-events: none !important; }
   html body .tb-lock a, html body .tb-lock button, html body .overlay a, html body .overlay button { pointer-events: auto !important; } }
 
-.hero-agent { position: relative; z-index: 4; pointer-events: auto; font-family: inherit; }
+.hero-agent { position: relative; z-index: 4; pointer-events: auto; font-family: inherit; display: flex; justify-content: center; }
 .hero-agent * { pointer-events: auto; }
 .hero-agent .electric-border__canvas { pointer-events: none !important; }
-.desk .hero-agent { position: absolute; right: 32px; bottom: 30px; width: 780px; }
+.desk .hero-agent { position: absolute; right: 32px; bottom: 36px; width: 780px; }
 .mob .hero-agent { width: 100%; align-self: stretch; }
-.hero-agent .agent-form { position: relative; display: flex; gap: 8px; align-items: center; padding: 6px; border-radius: 999px; background: rgba(6, 14, 48, .45); border: 1px solid rgba(140, 190, 255, .5);
-  box-shadow: 0 0 0 1px rgba(120, 200, 255, .25), 0 0 18px rgba(80, 170, 255, .45), 0 0 40px rgba(70, 120, 255, .25); }
-.hero-agent input { flex: 1; min-width: 0; font: inherit; font-size: 17px; color: #eaf6ff; background: transparent; border: 0; outline: none; padding: 11px 16px; text-shadow: 0 0 8px rgba(120, 200, 255, .5); }
-.hero-agent input::placeholder { color: rgba(220, 238, 255, .72); }
-.hero-agent .agent-form button { font: inherit; font-size: 16px; color: #eaf6ff; cursor: pointer; border-radius: 999px; padding: 11px 24px; background: rgba(0, 60, 255, .35); border: 1px solid rgba(150, 210, 255, .7);
-  box-shadow: 0 0 12px rgba(90, 200, 255, .6), inset 0 0 10px rgba(120, 210, 255, .3); text-shadow: 0 0 8px rgba(160, 220, 255, .9); }
-.hero-agent .agent-form button:hover { background: rgba(0, 80, 255, .55); }
-.hero-agent .agent-pop { display: none; position: absolute; left: 0; right: 0; bottom: calc(100% + 12px); padding: 14px; border-radius: 22px; background: rgba(3, 8, 34, .97); border: 1px solid rgba(140, 190, 255, .45);
+.hero-ask { position: relative; font: inherit; font-size: 17px; letter-spacing: .02em; color: #eaf6ff; cursor: pointer; border-radius: 999px; padding: 15px 22px; width: 300px; max-width: 100%;
+  background: rgba(6, 14, 48, .45); border: 1px solid rgba(150, 210, 255, .6); box-shadow: 0 0 0 1px rgba(120, 200, 255, .25), 0 0 18px rgba(80, 170, 255, .45), 0 0 40px rgba(70, 120, 255, .25); }
+.hero-ask:hover { background: rgba(0, 60, 255, .3); }
+.mob .hero-ask { width: 100%; }
+.hero-agent .agent-pop { display: none; position: absolute; left: 0; right: 0; bottom: calc(100% + 14px); padding: 14px; border-radius: 22px; background: rgba(3, 8, 34, .97); border: 1px solid rgba(140, 190, 255, .45);
   box-shadow: 0 0 24px rgba(60, 130, 255, .35); color: #eaf6ff; }
 .hero-agent.open .agent-pop { display: block; }
 .hero-agent .agent-head { display: flex; align-items: center; gap: 10px; font-size: 15px; }
 .hero-agent .agent-dot { width: 9px; height: 9px; border-radius: 50%; background: #3cf0ff; box-shadow: 0 0 10px #3cf0ff; }
 .hero-agent .agent-close { margin-left: auto; font: inherit; font-size: 22px; line-height: 1; color: #eaf6ff; background: none; border: 0; cursor: pointer; padding: 0 4px; }
-.hero-agent .agent-log { margin-top: 10px; max-height: 160px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; overscroll-behavior: contain; }
+.hero-agent .agent-log { margin-top: 10px; max-height: 128px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; overscroll-behavior: contain; }
 .hero-agent .agent-msg { max-width: 88%; padding: 10px 14px; border-radius: 16px; font-size: 15px; line-height: 1.45; white-space: pre-line; }
 .hero-agent .agent-msg.bot { align-self: flex-start; background: rgba(255, 255, 255, .07); border: 1px solid rgba(140, 190, 255, .25); }
 .hero-agent .agent-msg.me { align-self: flex-end; background: rgba(0, 80, 255, .45); border: 1px solid rgba(140, 190, 255, .45); }
 .hero-agent .agent-msg a { color: #9fd8ff; text-decoration: underline; }
-@media (max-width: 1023px) { .hero-agent input { font-size: 16px; padding: 10px 12px; } .hero-agent .agent-form button { padding: 10px 18px; } .hero-agent .agent-log { max-height: 250px; } }
+.hero-agent .agent-form { display: flex; gap: 8px; margin-top: 12px; }
+.hero-agent .agent-form input { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: rgba(225, 238, 255, .85); background: rgba(0, 0, 0, .35); border: 1px solid rgba(140, 190, 255, .4); border-radius: 12px; padding: 11px 14px; outline: none; }
+.hero-agent .agent-form input:focus { border-color: #9fd8ff; }
+.hero-agent .agent-form button { font: inherit; font-size: 15px; color: #eaf6ff; cursor: pointer; border-radius: 12px; padding: 0 18px; background: rgba(0, 60, 255, .4); border: 1px solid rgba(150, 210, 255, .6); }
+@media (max-width: 1023px) { .hero-agent .agent-log { max-height: 250px; } }
+html body .hero-agent input { color: rgba(225, 238, 255, .82) !important; -webkit-text-fill-color: rgba(225, 238, 255, .82) !important; text-shadow: none !important; } html body .hero-agent input::placeholder { color: rgba(205, 222, 245, .5) !important; -webkit-text-fill-color: rgba(205, 222, 245, .5) !important; text-shadow: none !important; } html body .hero-agent .agent-form button { text-shadow: 0 0 4px rgba(160, 220, 255, .45) !important; }
 html body .hero-agent, html body .hero-agent *:not(canvas) { pointer-events: auto !important; }
 </style>
 </head>
@@ -691,7 +693,7 @@ html body .hero-agent, html body .hero-agent *:not(canvas) { pointer-events: aut
         <p class="clip-text lead lead-p" id="d-lead">We are transforming what it means for a business to have a website. Our dynamic designs, attention to detail, and high-quality service will help evolve your business. Websites, Google Business Profiles and social media advertisements, all in one electric studio.</p>
         <div class="divider" id="d-div"></div>
         <p class="sub" id="d-sub">Websites, Google Business Profiles and Google Ads. One studio in Hudson County, NJ, from the first call to launch day.</p>
-        <div class="hero-agent" data-agent><div class="agent-pop"><div class="agent-head"><span class="agent-dot"></span><b>C2 Assistant</b><button type="button" class="agent-close" aria-label="Close chat">&times;</button></div><div class="agent-log" aria-live="polite"></div></div><form class="agent-form" id="d-ask" autocomplete="off"><input type="text" maxlength="500" placeholder="Ask C2 about websites, Google, ads or pricing…" aria-label="Ask the C2 Assistant"><button type="submit">Ask</button></form></div>
+        <div class="hero-agent" data-agent><div class="agent-pop" role="dialog" aria-label="C2 Assistant"><div class="agent-head"><span class="agent-dot"></span><b>C2 Assistant</b><button type="button" class="agent-close" aria-label="Close chat">&times;</button></div><div class="agent-log" aria-live="polite"></div><form class="agent-form" autocomplete="off"><input type="text" maxlength="500" placeholder="Ask about websites, Google, ads or pricing…" aria-label="Ask the C2 Assistant"><button type="submit">Send</button></form></div><button type="button" class="hero-ask" id="d-ask" aria-expanded="false">Ask the C2 Assistant</button></div>
       </div>
     </div>
 
@@ -709,7 +711,7 @@ html body .hero-agent, html body .hero-agent *:not(canvas) { pointer-events: aut
         <p class="clip-text lead lead-p" id="m-lead">We are transforming what it means for a business to have a website. Our dynamic designs, attention to detail, and high-quality service will help evolve your business. Websites, Google Business Profiles and social media advertisements, all in one electric studio.</p>
         <div class="divider" id="m-div"></div>
         <p class="sub" id="m-sub">Websites, Google Business Profiles and Google Ads. One studio in Hudson County, NJ, from the first call to launch day.</p>
-        <div class="hero-agent" data-agent><div class="agent-pop"><div class="agent-head"><span class="agent-dot"></span><b>C2 Assistant</b><button type="button" class="agent-close" aria-label="Close chat">&times;</button></div><div class="agent-log" aria-live="polite"></div></div><form class="agent-form" id="m-ask" autocomplete="off"><input type="text" maxlength="500" placeholder="Ask C2 about websites, Google, ads or pricing…" aria-label="Ask the C2 Assistant"><button type="submit">Ask</button></form></div>
+        <div class="hero-agent" data-agent><div class="agent-pop" role="dialog" aria-label="C2 Assistant"><div class="agent-head"><span class="agent-dot"></span><b>C2 Assistant</b><button type="button" class="agent-close" aria-label="Close chat">&times;</button></div><div class="agent-log" aria-live="polite"></div><form class="agent-form" autocomplete="off"><input type="text" maxlength="500" placeholder="Ask about websites, Google, ads or pricing…" aria-label="Ask the C2 Assistant"><button type="submit">Send</button></form></div><button type="button" class="hero-ask" id="m-ask" aria-expanded="false">Ask the C2 Assistant</button></div>
       </div>
     </div>
   </div>
@@ -2338,7 +2340,11 @@ window.c2ElectricBorder = c2ElectricBorder;
   function ask(q) { q = q.trim(); if (!q) return; root.classList.add('open'); add(q, 'me'); reply(q); }
   form.addEventListener('submit', function (e) { e.preventDefault(); var q = input.value; input.value = ''; ask(q); });
   if (chips) chips.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) ask(b.textContent); });
-  var x = root.querySelector('.agent-close'); if (x) x.addEventListener('click', function () { root.classList.remove('open'); });
+  var t = root.querySelector('.hero-ask');
+  var setOpen = function (v) { root.classList.toggle('open', v); if (t) t.setAttribute('aria-expanded', v ? 'true' : 'false'); if (v && t) setTimeout(function () { input.focus(); }, 30); };
+  if (t) t.addEventListener('click', function () { setOpen(!root.classList.contains('open')); });
+  var x = root.querySelector('.agent-close'); if (x) x.addEventListener('click', function () { setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('open') && t) setOpen(false); });
   add('Hi, I\'m the C2 Assistant. Ask me about websites, Google profiles, ads or pricing, or say "help me choose" and I\'ll suggest a plan for your business.', 'bot');
   }
   // about: line the photo up with the title bubble
