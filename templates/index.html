@@ -652,7 +652,7 @@ html body .c2 h2 .ttl { display: block; }
 .hero-agent .agent-form input:focus { border-color: #9fd8ff; }
 .hero-agent .agent-form button { font: inherit; font-size: 15px; color: #eaf6ff; cursor: pointer; border-radius: 12px; padding: 0 18px; background: rgba(0, 60, 255, .4); border: 1px solid rgba(150, 210, 255, .6); }
 @media (max-width: 1023px) { .hero-agent .agent-log { max-height: 250px; } }
-.agent-pop.hero-pop { display: flex; flex-direction: column; position: fixed; z-index: 60; left: 32px; top: 104px; bottom: 120px; width: 640px; padding: 22px; border-radius: 26px;
+.agent-pop.hero-pop { display: flex; flex-direction: column; position: fixed; z-index: 60; left: auto; right: 32px; top: 104px; bottom: 120px; width: 640px; padding: 22px; border-radius: 26px;
   background: rgba(3, 8, 34, .88); border: 1px solid rgba(140, 190, 255, .5); color: #eaf6ff; font-family: inherit;
   box-shadow: 0 0 0 1px rgba(120, 200, 255, .2), 0 0 30px rgba(60, 130, 255, .45), 0 0 80px rgba(60, 100, 255, .25);
   opacity: 0; visibility: hidden; transform: translateY(28px) scale(.96); transform-origin: 70% 100%;
@@ -674,7 +674,7 @@ html body .c2 h2 .ttl { display: block; }
 .hero-pop .agent-form input:focus { border-color: #9fd8ff; }
 .hero-pop .agent-form button { font: inherit; font-size: 16px; color: #eaf6ff; cursor: pointer; border-radius: 14px; padding: 0 22px; background: rgba(0, 60, 255, .4); border: 1px solid rgba(150, 210, 255, .6); }
 @media (max-width: 1023px) and (max-aspect-ratio: 999/1000), (max-width: 599px) {
-  .agent-pop.hero-pop { left: 12px; right: 12px; width: auto !important; top: 84px; bottom: 104px; padding: 16px; border-radius: 22px; }
+  .agent-pop.hero-pop { left: 12px !important; right: 12px; width: auto !important; top: 84px; bottom: 104px; padding: 16px; border-radius: 22px; }
   .hero-pop .agent-msg { font-size: 15px; } .hero-pop .agent-form input { font-size: 16px; } }
 .title-bubble, .sign-panel, .desk .lead-p, .mob .lead-p { transition: opacity .45s ease, filter .45s ease; }
 html.c2-agent-open .title-bubble, html.c2-agent-open .sign-panel, html.c2-agent-open .desk .lead-p, html.c2-agent-open .mob .lead-p { opacity: 0 !important; filter: blur(6px); pointer-events: none !important; transition: opacity .45s ease, filter .45s ease !important; }
@@ -2371,7 +2371,7 @@ window.c2ElectricBorder = c2ElectricBorder;
   var sizePop = function () {
     if (!t || !pop) return;
     var W = document.documentElement.clientWidth, H = document.documentElement.clientHeight;
-    if (W >= 1024 || (W >= 600 && W >= H)) { var vx = W * (1 + (window.__c2g || 0)) / 2; pop.style.width = Math.round(Math.max(420, Math.min(780, vx - 90))) + 'px'; }
+    if (W >= 1024 || (W >= 600 && W >= H)) { var vx = W * (1 + (window.__c2g || 0)) / 2; pop.style.width = Math.round(Math.max(420, Math.min(820, W - vx - 140))) + 'px'; pop.style.bottom = ''; }
     else { pop.style.width = ''; var r = t.getBoundingClientRect(); if (r.height) pop.style.bottom = Math.round(H - r.top + 14) + 'px'; }
   };
   var setOpen = function (v) {
