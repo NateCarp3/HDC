@@ -485,10 +485,10 @@ html body .c2 #about h2 .dim { display: block; font-size: .45em; margin-top: .15
 html body .c2 #about h2 .nm { white-space: nowrap; }
 /* C2 STUDIO title bubble on wide screens too, so it can carry the electric border */
 @media (min-width: 1024px), (min-width: 600px) and (min-aspect-ratio: 1/1), (min-width: 600px) and (min-aspect-ratio: 1/1) { html body .title-bubble { display: block; } }
-/* electric borders give way where the vortex column passes */
+/* electric borders give way around the vortex, following it as it moves */
 html body .electric-border__canvas {
-  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--vxc, -9999px) - 110px), transparent calc(var(--vxc, -9999px) - 46px), transparent calc(var(--vxc, -9999px) + 46px), #000 calc(var(--vxc, -9999px) + 110px));
-  mask-image: linear-gradient(90deg, #000 calc(var(--vxc, -9999px) - 110px), transparent calc(var(--vxc, -9999px) - 46px), transparent calc(var(--vxc, -9999px) + 46px), #000 calc(var(--vxc, -9999px) + 110px)); }
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--vxc, -9999px) - var(--vxw, 46px) - 60px), transparent calc(var(--vxc, -9999px) - var(--vxw, 46px)), transparent calc(var(--vxc, -9999px) + var(--vxw, 46px)), #000 calc(var(--vxc, -9999px) + var(--vxw, 46px) + 60px));
+  mask-image: linear-gradient(90deg, #000 calc(var(--vxc, -9999px) - var(--vxw, 46px) - 60px), transparent calc(var(--vxc, -9999px) - var(--vxw, 46px)), transparent calc(var(--vxc, -9999px) + var(--vxw, 46px)), #000 calc(var(--vxc, -9999px) + var(--vxw, 46px) + 60px)); }
 /* let taps reach the first page (assistant) through the empty spacer */
 .hero-space { pointer-events: none !important; }
 html body .hero-agent, html body .hero-agent *:not(canvas) { pointer-events: auto !important; }
@@ -1339,6 +1339,7 @@ const uniforms = {
   uLean: { value: 0.06 },
 };
 
+window.__c2vort = uniforms;
 const material = new THREE.ShaderMaterial({
   uniforms,
   vertexShader: VERTEX_SHADER,
@@ -2253,13 +2254,22 @@ window.c2ElectricBorder = c2ElectricBorder;
   document.querySelectorAll('.c2 section[id] h2').forEach(function (h) {
     c2ElectricBorder(h, { color: '#7df9ff', glowColor: '#3d7bff', borderRadius: 24, intensity: 0.7, strands: 2, chaos: 0.45, spread: 0.5, arcs: 0.5, cursorRadius: 80 }); });
   var c2vx = function () {
-    var W = document.documentElement.clientWidth, vx = W * (1 + (window.__c2g || 0)) / 2;
+    var de = document.documentElement, W = de.clientWidth, H = de.clientHeight, u = window.__c2vort;
+    var shift = u ? u.uShiftX.value : ((window.__c2g || 0) * W / H), mx = u ? u.uMouse.value.x : 0, my = u ? u.uMouse.value.y : 0;
+    var lean = u ? u.uLean.value : 0.06, wid = u ? u.uWidth.value : 0.33, bend = u ? u.uBend.value : 0.06, waist = u ? u.uWaist.value : 0;
+    var cx = W / 2 + (shift + mx * lean * 0.8) * H / 2;
+    var envAt = function (y) { var py = 1 - 2 * y / H, d = Math.abs(py - my * 0.5) / 0.95, t = Math.min(1, Math.max(0, d)); t = t * t * (3 - 2 * t); return waist + (1 - waist) * t; };
     document.querySelectorAll('.electric-border__canvas').forEach(function (c) {
-      var r = c.getBoundingClientRect(); if (!r.width) return; var k = r.width / (c.offsetWidth || r.width);
-      c.style.setProperty('--vxc', ((vx - r.left) / k) + 'px'); });
+      var r = c.getBoundingClientRect(); if (!r.width || r.bottom < -50 || r.top > H + 50) return;
+      var k = r.width / (c.offsetWidth || r.width), host = c.parentElement.getBoundingClientRect();
+      var e = Math.max(envAt(Math.max(0, Math.min(H, host.top))), envAt(Math.max(0, Math.min(H, host.bottom))));
+      var half = (wid * e * 0.85 + bend) * H / 2 + 14;
+      c.style.setProperty('--vxc', ((cx - r.left) / k).toFixed(1) + 'px');
+      c.style.setProperty('--vxw', (half / k).toFixed(1) + 'px');
+    });
   };
-  window.addEventListener('resize', c2vx); window.addEventListener('load', c2vx); window.addEventListener('message', function () { setTimeout(c2vx, 50); });
-  setTimeout(c2vx, 600); setTimeout(c2vx, 2500); setInterval(c2vx, 4000);
+  var c2vxLast = 0;
+  (function loop(now) { if (!document.hidden && now - c2vxLast > 33) { c2vxLast = now; c2vx(); } requestAnimationFrame(loop); })(0);
   var heroGone = function () { var y = document.body.scrollTop || window.scrollY; return y > (document.documentElement.clientHeight || innerHeight) * 0.9; };
   var tb = document.querySelector('.title-bubble');
   if (tb) c2ElectricBorder(tb, { color: '#7df9ff', glowColor: '#3d7bff', borderRadius: 999, intensity: 0.8, strands: 3, chaos: 0.4, spread: 0.45, arcs: 0, cursorRadius: 110, paused: heroGone });
